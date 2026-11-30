@@ -172,7 +172,11 @@
     "close": "Mechie",
     "viewerLabel": "Onye na-ele CV",
     "openExternal": "Mepe CV na tab ọhụrụ",
-    "openExternalHint": "Enweghị ike itinye akwụkwọ a ebe a."
+    "openExternalHint": "Enweghị ike itinye akwụkwọ a ebe a.",
+    "loading": "Na-ebudata CV…",
+    "loadFailed": "Enweghị ike ibudata CV.",
+    "retry": "Nwaa ọzọ",
+    "noInline": "Ihe nchọgharị gị enweghị ike igosi PDF n'ime ibe a. Budata ya ma ọ bụ mepee ya na tab ọhụrụ."
   },
   "projects": {
     "title": "Nyocha Ọrụ Ahọpụtara",
@@ -282,9 +286,10 @@
     "badgeTz": "Naịjirịa (WAT, UTC+1)",
     "h1a": "Imewe ngwaahịa na-erute njedebe,",
     "h1b": "site na nchọpụta ruo na mmepụta.",
-    "intro": "M na-emepụta ngwaahịa fintech na SaaS, wee wuo ha (saịtị a bụ otu). Adị m njikere maka ọrụ Product na UI/UX: n'ebe dị anya, n'ime obodo ma ọ bụ mba ofesi.",
+    "intro": "M na-emepụta ma na-ewu ngwaahịa fintech na SaaS, site na nchọpụta ruo mgbe ha ga-apụta. Adị m njikere maka ọrụ Product na UI/UX: n'ebe dị anya, n'ime obodo ma ọ bụ mba ofesi.",
     "bookCall": "Debe oku",
     "downloadCv": "Budata CV",
+    "previewCv": "Lee CV",
     "waysTitle": "Ụzọ anyị nwere ike isi rụkọta ọrụ",
     "waysSub": "Ị na-ewe mmadụ maka otu ma ọ bụ na-ahazi ọrụ? Nke a bụ otú o si amalite.",
     "eng1Title": "Ọrụ oge zuru ezu",

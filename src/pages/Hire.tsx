@@ -1,6 +1,7 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-  ArrowRight, Briefcase, CalendarDays, FileSignature, Lightbulb, PenTool, Rocket, Send,
+  ArrowRight, Briefcase, CalendarDays, FileSignature, FileText, Lightbulb, PenTool, Rocket, Send,
 } from 'lucide-react';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
@@ -12,7 +13,7 @@ import PageSEO from '@/components/PageSEO';
 import InquiryForm from '@/components/InquiryForm';
 import StickyHireBar from '@/components/StickyHireBar';
 import HeroGlow from '@/components/HeroGlow';
-import CvDownloadButton from '@/components/CvDownloadButton';
+import CVViewer from '@/components/CVViewer';
 import Testimonials from '@/components/Testimonials';
 import ContactLinks from '@/components/hire/ContactLinks';
 import { openBooking } from '@/lib/booking';
@@ -26,6 +27,7 @@ const toForm = (kind: Kind) => () => {
 
 const Hire = () => {
   const { t } = useTranslation();
+  const [cvOpen, setCvOpen] = useState(false);
 
   // Full-time first (and a little larger); freelance and contract are equally real options beside it.
   const engagements: { icon: JSX.Element; title: string; body: string; cta: string; kind: Kind; lead?: boolean }[] = [
@@ -82,7 +84,11 @@ const Hire = () => {
                           {t('hire.bookCall')}
                           <ArrowRight className="w-4 h-4 rtl:rotate-180 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                         </button>
-                        <CvDownloadButton className="btn-outline" label={t('hire.downloadCv')} />
+                        {/* Opens the CV over the page (download is inside the preview), so visitors stay on Hire */}
+                        <button type="button" onClick={() => setCvOpen(true)} aria-haspopup="dialog" className="btn-outline">
+                          <FileText className="w-4 h-4" aria-hidden="true" />
+                          {t('hire.previewCv')}
+                        </button>
                       </div>
                       {/* Direct lines, right where people look first (copy buttons beside email and phone) */}
                       <ContactLinks className="mt-8" />
@@ -97,11 +103,12 @@ const Hire = () => {
                       </span>
                       <h2 className="t-h3">{t('inquiry.title')}</h2>
                       <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{t('hire.entrySub')}</p>
-                      <div className="mt-6 grid gap-3">
-                        <a href="#contact" onClick={toForm('job')} className="btn-primary justify-between">
+                      <div className="mt-6 grid auto-rows-fr gap-3">
+                        {/* Two equal routes into the form: same secondary style, so neither competes with Book a call */}
+                        <a href="#contact" onClick={toForm('job')} className="btn-outline hire-route justify-between">
                           {t('hire.entryJob')} <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
                         </a>
-                        <a href="#contact" onClick={toForm('project')} className="btn-outline justify-between">
+                        <a href="#contact" onClick={toForm('project')} className="btn-outline hire-route justify-between">
                           {t('hire.entryProject')} <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
                         </a>
                       </div>
@@ -199,6 +206,7 @@ const Hire = () => {
         </div>
       </PageTransition>
       <StickyHireBar />
+      <CVViewer open={cvOpen} onClose={() => setCvOpen(false)} />
     </>
   );
 };

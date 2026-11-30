@@ -172,7 +172,11 @@
     "close": "Cerrar",
     "viewerLabel": "Visor de CV",
     "openExternal": "Abrir el CV en una pestaña nueva",
-    "openExternalHint": "No se pudo incrustar el documento aquí."
+    "openExternalHint": "No se pudo incrustar el documento aquí.",
+    "loading": "Cargando el CV…",
+    "loadFailed": "No se pudo cargar el CV.",
+    "retry": "Reintentar",
+    "noInline": "Tu navegador no puede mostrar PDF dentro de la página. Descárgalo o ábrelo en una pestaña nueva."
   },
   "projects": {
     "title": "Casos de estudio seleccionados",
@@ -282,9 +286,10 @@
     "badgeTz": "Nigeria (WAT, UTC+1)",
     "h1a": "Diseño de producto que se entrega,",
     "h1b": "del descubrimiento a producción.",
-    "intro": "Diseño productos fintech y SaaS y luego los construyo (este sitio es uno). Abierto a puestos de Product y UI/UX: remoto, local o internacional.",
+    "intro": "Diseño y construyo productos fintech y SaaS, desde el descubrimiento hasta producción. Abierto a puestos de Product y UI/UX: remoto, local o internacional.",
     "bookCall": "Reservar una llamada",
     "downloadCv": "Descargar CV",
+    "previewCv": "Ver CV",
     "waysTitle": "Formas de trabajar juntos",
     "waysSub": "¿Contratas para un equipo o defines un proyecto? Así suele empezar.",
     "eng1Title": "Puesto a tiempo completo",

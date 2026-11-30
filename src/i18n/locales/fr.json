@@ -172,7 +172,11 @@
     "close": "Fermer",
     "viewerLabel": "Visionneuse de CV",
     "openExternal": "Ouvrir le CV dans un nouvel onglet",
-    "openExternalHint": "Le document n'a pas pu être intégré ici."
+    "openExternalHint": "Le document n'a pas pu être intégré ici.",
+    "loading": "Chargement du CV…",
+    "loadFailed": "Le CV n'a pas pu être chargé.",
+    "retry": "Réessayer",
+    "noInline": "Votre navigateur ne peut pas afficher les PDF dans la page. Téléchargez-le ou ouvrez-le dans un nouvel onglet."
   },
   "projects": {
     "title": "Études de cas sélectionnées",
@@ -282,9 +286,10 @@
     "badgeTz": "Nigéria (WAT, UTC+1)",
     "h1a": "Un design produit qui se livre,",
     "h1b": "de la découverte à la production.",
-    "intro": "Je conçois des produits fintech et SaaS, puis je les développe (ce site en est un). Ouvert aux postes Product et UI/UX : à distance, au Nigeria ou à l'international.",
+    "intro": "Je conçois et développe des produits fintech et SaaS, de la découverte à la mise en production. Ouvert aux postes Product et UI/UX : à distance, au Nigeria ou à l'international.",
     "bookCall": "Réserver un appel",
     "downloadCv": "Télécharger le CV",
+    "previewCv": "Aperçu du CV",
     "waysTitle": "Comment collaborer",
     "waysSub": "Vous recrutez pour une équipe ou cadrez un projet ? Voici comment ça commence en général.",
     "eng1Title": "Poste à temps plein",

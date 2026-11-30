@@ -172,7 +172,11 @@
     "close": "Schließen",
     "viewerLabel": "CV-Anzeige",
     "openExternal": "CV in neuem Tab öffnen",
-    "openExternalHint": "Das Dokument konnte hier nicht eingebettet werden."
+    "openExternalHint": "Das Dokument konnte hier nicht eingebettet werden.",
+    "loading": "Lebenslauf wird geladen…",
+    "loadFailed": "Der Lebenslauf konnte nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "noInline": "Ihr Browser kann PDFs nicht in der Seite anzeigen. Laden Sie ihn herunter oder öffnen Sie ihn in einem neuen Tab."
   },
   "projects": {
     "title": "Ausgewählte Fallstudien",
@@ -282,9 +286,10 @@
     "badgeTz": "Nigeria (WAT, UTC+1)",
     "h1a": "Produktdesign, das live geht,",
     "h1b": "von der Discovery bis zur Produktion.",
-    "intro": "Ich gestalte Fintech- und SaaS-Produkte und baue sie dann (diese Website ist eines). Offen für Product- und UI/UX-Rollen: remote, lokal oder international.",
+    "intro": "Ich gestalte und baue Fintech- und SaaS-Produkte, von der Discovery bis zur Produktion. Offen für Product- und UI/UX-Rollen: remote, lokal oder international.",
     "bookCall": "Gespräch buchen",
     "downloadCv": "Lebenslauf herunterladen",
+    "previewCv": "Lebenslauf ansehen",
     "waysTitle": "So können wir zusammenarbeiten",
     "waysSub": "Sie stellen für ein Team ein oder planen ein Projekt? So beginnt es meistens.",
     "eng1Title": "Festanstellung",

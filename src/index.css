@@ -483,6 +483,23 @@
     transform: translateY(-1px);
   }
 
+  /* Keyboard focus, pressed and disabled states for both button styles */
+  .btn-primary:focus-visible, .btn-outline:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+  .btn-primary:active, .btn-outline:active { transform: translateY(0) scale(0.98); }
+  .btn-primary:disabled, .btn-outline:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  /* Hire card routes ("Hiring for a role" / "I have a project"): the secondary style, with a slightly firmer
+     edge and a card-tinted fill so they read as buttons on the glass card in both themes. */
+  .hire-route {
+    @apply px-5 border-foreground/20 bg-background/40;
+  }
+  .hire-route:hover { @apply border-foreground/35 bg-secondary; }
+  .hire-route svg { transition: transform 0.2s ease; }
+  .hire-route:hover svg { transform: translateX(3px); }
+  [dir='rtl'] .hire-route:hover svg { transform: translateX(-3px) rotate(180deg); }
+
   /* Section Styles */
   .section-padding {
     @apply py-16 md:py-24;

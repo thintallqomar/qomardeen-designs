@@ -172,7 +172,11 @@
     "close": "Rufe",
     "viewerLabel": "Mai duba CV",
     "openExternal": "Bude CV a sabuwar shafi",
-    "openExternalHint": "Ba a iya saka takardar nan ba."
+    "openExternalHint": "Ba a iya saka takardar nan ba.",
+    "loading": "Ana loda CV…",
+    "loadFailed": "Ba a iya loda CV ba.",
+    "retry": "Sake gwadawa",
+    "noInline": "Mai binciken ka ba zai iya nuna PDF a cikin shafin ba. Zazzage shi ko ka buɗe shi a sabon shafi."
   },
   "projects": {
     "title": "Zaɓaɓɓun Nazarin Aiki",
@@ -282,9 +286,10 @@
     "badgeTz": "Najeriya (WAT, UTC+1)",
     "h1a": "Ƙirar samfura da ke kaiwa ƙarshe,",
     "h1b": "daga gano abubuwa zuwa samarwa.",
-    "intro": "Ina zanen kayayyakin fintech da SaaS, sannan in gina su (wannan shafin ɗaya ne). A buɗe nake ga ayyukan Product da UI/UX: daga nesa, a cikin gida ko na ƙasashen waje.",
+    "intro": "Ina zane da gina kayayyakin fintech da SaaS, daga bincike har zuwa fitarwa. A buɗe nake ga ayyukan Product da UI/UX: daga nesa, a cikin gida ko na ƙasashen waje.",
     "bookCall": "Yi ajiyar kira",
     "downloadCv": "Zazzage CV",
+    "previewCv": "Duba CV",
     "waysTitle": "Hanyoyin da za mu yi aiki tare",
     "waysSub": "Kuna ɗaukar ma'aikata don ƙungiya ko kuna tsara aiki? Ga yadda yawanci yake farawa.",
     "eng1Title": "Aiki na cikakken lokaci",

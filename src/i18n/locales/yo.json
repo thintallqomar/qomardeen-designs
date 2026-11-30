@@ -172,7 +172,11 @@
     "close": "Padà",
     "viewerLabel": "Àfihàn CV",
     "openExternal": "Ṣí CV nínú tab tuntun",
-    "openExternalHint": "Kò lè fi iṣẹ́ àwòkọ́ sí ibí."
+    "openExternalHint": "Kò lè fi iṣẹ́ àwòkọ́ sí ibí.",
+    "loading": "CV ń gbé wọlé…",
+    "loadFailed": "Kò ṣeé ṣe láti gbé CV wọlé.",
+    "retry": "Tún gbìyànjú",
+    "noInline": "Aṣàwákiri rẹ kò lè fi PDF hàn nínú ojú-ewé. Gbà á sílẹ̀ tàbí ṣí i nínú tab tuntun."
   },
   "projects": {
     "title": "Àwọn Ìwádìí Iṣẹ́ Àkànṣe Tí A Yàn",
@@ -282,9 +286,10 @@
     "badgeTz": "Nàìjíríà (WAT, UTC+1)",
     "h1a": "Àpẹẹrẹ ọjà tó ń dé ìkẹyìn,",
     "h1b": "láti ìṣàwárí dé iṣẹ́-ṣíṣe.",
-    "intro": "Mo ń ṣe àpẹẹrẹ ọjà fintech àti SaaS, lẹ́yìn náà mo kọ́ wọn (wẹ́ẹ̀bù yìí jẹ́ ọ̀kan). Mo ṣí sílẹ̀ fún iṣẹ́ Product àti UI/UX: láti ọ̀nà jíjìn, ní Nàìjíríà tàbí lókèèrè.",
+    "intro": "Mo ń ṣe àpẹẹrẹ àti kọ́ ọjà fintech àti SaaS, láti ìwádìí títí dé ìgbà tí wọ́n bá jáde fún lílò. Mo ṣí sílẹ̀ fún iṣẹ́ Product àti UI/UX: láti ọ̀nà jíjìn, ní Nàìjíríà tàbí lókèèrè.",
     "bookCall": "Ṣe ìpàdé",
     "downloadCv": "Gba CV",
+    "previewCv": "Wo CV",
     "waysTitle": "Àwọn ọ̀nà tí a lè gbà ṣiṣẹ́ pọ̀",
     "waysSub": "Ṣé o ń gbaṣẹ́ fún ẹgbẹ́ kan tàbí o ń ṣètò iṣẹ́ àkànṣe? Báyìí ni ó ṣe máa ń bẹ̀rẹ̀.",
     "eng1Title": "Iṣẹ́ àkókò kíkún",

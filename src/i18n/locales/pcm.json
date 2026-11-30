@@ -172,7 +172,11 @@
     "close": "Klos am",
     "viewerLabel": "CV viuwa",
     "openExternal": "Open di CV for new tab",
-    "openExternalHint": "Di dokumet no fit show for hia."
+    "openExternalHint": "Di dokumet no fit show for hia.",
+    "loading": "CV dey load…",
+    "loadFailed": "CV no gree load.",
+    "retry": "Try am again",
+    "noInline": "Your browser no fit show PDF inside di page. Download am or open am for new tab."
   },
   "projects": {
     "title": "Case Studies Wey I Select",
@@ -282,9 +286,10 @@
     "badgeTz": "Nigeria (WAT, UTC+1)",
     "h1a": "Product design wey dey reach finish,",
     "h1b": "from discovery reach production.",
-    "intro": "I dey design fintech and SaaS products, then I build them (this site na one). I open to Product and UI/UX roles: remote, for Naija or abroad.",
+    "intro": "I dey design and build fintech and SaaS products from discovery reach production. I open to Product and UI/UX roles: remote, for Naija or abroad.",
     "bookCall": "Book a call",
     "downloadCv": "Download CV",
+    "previewCv": "Look CV",
     "waysTitle": "Ways wey we fit work together",
     "waysSub": "You dey hire for team or you dey plan project? Na so e dey usually start.",
     "eng1Title": "Full-time role",

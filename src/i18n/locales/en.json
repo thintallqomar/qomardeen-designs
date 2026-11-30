@@ -198,7 +198,11 @@
     "close": "Close",
     "viewerLabel": "Full-screen CV viewer",
     "openExternal": "Open CV in a new tab",
-    "openExternalHint": "The document could not be embedded here."
+    "openExternalHint": "The document could not be embedded here.",
+    "loading": "Loading CV…",
+    "loadFailed": "The CV could not be loaded.",
+    "retry": "Try again",
+    "noInline": "Your browser can't show PDFs inside the page. Download it or open it in a new tab."
   },
   "projects": {
     "title": "Selected Case Studies",
@@ -308,9 +312,10 @@
     "badgeTz": "Nigeria (WAT, UTC+1)",
     "h1a": "Product design that ships,",
     "h1b": "from discovery to production.",
-    "intro": "I design fintech and SaaS products, then build them (this site is one). Open to Product and UI/UX roles: remote, local or international.",
+    "intro": "I design and build fintech and SaaS products from discovery to production. Open to Product and UI/UX roles: remote, local or international.",
     "bookCall": "Book a call",
     "downloadCv": "Download CV",
+    "previewCv": "Preview CV",
     "waysTitle": "Ways we can work together",
     "waysSub": "Hiring for a team or scoping a project? Here's how it usually starts.",
     "eng1Title": "Full-time role",

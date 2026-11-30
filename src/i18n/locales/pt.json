@@ -172,7 +172,11 @@
     "close": "Fechar",
     "viewerLabel": "Visualizador de CV",
     "openExternal": "Abrir o CV num novo separador",
-    "openExternalHint": "Não foi possível incorporar o documento aqui."
+    "openExternalHint": "Não foi possível incorporar o documento aqui.",
+    "loading": "A carregar o currículo…",
+    "loadFailed": "Não foi possível carregar o currículo.",
+    "retry": "Tentar novamente",
+    "noInline": "O seu navegador não consegue mostrar PDF dentro da página. Descarregue-o ou abra-o num novo separador."
   },
   "projects": {
     "title": "Estudos de caso selecionados",
@@ -282,9 +286,10 @@
     "badgeTz": "Nigéria (WAT, UTC+1)",
     "h1a": "Design de produto que entra no ar,",
     "h1b": "da descoberta à produção.",
-    "intro": "Projeto produtos de fintech e SaaS e depois os construo (este site é um deles). Aberto a vagas de Product e UI/UX: remoto, local ou internacional.",
+    "intro": "Projeto e construo produtos de fintech e SaaS, da descoberta à produção. Aberto a vagas de Product e UI/UX: remoto, local ou internacional.",
     "bookCall": "Agendar uma conversa",
     "downloadCv": "Baixar currículo",
+    "previewCv": "Ver currículo",
     "waysTitle": "Formas de trabalharmos juntos",
     "waysSub": "Contratando para um time ou definindo um projeto? É assim que costuma começar.",
     "eng1Title": "Vaga em tempo integral",

@@ -1,11 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
+import ghostVideo from '@/assets/games/footer-ghost.mp4';
+import ghostPoster from '@/assets/games/footer-ghost.webp';
+import rdrVideo from '@/assets/games/footer-rdr2.mp4';
+import rdrPoster from '@/assets/games/footer-rdr2.webp';
+import spideyVideo from '@/assets/games/footer-spiderman2.mp4';
+import spideyPoster from '@/assets/games/footer-spiderman2.webp';
 
 /**
  * Quiet scenery behind the footer, in the mood of the games Qomardeen plays after hours
  * (a neon coast at sunset, a frontier at dusk, a moonlit field, a city at night).
- * All four are original drawings: no game art, logos or characters.
+ * The footer itself now shows short silent gameplay loops (Ghost of Tsushima, Red Dead Redemption 2,
+ * Marvel's Spider-Man 2); the four original drawings below remain as the About page game shelf's fallback art.
  *
  * - Crossfades to the next scene every few seconds, only while the footer is on screen and the tab is visible.
+ * - Clips download only once the footer is near the screen; only the visible clip (and the one fading out) plays.
  * - Reduced motion: shows one still scene, no crossfade and no drifting.
  * - Faded and masked at the top, so it melts into whatever page sits above.
  * - Purely decorative: hidden from screen readers and never catches clicks.
@@ -212,7 +220,13 @@ const CityNight = ({ par = 'xMidYMax slice' }: SceneProps) => {
   );
 };
 
-const SCENES = [NeonCoast, FrontierDusk, MoonlitField, CityNight];
+/* The footer now plays short, silent loops from the games on the About page's PS5 shelf.
+   The drawings above stay as the shelf's fallback art. */
+const CLIPS = [
+  { src: ghostVideo, poster: ghostPoster },
+  { src: rdrVideo, poster: rdrPoster },
+  { src: spideyVideo, poster: spideyPoster },
+];
 const HOLD_MS = 9000;
 
 const prefersReducedMotion = () => {
@@ -225,33 +239,74 @@ const prefersReducedMotion = () => {
 
 const FooterScenes = () => {
   const ref = useRef<HTMLDivElement>(null);
+  const videos = useRef<(HTMLVideoElement | null)[]>([]);
   const [index, setIndex] = useState(0);
+  const [prev, setPrev] = useState(-1);
   const [running, setRunning] = useState(false);
+  // nothing downloads until the footer has been on screen once
+  const [seen, setSeen] = useState(false);
   const [still] = useState(prefersReducedMotion);
 
-  // Only animate while the footer is on screen and the tab is visible.
+  // Only play while the footer is on screen and the tab is visible.
   useEffect(() => {
     const el = ref.current;
-    if (!el || still) return;
+    if (!el) return;
     let onScreen = false;
-    const update = () => setRunning(onScreen && document.visibilityState === 'visible');
-    const io = new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; update(); });
+    const update = () => setRunning(!still && onScreen && document.visibilityState === 'visible');
+    const io = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      if (onScreen) setSeen(true);
+      update();
+    }, { rootMargin: '200px 0px' });
     io.observe(el);
     document.addEventListener('visibilitychange', update);
     return () => { io.disconnect(); document.removeEventListener('visibilitychange', update); };
   }, [still]);
 
+  // Crossfade to the next clip every few seconds while running.
   useEffect(() => {
     if (!running) return;
-    const id = window.setInterval(() => setIndex(i => (i + 1) % SCENES.length), HOLD_MS);
+    const id = window.setInterval(() => {
+      setIndex(i => { setPrev(i); return (i + 1) % CLIPS.length; });
+    }, HOLD_MS);
     return () => window.clearInterval(id);
   }, [running]);
 
+  // The incoming clip starts from the top; the outgoing one keeps playing through the fade, then rests.
+  useEffect(() => {
+    videos.current.forEach((v, i) => {
+      if (!v) return;
+      if (running && (i === index || i === prev)) {
+        if (i === index && v.paused) { try { v.currentTime = 0; } catch { /* not loaded yet */ } }
+        v.play().catch(() => { /* autoplay refused: the poster stays */ });
+      } else {
+        v.pause();
+      }
+    });
+    if (prev < 0) return;
+    const t = window.setTimeout(() => { const v = videos.current[prev]; if (v) v.pause(); setPrev(-1); }, 2400);
+    return () => window.clearTimeout(t);
+  }, [index, prev, running]);
+
   return (
     <div ref={ref} aria-hidden="true" className={`footer-scenes ${running ? '' : 'is-paused'}`}>
-      {SCENES.map((Scene, i) => (
-        <div key={i} className="footer-scene" data-active={i === index}>
-          <Scene />
+      {CLIPS.map((clip, i) => (
+        <div key={clip.src} className="footer-scene" data-active={i === index}>
+          {still ? (
+            i === 0 ? <img src={clip.poster} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" /> : null
+          ) : (
+            <video
+              ref={el => { videos.current[i] = el; }}
+              src={seen ? clip.src : undefined}
+              poster={seen ? clip.poster : undefined}
+              muted
+              loop
+              playsInline
+              preload="none"
+              disablePictureInPicture
+              className="h-full w-full object-cover"
+            />
+          )}
         </div>
       ))}
     </div>

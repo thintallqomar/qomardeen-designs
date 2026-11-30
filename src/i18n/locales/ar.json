@@ -11,7 +11,10 @@
     "architectureDesc": "تصميم الأنظمة والأنماط",
     "thinkingDesc": "مقالات وأطر عمل",
     "aboutDesc": "الخلفية والخبرة",
-    "contact": "تواصل"
+    "contact": "تواصل",
+    "resources": "الموارد",
+    "articlesDesc": "مقالات مطوّلة",
+    "resourcesDesc": "قوالب وملفات للتنزيل"
   },
   "hero": {
     "available": "مرحباً، أنا",

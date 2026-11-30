@@ -11,7 +11,10 @@
     "architectureDesc": "Systemdesign & Muster",
     "thinkingDesc": "Essays & Frameworks",
     "aboutDesc": "Hintergrund & Erfahrung",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "resources": "Ressourcen",
+    "articlesDesc": "Ausführliche Essays",
+    "resourcesDesc": "Vorlagen & Downloads"
   },
   "hero": {
     "available": "Hallo, ich bin",

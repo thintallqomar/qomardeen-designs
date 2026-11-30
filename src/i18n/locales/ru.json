@@ -11,7 +11,10 @@
     "architectureDesc": "Проектирование систем и паттерны",
     "thinkingDesc": "Эссе и фреймворки",
     "aboutDesc": "Опыт и биография",
-    "contact": "Контакты"
+    "contact": "Контакты",
+    "resources": "Ресурсы",
+    "articlesDesc": "Подробные эссе",
+    "resourcesDesc": "Шаблоны и загрузки"
   },
   "hero": {
     "available": "Привет, я",

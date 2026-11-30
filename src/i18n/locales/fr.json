@@ -11,7 +11,10 @@
     "architectureDesc": "Conception système & patterns",
     "thinkingDesc": "Essais & cadres de pensée",
     "aboutDesc": "Parcours & expérience",
-    "contact": "Contact"
+    "contact": "Contact",
+    "resources": "Ressources",
+    "articlesDesc": "Essais approfondis",
+    "resourcesDesc": "Modèles et téléchargements"
   },
   "hero": {
     "available": "Bonjour, je suis",

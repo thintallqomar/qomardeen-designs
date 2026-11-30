@@ -11,7 +11,10 @@
     "architectureDesc": "Design de sistemas & padrões",
     "thinkingDesc": "Ensaios & frameworks",
     "aboutDesc": "Experiência & trajetória",
-    "contact": "Contato"
+    "contact": "Contato",
+    "resources": "Recursos",
+    "articlesDesc": "Ensaios longos",
+    "resourcesDesc": "Modelos e downloads"
   },
   "hero": {
     "available": "Olá, eu sou",

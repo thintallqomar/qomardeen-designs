@@ -11,7 +11,10 @@
     "architectureDesc": "Diseño de sistemas & patrones",
     "thinkingDesc": "Ensayos & marcos de trabajo",
     "aboutDesc": "Trayectoria & experiencia",
-    "contact": "Contacto"
+    "contact": "Contacto",
+    "resources": "Recursos",
+    "articlesDesc": "Ensayos extensos",
+    "resourcesDesc": "Plantillas y descargas"
   },
   "hero": {
     "available": "Hola, soy",

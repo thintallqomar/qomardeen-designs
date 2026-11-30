@@ -11,7 +11,10 @@
     "architectureDesc": "System design & patterns",
     "thinkingDesc": "Essays & thinking ways",
     "aboutDesc": "Background & experience",
-    "contact": "Contact"
+    "contact": "Contact",
+    "resources": "Resources",
+    "articlesDesc": "Long essays",
+    "resourcesDesc": "Templates and downloads"
   },
   "hero": {
     "available": "I dey available for new work",

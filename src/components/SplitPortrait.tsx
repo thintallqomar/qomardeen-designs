@@ -85,13 +85,16 @@ const SplitPortrait = ({
   const clip = useTransform(pos, v => `inset(0 0 0 ${v}%)`);
   const left = useTransform(pos, v => `${v}%`);
 
-  if (uploaded?.url || failed) return <HeroPortrait slot={slot} className={className} />;
+  // Home hero on desktop: its column takes the portrait's own width, so give it one (the full 1180x880 frame).
+  if (uploaded?.url || failed) return <HeroPortrait slot={slot} className={`${slot === 'home' ? 'lg:w-[32rem] xl:w-[40.875rem]' : ''} ${className}`} />;
 
   return (
     <div className={`flex w-full flex-col items-center ${className}`}>
       {/* Same frame as every portrait on the site: 59:44 (a 1180×880 photo), up to 654px wide.
           The cut-out is square, so it sits centred in the frame at full height: nothing is cropped or stretched. */}
-      <div className="relative w-full max-w-[40.875rem] aspect-[59/44] select-none">
+      {/* Home hero on desktop: only the visible square (same height, so the portrait keeps its size), so the
+          empty sides of the frame do not push the designer / builder texts. Phones, tablets and About: the frame. */}
+      <div className={`relative w-full max-w-[40.875rem] aspect-[59/44] select-none ${slot === 'home' ? 'lg:w-[23.875rem] xl:w-[30.5rem] lg:aspect-square' : ''}`}>
         <div
           className="absolute inset-y-0 left-1/2 -translate-x-1/2 aspect-square h-full"
           style={{ WebkitMaskImage: BLEND, maskImage: BLEND }}

@@ -60,9 +60,10 @@ const HeroBuilder = () => {
           </Link>
         </motion.div>
 
-        {/* the split: designer | face | builder. On large screens this row runs wider than the page container
-            (centred, max 80rem), so the side texts keep a comfortable 3 and 2 lines beside the 654px portrait. */}
-        <motion.div {...rise(0.26)} className="mt-6 w-full lg:w-[calc(100vw-3rem)] lg:max-w-[80rem] lg:shrink-0 grid grid-cols-[minmax(0,1fr)] items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_minmax(0,40.875rem)_minmax(0,1fr)] lg:gap-8">
+        {/* the split: designer | face | builder. The middle column takes the portrait's own width (the visible
+            square of the cut-out, or the full frame of an uploaded photo), so the side texts get the rest of the
+            page width and stay inside the margins set by the logo and the theme button. */}
+        <motion.div {...rise(0.26)} className="mt-6 w-full grid grid-cols-[minmax(0,1fr)] items-center gap-6 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-8">
           <motion.div style={{ opacity: designerOpacity }} className="hidden lg:block text-right">
             <h2 className="text-3xl font-bold tracking-tight">{t('hero.designerTitle')}</h2>
             <p className="mt-2 ml-auto max-w-xs text-muted-foreground leading-relaxed">{t('hero.designerDesc')}</p>

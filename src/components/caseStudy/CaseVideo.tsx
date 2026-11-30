@@ -60,12 +60,13 @@ const CaseVideo = ({ src, poster, label, className = '', controls = false }: {
         onPause={() => setPlaying(false)}
         className="block w-full h-auto"
       />
+      {/* Solid buttons, no backdrop blur: a blur over a playing video is redrawn on every frame and makes it stutter on phones */}
       <div className="absolute bottom-3 right-3 flex gap-2">
         <button
           type="button"
           onClick={toggle}
           aria-label={playing ? `Pause: ${label}` : `Play: ${label}`}
-          className="grid h-11 w-11 place-items-center rounded-full bg-background/85 text-foreground shadow-md backdrop-blur hover:bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="grid h-11 w-11 place-items-center rounded-full bg-background/90 text-foreground shadow-md hover:bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 translate-x-px" />}
         </button>
@@ -73,7 +74,7 @@ const CaseVideo = ({ src, poster, label, className = '', controls = false }: {
           type="button"
           onClick={fullscreen}
           aria-label={`Full screen: ${label}`}
-          className="grid h-11 w-11 place-items-center rounded-full bg-background/85 text-foreground shadow-md backdrop-blur hover:bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="grid h-11 w-11 place-items-center rounded-full bg-background/90 text-foreground shadow-md hover:bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <Maximize2 className="h-4 w-4" />
         </button>

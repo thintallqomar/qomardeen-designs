@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import BrandMark from './BrandMark';
 import { Link, useParams } from 'react-router-dom';
-import { Menu, X, ChevronDown, Compass, Brain, User, FileText, Download } from 'lucide-react';
+import { Menu, X, ChevronDown, Compass, Brain, User, FileText, Download, LayoutGrid, Briefcase, Telescope, type LucideIcon } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import ThemeMenu from '@/components/ThemeMenu';
 import { useTranslation } from 'react-i18next';
@@ -63,10 +63,11 @@ const Navigation = () => {
     if (!e.currentTarget.contains(e.relatedTarget as Node)) close();
   };
 
-  const mainNavItems = [
-    { name: t('nav.home'), href: '/' },
-    { name: t('nav.projects'), href: '/projects' },
-    { name: t('nav.hire'), href: '/hire' },
+  // Primary navigation: the work, who I am, how to hire me. The logo is the way home; secondary reading lives in Explore.
+  const mainNavItems: { name: string; href: string; Icon: LucideIcon }[] = [
+    { name: t('nav.projects'), href: '/projects', Icon: LayoutGrid },
+    { name: t('nav.about'), href: '/about', Icon: User },
+    { name: t('nav.hire'), href: '/hire', Icon: Briefcase },
   ];
 
   const exploreItems = [
@@ -74,12 +75,6 @@ const Navigation = () => {
     { name: t('nav.thinking'), href: '/explore/thinking', icon: <Icon3D variant="violet" size="sm"><Brain /></Icon3D>, desc: t('nav.thinkingDesc', { defaultValue: 'Short opinion pieces' }) },
     { name: t('nav.architecture'), href: '/explore/architecture', icon: <Icon3D variant="teal" size="sm"><Compass /></Icon3D>, desc: t('nav.architectureDesc', { defaultValue: 'System design & patterns' }) },
     { name: t('nav.resources', { defaultValue: 'Resources' }), href: '/explore/resources', icon: <Icon3D variant="blue" size="sm"><Download /></Icon3D>, desc: t('nav.resourcesDesc', { defaultValue: 'Templates & downloads' }) },
-    { name: t('nav.about'), href: '/about', icon: <Icon3D variant="blue" size="sm"><User /></Icon3D>, desc: t('nav.aboutDesc', { defaultValue: 'Background & experience' }) },
-  ];
-
-  const allMobileItems = [
-    ...mainNavItems,
-    ...exploreItems.map(i => ({ name: i.name, href: i.href })),
   ];
 
   const isActive = (href: string) => {
@@ -131,8 +126,10 @@ const Navigation = () => {
               <Link
                 key={item.name}
                 to={localizedPath(item.href)}
-                className={`relative px-3 py-1.5 rounded-lg text-sm transition-colors ${isActive(item.href) ? 'text-primary font-medium' : 'text-foreground hover:text-primary hover:bg-secondary/50'}`}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                className={`relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring ${isActive(item.href) ? 'text-primary font-medium' : 'text-foreground hover:text-primary hover:bg-secondary/50'}`}
               >
+                <item.Icon className="w-4 h-4 opacity-70" strokeWidth={1.75} aria-hidden="true" />
                 {item.name}
                 {isActive(item.href) && (
                   <motion.div className="absolute bottom-0 left-2 right-2 h-0.5 bg-primary rounded-full" layoutId="nav-indicator" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />
@@ -152,8 +149,9 @@ const Navigation = () => {
                 onClick={() => setExploreOpen((v) => !v)}
                 aria-haspopup="true"
                 aria-expanded={exploreOpen}
-                className={`flex items-center gap-1 px-3 py-1.5 rounded-lg text-sm transition-colors ${isExploreActive ? 'text-primary font-medium' : 'text-foreground hover:text-primary hover:bg-secondary/50'}`}
+                className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring ${isExploreActive ? 'text-primary font-medium' : 'text-foreground hover:text-primary hover:bg-secondary/50'}`}
               >
+                <Telescope className="w-4 h-4 opacity-70" strokeWidth={1.75} aria-hidden="true" />
                 {t('nav.explore', { defaultValue: 'Explore' })}
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${exploreOpen ? 'rotate-180' : ''}`} />
                 {isExploreActive && !exploreOpen && (
@@ -325,12 +323,31 @@ const Navigation = () => {
           {isOpen && (
             <motion.div className="md:hidden" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.25, ease: [0.25, 0.1, 0.25, 1] }}>
               <div className="px-2 pt-2 pb-3 space-y-0.5 bg-background border-t border-border">
-                {allMobileItems.map((item, index) => (
-                  <motion.div key={item.name} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: index * 0.04, duration: 0.2 }}>
+                {mainNavItems.map((item, index) => (
+                  <motion.div key={item.href} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: index * 0.04, duration: 0.2 }}>
                     <Link
                       to={localizedPath(item.href)}
                       onClick={() => setIsOpen(false)}
-                      className={`block px-3 py-2.5 rounded-lg transition-colors text-sm ${isActive(item.href) ? 'text-primary font-medium hover:bg-foreground/[0.05]' : 'text-foreground hover:text-primary hover:bg-foreground/[0.05]'}`}
+                      aria-current={isActive(item.href) ? 'page' : undefined}
+                      className={`flex items-center gap-2.5 px-3 py-2.5 rounded-lg transition-colors text-sm ${isActive(item.href) ? 'text-primary font-medium hover:bg-foreground/[0.05]' : 'text-foreground hover:text-primary hover:bg-foreground/[0.05]'}`}
+                    >
+                      <item.Icon className="w-4 h-4 opacity-70" strokeWidth={1.75} aria-hidden="true" />
+                      {item.name}
+                    </Link>
+                  </motion.div>
+                ))}
+                {/* Explore: its own labelled group, so the primary pages stay on top */}
+                <p className="flex items-center gap-2.5 px-3 pt-3 pb-1 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+                  <Telescope className="w-4 h-4 opacity-70" strokeWidth={1.75} aria-hidden="true" />
+                  {t('nav.explore', { defaultValue: 'Explore' })}
+                </p>
+                {exploreItems.map((item, index) => (
+                  <motion.div key={item.href} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: (mainNavItems.length + index) * 0.04, duration: 0.2 }}>
+                    <Link
+                      to={localizedPath(item.href)}
+                      onClick={() => setIsOpen(false)}
+                      aria-current={isActive(item.href) ? 'page' : undefined}
+                      className={`block ps-[2.375rem] pe-3 py-2.5 rounded-lg transition-colors text-sm ${isActive(item.href) ? 'text-primary font-medium hover:bg-foreground/[0.05]' : 'text-foreground hover:text-primary hover:bg-foreground/[0.05]'}`}
                     >
                       {item.name}
                     </Link>

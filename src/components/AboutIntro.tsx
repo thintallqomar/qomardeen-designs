@@ -1,26 +1,14 @@
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { BookOpen, Code2, Gamepad2, Microscope, Music, PenTool, Plane, Sparkles, Soup, UtensilsCrossed, type LucideIcon } from 'lucide-react';
 import { useAboutContent } from '@/hooks/useAboutContent';
 import ScrollReveal from './ScrollReveal';
 import RollingNumber from './RollingNumber';
 import PageIntro from './PageIntro';
 import CvDownloadButton from '@/components/CvDownloadButton';
 import { aboutPhotos } from '@/data/aboutPhotos';
+import RandomFacts from '@/components/about/RandomFacts';
+import SplitPortrait from '@/components/SplitPortrait';
 
-/** Icon for a fact, chosen from its words, so edited facts still get a fitting icon. */
-const ICONS: [RegExp, LucideIcon][] = [
-  [/ps5|playstation|game|gaming|xbox|console/i, Gamepad2],
-  [/swallow|soup|amala|eba|fufu|pounded/i, Soup],
-  [/beans|plantain|food|eat|cook|rice|jollof|dish/i, UtensilsCrossed],
-  [/anatomy|science|biology|lab|medic/i, Microscope],
-  [/code|coding|developer|program/i, Code2],
-  [/design|sketch|figma|draw/i, PenTool],
-  [/music|song|guitar|piano|sing/i, Music],
-  [/book|read|novel/i, BookOpen],
-  [/travel|trip|fly|flight|countr/i, Plane],
-];
-const iconFor = (fact: string) => ICONS.find(([re]) => re.test(fact))?.[1] ?? Sparkles;
 
 /** Top of the About page: who you are in one breath, the designer/coder split, and a few true, human facts. */
 const AboutIntro = () => {
@@ -32,11 +20,18 @@ const AboutIntro = () => {
   return (
     <section className="pt-16 md:pt-24 pb-12 md:pb-16">
       <div className="container-custom">
-        <PageIntro
-          word={c.word}
-          lead={c.lead}
-          action={<CvDownloadButton className="btn-outline" label={c.cvLabel} />}
-        />
+        {/* Intro on the left, the portrait (the photo the Hire page used to show) on the right */}
+        <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,40.875rem)] gap-x-10 gap-y-2 lg:items-center mb-10 md:mb-14">
+          <PageIntro
+            word={c.word}
+            lead={c.lead}
+            action={<CvDownloadButton className="btn-outline" label={c.cvLabel} />}
+            className="mb-0 md:mb-0"
+            stacked
+          />
+          {/* the same photo and slot the Hire page used (Admin > Site > Hire image), now shown here */}
+          <SplitPortrait slot="hire" />
+        </div>
 
         {aboutPhotos.length > 0 && (
           <div className="-mx-4 px-4 flex gap-3 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:px-0 md:grid md:grid-cols-4 md:overflow-visible">
@@ -102,21 +97,7 @@ const AboutIntro = () => {
           </div>
         </ScrollReveal>
 
-        {/* Random facts */}
-        <ScrollReveal delay={0.1}>
-          <h2 className="mt-14 t-h2">{c.factsTitle}</h2>
-          <div className="mt-5 grid sm:grid-cols-2 gap-3">
-            {facts.map(f => {
-              const Icon = iconFor(f);
-              return (
-                <div key={f} className="flex items-start gap-3 rounded-2xl border border-border bg-card/60 p-4">
-                  <Icon className="w-5 h-5 shrink-0 text-primary mt-0.5" aria-hidden="true" />
-                  <p className="text-[15px] leading-relaxed">{f}</p>
-                </div>
-              );
-            })}
-          </div>
-        </ScrollReveal>
+        <RandomFacts title={c.factsTitle} facts={facts} />
       </div>
     </section>
   );

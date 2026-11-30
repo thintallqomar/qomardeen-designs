@@ -293,9 +293,9 @@
     "eng2Title": "Ọrụ nọọrọ onwe",
     "eng2Body": "Dashboards, ngwa weebụ na usoro ekwentị, site na mmalite ruo na njedebe ma ọ bụ na sprints pụrụ iche.",
     "eng2Cta": "Malite ọrụ",
-    "eng3Title": "Usoro imewe na nnyefe",
-    "eng3Body": "Ọbá akụrụngwa, tokens na nkọwa na-eme ka ihe e wepụtara kwekọọ na imewe ahụ.",
-    "eng3Cta": "Ka anyị kwurịta",
+    "eng3Title": "Ọrụ nkwekọrịta",
+    "eng3Body": "Ọrụ nwere oge ma ọ bụ oke doro anya, n'ime otu gị ruo izu ma ọ bụ ọnwa.",
+    "eng3Cta": "Ka anyị kwurịta nkwekọrịta",
     "proofTitle": "Ihe akaebe, ọ bụghị nkwa",
     "proofSub": "Ọmụmụ ọrụ atọ site na mbido ruo ọgwụgwụ, site na nchọpụta ruo ngwaahịa ewepụtara.",
     "tagSaas": "SaaS ụlọ ọrụ",
@@ -346,10 +346,16 @@
     "talkBody": "Kesaa nkọwa ole na ole, m ga-azaghachi gị na usoro ọzọ, oge na oke ọrụ. Ma ọ bụ kpọtụrụ m ozugbo:",
     "portfolioTitle": "Portfolio a",
     "tagBuilt": "Emepụtara ma wuo",
-    "portfolioDesc": "Saịtị ị nọ na ya: m mepụtara ya, wee wuo ya n'onwe m, a tụrụ mgbanwe ọ bụla."
+    "portfolioDesc": "Saịtị ị nọ na ya: m mepụtara ya, wee wuo ya n'onwe m, a tụrụ mgbanwe ọ bụla.",
+    "entrySub": "Ị na-ewe mmadụ n'ọrụ ma ọ bụ na-ahazi ọrụ? Họrọ otu, fọm dị n'okpuru ga-adị njikere.",
+    "entryJob": "Ana m ewe mmadụ",
+    "entryProject": "Enwere m ọrụ",
+    "howShipT": "Nnyefe na mmalite",
+    "howShipD": "Faịlụ Figma dị njikere maka ndị mmepe, tokens na nkọwa, wee QA na nkwado mmalite. Enwere m ike ime nlereanya front-end iji gosi ya.",
+    "talkBodyForm": "Kesaa nkọwa ole na ole, m ga-azaghachi gị na usoro ọzọ, oge na oke ọrụ."
   },
   "inquiry": {
-    "title": "Gwa m banyere ọrụ gị",
+    "title": "Gwa m maka ọrụ ahụ ma ọ bụ ọrụ pụrụ iche",
     "sub": "Ka ị na-ekekọrịta ọnọdụ karịa, ka azịza m nke mbụ ga-abara uru karịa.",
     "nameL": "Aha *",
     "namePh": "Aha gị zuru ezu",
@@ -391,7 +397,15 @@
     "errName": "A chọrọ aha",
     "errEmail": "Tinye email ziri ezi",
     "errType": "Họrọ ụdị ọrụ",
-    "errMsg": "Gwa m ntakịrị ọzọ (opekata mpe mkpụrụ edemede 10)"
+    "errMsg": "Gwa m ntakịrị ọzọ (opekata mpe mkpụrụ edemede 10)",
+    "kindLegend": "Gịnị ka ọ bụ maka ya?",
+    "kindJob": "Ọrụ",
+    "kindProject": "Ọrụ pụrụ iche",
+    "roleTypeL": "Ụdị ọrụ *",
+    "tContract": "Ọrụ nkwekọrịta",
+    "messagePhJob": "Ọrụ ahụ, otu ahụ, na ihe ị na-achọ…",
+    "messageLJob": "Maka ọrụ ahụ *",
+    "sendJob": "Zipu ajụjụ"
   },
   "testimonials": {
     "title": "Ihe ndị mmadụ na-ekwu"
@@ -423,10 +437,37 @@
     ],
     "factsTitle": "Ihe ndị ọzọ gbasara m",
     "facts": [
-      "Agụrụ m nkà ahụ mmadụ tupu m mụọ imewe.",
-      "Na PS5 m: Ghost of Tsushima, Red Dead Redemption, Spider-Man 2.",
-      "Agwa na ọgẹdẹ bụ nri kacha amasị m.",
-      "Ee, swallow. Mgbe niile swallow."
-    ]
+      "Agụrụ m anatomy mmadụ tupu m gụọ imewe.",
+      "Agwa na ọgẹdẹ bekee. Mgbe niile.",
+      "Onye hụrụ bọọlụ n'anya, onye na-akwado Arsenal kemgbe 2008. Ndị mmeri EPL 25/26. #COYG"
+    ],
+    "factsSub": "Ihe anọ na-adabaghị na CV.",
+    "gamesTitle": "Na PS5 m ugbu a",
+    "nowPlaying": "Ana m egwu ya ugbu a",
+    "gameGenreGhost": "Ụwa mepere emepe · Samurai",
+    "gameGenreRdr": "Ụwa mepere emepe · Western",
+    "gameGenreSpidey": "Mmeghachi · Dike"
+  },
+  "aboutSkills": {
+    "title": "Nka",
+    "design": "Imewe",
+    "engineering": "Injinịa na AI"
+  },
+  "contactLinks": {
+    "title": "Kpọtụrụ m ozugbo",
+    "copyEmail": "Detuo email",
+    "copyPhone": "Detuo nọmba ekwentị",
+    "copied": "E detuola {{value}}",
+    "copyFailed": "E nweghị ike idetuo. Họrọ ya ma detuo ya n'onwe gị."
+  },
+  "booking": {
+    "title": "Hazie oku",
+    "desc": "Họrọ oge dabara gị.",
+    "loading": "Kalịnda na-ebuli…",
+    "failedTitle": "Kalịnda ebulighị",
+    "failedBody": "Ihe nchọgharị gị ma ọ bụ netwọk gị nwere ike igbochi ya. Mepee ibe ndokwa na taabụ ọhụrụ, ma ọ bụ zitere m email.",
+    "openPage": "Mepee ibe ndokwa",
+    "email": "Zitere m email",
+    "close": "Mechie"
   }
 }

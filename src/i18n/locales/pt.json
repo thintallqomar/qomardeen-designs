@@ -293,9 +293,9 @@
     "eng2Title": "Projeto freelance",
     "eng2Body": "Dashboards, apps web e fluxos mobile, de ponta a ponta ou em sprints focados.",
     "eng2Cta": "Começar um projeto",
-    "eng3Title": "Design system e entrega",
-    "eng3Body": "Bibliotecas de componentes, tokens e especificações para o que é lançado ficar fiel ao design.",
-    "eng3Cta": "Vamos conversar",
+    "eng3Title": "Contrato",
+    "eng3Body": "Uma vaga temporária ou um escopo definido, dentro do seu time por semanas ou meses.",
+    "eng3Cta": "Falar sobre um contrato",
     "proofTitle": "Provas, não promessas",
     "proofSub": "Três estudos de caso de ponta a ponta, da pesquisa ao produto lançado.",
     "tagSaas": "SaaS corporativo",
@@ -346,10 +346,16 @@
     "talkBody": "Conte alguns detalhes e eu respondo com próximos passos, prazos e escopo. Ou fale comigo diretamente:",
     "portfolioTitle": "Este portfólio",
     "tagBuilt": "Projetado e construído",
-    "portfolioDesc": "O site em que você está: projetado e depois construído por mim, com cada mudança medida."
+    "portfolioDesc": "O site em que você está: projetado e depois construído por mim, com cada mudança medida.",
+    "entrySub": "Contratando para uma vaga ou planejando um projeto? Escolha um e o formulário abaixo fica pronto.",
+    "entryJob": "Estou contratando",
+    "entryProject": "Tenho um projeto",
+    "howShipT": "Entregar e lançar",
+    "howShipD": "Arquivos do Figma prontos para desenvolvimento, tokens e especificações, depois QA e suporte ao lançamento. Posso prototipar o front-end para provar.",
+    "talkBodyForm": "Conte alguns detalhes e eu respondo com próximos passos, prazos e escopo."
   },
   "inquiry": {
-    "title": "Conte-me sobre o seu projeto",
+    "title": "Conte sobre a vaga ou o projeto",
     "sub": "Quanto mais contexto você compartilhar, mais útil será minha primeira resposta.",
     "nameL": "Nome *",
     "namePh": "Seu nome completo",
@@ -391,7 +397,15 @@
     "errName": "O nome é obrigatório",
     "errEmail": "Informe um e-mail válido",
     "errType": "Selecione um tipo de projeto",
-    "errMsg": "Conte-me um pouco mais (mínimo de 10 caracteres)"
+    "errMsg": "Conte-me um pouco mais (mínimo de 10 caracteres)",
+    "kindLegend": "Do que se trata?",
+    "kindJob": "Uma vaga",
+    "kindProject": "Um projeto",
+    "roleTypeL": "Tipo de vaga *",
+    "tContract": "Vaga por contrato",
+    "messagePhJob": "A vaga, o time e o que você procura…",
+    "messageLJob": "Sobre a vaga *",
+    "sendJob": "Enviar mensagem"
   },
   "testimonials": {
     "title": "O que dizem sobre mim"
@@ -424,9 +438,36 @@
     "factsTitle": "Curiosidades",
     "facts": [
       "Estudei anatomia humana antes de estudar design.",
-      "No meu PS5: Ghost of Tsushima, Red Dead Redemption, Spider-Man 2.",
-      "Feijão com banana-da-terra é minha comida afetiva.",
-      "E sim, swallow. Sempre swallow."
-    ]
+      "Feijão e banana-da-terra. Sempre.",
+      "Amante de futebol, torcedor do Arsenal desde 2008. Campeões da Premier League 2025/26. #COYG"
+    ],
+    "factsSub": "Quatro coisas que não cabem num currículo.",
+    "gamesTitle": "No meu PS5 agora",
+    "nowPlaying": "Jogando agora",
+    "gameGenreGhost": "Mundo aberto · Samurai",
+    "gameGenreRdr": "Mundo aberto · Faroeste",
+    "gameGenreSpidey": "Ação · Super-herói"
+  },
+  "aboutSkills": {
+    "title": "Habilidades",
+    "design": "Design",
+    "engineering": "Engenharia e IA"
+  },
+  "contactLinks": {
+    "title": "Fale comigo diretamente",
+    "copyEmail": "Copiar e-mail",
+    "copyPhone": "Copiar telefone",
+    "copied": "{{value}} copiado",
+    "copyFailed": "Não foi possível copiar. Selecione e copie você mesmo."
+  },
+  "booking": {
+    "title": "Agendar uma conversa",
+    "desc": "Escolha o horário que funciona para você.",
+    "loading": "Carregando o calendário…",
+    "failedTitle": "O calendário não carregou",
+    "failedBody": "Seu navegador ou sua rede pode estar bloqueando. Abra a página de agendamento em outra aba ou me mande um e-mail.",
+    "openPage": "Abrir página de agendamento",
+    "email": "Mandar e-mail",
+    "close": "Fechar"
   }
 }

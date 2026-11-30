@@ -944,7 +944,7 @@ const AIAssistantWidget = () => {
                 {showSuggestions && (
                   <div className="flex min-h-full flex-col">
                     <div className="flex flex-1 flex-col items-center justify-center py-8 text-center">
-                      <span className="atlas-hero-orb"><AtlasOrb size={52} state={orbState} /></span>
+                      <span className="atlas-hero-orb"><AtlasOrb size={72} state={orbState} /></span>
                       <h2 className="mt-5 max-w-[18ch] text-[1.85rem] font-semibold leading-[1.12] tracking-tight">
                         Hi <span className="atlas-name">{greetName}</span>, let's get into it
                       </h2>

@@ -5,6 +5,10 @@ import profileImage from '@/assets/new-profile.jpg';
 import { useSiteSettingsState } from '@/hooks/useSiteSettings';
 
 type Look = 'arch' | 'fade';
+
+/** Design reference: a 1180×880 photo (59:44) shown at about 654×488 on desktop. */
+const FRAME_RATIO = 1180 / 880;
+const MAX_W = 654;
 interface Candidate { src: string; look: Look }
 
 const FADE_MASK =
@@ -35,6 +39,9 @@ const HeroPortrait = ({
   const current = candidates[Math.min(attempt, candidates.length - 1)];
   const reduceMotion = useReducedMotion();
   const arch = !failedAll && current.look === 'arch';
+  // Every portrait uses one frame: 59:44, up to 654px wide. A 1180×880 upload fills it exactly;
+  // any other shape is fitted by cover with the focus on the face (upper middle), never stretched.
+  const maxWidth = `min(100%, ${MAX_W}px)`;
 
   const img = failedAll ? (
     <div className="w-full h-full flex items-center justify-center bg-muted" aria-label="Portrait of Qomardeen Tijani" role="img">
@@ -49,7 +56,7 @@ const HeroPortrait = ({
       decoding="async"
       {...{ fetchpriority: 'high' }}
       onError={() => setAttempt(a => a + 1)}
-      className={`${arch ? 'absolute inset-0 w-full h-full object-contain object-bottom' : 'w-full h-full object-cover object-center'} transition-opacity duration-500 ${ready ? 'opacity-100' : 'opacity-0'}`}
+      className={`${arch ? 'absolute inset-0 w-full h-full object-contain object-bottom' : 'w-full h-full object-cover object-[50%_30%]'} transition-opacity duration-500 ${ready ? 'opacity-100' : 'opacity-0'}`}
     />
   );
 
@@ -59,15 +66,16 @@ const HeroPortrait = ({
       initial={variants ? undefined : { opacity: 0, y: 20 }}
       animate={variants ? undefined : { opacity: 1, y: 0 }}
       transition={variants ? undefined : { duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className={`relative w-full max-w-[20rem] sm:max-w-[24rem] lg:max-w-[28rem] mx-auto lg:mx-0 lg:ml-auto ${className}`}
+      className={`relative w-full mx-auto ${className}`}
+      style={{ maxWidth }}
     >
       <motion.div
-        className={`relative aspect-[4/5] ${!failedAll && !arch ? `overflow-hidden ${FADE_MASK}` : ''}`}
+        className={`relative ${!failedAll && !arch ? `overflow-hidden ${FADE_MASK}` : ''}`}
         animate={reduceMotion ? undefined : { y: [0, -6, 0] }}
         transition={reduceMotion ? undefined : { duration: 7, ease: 'easeInOut', repeat: Infinity }}
         whileHover={reduceMotion ? undefined : { scale: 1.025, rotateX: 1.25, rotateY: -1.25 }}
         whileTap={reduceMotion ? undefined : { scale: 0.99 }}
-        style={{ transformPerspective: 1000 }}
+        style={{ transformPerspective: 1000, aspectRatio: `${FRAME_RATIO}` }}
       >
         {arch ? (
           <div

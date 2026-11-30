@@ -19,7 +19,7 @@ export const KNOWLEDGE = `
 - Open to Product Design and UI/UX Design roles, full-time or freelance, remote with local or international teams.
 - Ways to work together: (1) Full-time role inside a product team; (2) Freelance project: dashboards, web apps and mobile flows, end to end or in focused sprints; (3) Design system & handoff: component libraries, design tokens, developer-ready specs.
 - How he works on a project: Discover (problem, users, business context, constraints) → Design (wireframes, high-fidelity UI, interactive prototypes) → Hand off (Figma files with auto-layout and variants, design tokens, responsive layouts, developer-ready specs; he can prototype the front-end himself) → Deliver (QA, iteration, launch support, documentation).
-- Contact: the form, email, phone and LinkedIn are at the bottom of the Hire page (/hire#contact). Booking link: cal.com/the_Qomardeen. Email: qomardeentijani@gmail.com. LinkedIn: linkedin.com/in/qomardeentijani. X: @the_Qomardeen. His CV can be downloaded on the Hire and About pages.
+- Contact: email, phone and socials sit near the top of the Hire page (with copy buttons); the enquiry form is at /hire#contact. Book a call: the Book a call button on Hire opens a booking pop-up (cal.com/qomardeen-tijani). Email: qomardeentijani@gmail.com. LinkedIn: linkedin.com/in/qomardeentijani. X: @the_Qomardeen. His CV can be downloaded on the Hire and About pages.
 
 # Experience
 - Product Designer — WalPay (fintech mobile application, product design): designed onboarding, wallet management and payment screens, using research, wireframing and prototyping to simplify complex financial workflows and reduce friction in transactions.
@@ -44,11 +44,13 @@ export const KNOWLEDGE = `
 - Design: UI and UX design in Figma, user research and usability testing, design systems and components, dashboards and data-heavy flows, prototyping, information architecture, interaction design, accessibility.
 - Building: front-end basics (HTML, CSS, Tailwind), shipping his own designs with Claude.
 - Also: project management (planning, delivery, stakeholder communication).
+- Tools listed on his About page (Skills): Design: Figma, Figma Make, FigJam. Engineering and AI: Claude, Claude Code, ChatGPT, GitHub. No proficiency levels or years are claimed.
 
 # Random facts (from his About page)
 - He studied human anatomy before he studied design.
-- On his PS5: Ghost of Tsushima, Red Dead Redemption, Spider-Man 2.
-- Beans and plantain is his comfort food. And yes, swallow. Always swallow.
+- On his PS5 right now: Ghost of Tsushima, Red Dead Redemption 2, Marvel's Spider-Man 2.
+- Beans and plantain is his comfort food. Every time.
+- Football lover, Arsenal fan since 2008 (Arsenal were 2025/26 Premier League champions). #COYG
 
 # Case study: UpTime CMMS (/projects/uptime)
 - What: a maintenance and equipment tracking web app (SaaS) that reduces downtime through scheduled tasks, offline functionality and smart reporting. Role: Product Designer (UI/UX). Scope: end-to-end design. Also on Behance.
@@ -104,5 +106,5 @@ export const KNOWLEDGE = `
 
 # Site map (for navigation)
 - / Home · /projects All projects (tabs: Full case studies, Other projects, All projects) · /projects/uptime · /projects/walpay · /projects/portfolio · /projects/fragrance · /projects/wellness
-- /hire Hire (availability, ways to work, proof, process, FAQ) · /hire#contact contact form and direct contact · /about About · /explore Explore hub · /explore/articles Articles · /explore/thinking Thinking · /explore/architecture Architecture
+- /hire Hire (availability, direct contact with copy buttons, a Book a call pop-up, ways to work: full-time / freelance / contract, a 3-step process, FAQ) · /hire#contact contact form and direct contact · /about About · /explore Explore hub · /explore/articles Articles · /explore/thinking Thinking · /explore/architecture Architecture
 `;

@@ -319,9 +319,9 @@
     "eng2Title": "Freelance project",
     "eng2Body": "Dashboards, web apps and mobile flows, end to end or in focused sprints.",
     "eng2Cta": "Start a project",
-    "eng3Title": "Design system & handoff",
-    "eng3Body": "Component libraries, tokens and specs that keep what ships true to the design.",
-    "eng3Cta": "Talk it through",
+    "eng3Title": "Contract engagement",
+    "eng3Body": "A fixed-term role or a defined scope, working inside your team for weeks or months.",
+    "eng3Cta": "Discuss a contract",
     "proofTitle": "Proof, not promises",
     "proofSub": "Three end-to-end case studies, from research to a shipped product.",
     "tagSaas": "Enterprise SaaS",
@@ -372,10 +372,16 @@
     "talkBody": "Share a few details and I'll reply with next steps, timing and scope. Or reach me directly:",
     "portfolioTitle": "This portfolio",
     "tagBuilt": "Designed & built",
-    "portfolioDesc": "The site you're on: designed, then built by me, with every change measured."
+    "portfolioDesc": "The site you're on: designed, then built by me, with every change measured.",
+    "entrySub": "Hiring for a role or planning a project? Pick one and the form below is ready for you.",
+    "entryJob": "Hiring for a role",
+    "entryProject": "I have a project",
+    "howShipT": "Hand off & ship",
+    "howShipD": "Dev-ready Figma files, tokens and specs, then QA and launch support. I can prototype the front-end to prove it.",
+    "talkBodyForm": "Share a few details and I'll reply with next steps, timing and scope."
   },
   "inquiry": {
-    "title": "Tell me about your project",
+    "title": "Tell me about the role or project",
     "sub": "The more context you share, the more useful my first reply will be.",
     "nameL": "Name *",
     "namePh": "Your full name",
@@ -417,7 +423,15 @@
     "errName": "Name is required",
     "errEmail": "Enter a valid email",
     "errType": "Select a project type",
-    "errMsg": "Tell me a little more (10+ characters)"
+    "errMsg": "Tell me a little more (10+ characters)",
+    "kindLegend": "What's this about?",
+    "kindJob": "A role",
+    "kindProject": "A project",
+    "roleTypeL": "Role type *",
+    "tContract": "Contract role",
+    "messagePhJob": "The role, the team, and what you're looking for…",
+    "messageLJob": "About the role *",
+    "sendJob": "Send enquiry"
   },
   "testimonials": {
     "title": "What people say"
@@ -450,9 +464,36 @@
     "factsTitle": "Random facts",
     "facts": [
       "I studied human anatomy before I studied design.",
-      "On my PS5: Ghost of Tsushima, Red Dead Redemption, Spider-Man 2.",
-      "Beans and plantain is my comfort food.",
-      "And yes, swallow. Always swallow."
-    ]
+      "Beans and plantain. Every time.",
+      "Football lover, Arsenal fan since '08. 25/26 EPL Champions. #COYG"
+    ],
+    "factsSub": "Four things that do not fit on a CV.",
+    "gamesTitle": "On my PS5 right now",
+    "nowPlaying": "Now playing",
+    "gameGenreGhost": "Open world · Samurai",
+    "gameGenreRdr": "Open world · Western",
+    "gameGenreSpidey": "Action · Superhero"
+  },
+  "aboutSkills": {
+    "title": "Skills",
+    "design": "Design",
+    "engineering": "Engineering and AI"
+  },
+  "contactLinks": {
+    "title": "Reach me directly",
+    "copyEmail": "Copy email",
+    "copyPhone": "Copy phone number",
+    "copied": "Copied {{value}}",
+    "copyFailed": "Couldn't copy. Please select it and copy it yourself."
+  },
+  "booking": {
+    "title": "Book a call",
+    "desc": "Pick a time that works for you.",
+    "loading": "Loading the calendar…",
+    "failedTitle": "The calendar didn't load",
+    "failedBody": "Your browser or network may be blocking it. Open the booking page in a new tab, or email me.",
+    "openPage": "Open booking page",
+    "email": "Email me",
+    "close": "Close"
   }
 }

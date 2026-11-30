@@ -11,6 +11,9 @@ import { useEffect, useRef, useState } from 'react';
  * - Purely decorative: hidden from screen readers and never catches clicks.
  */
 
+/** `par` lets a scene be re-framed when it is reused in a smaller tile (e.g. the About page game shelf). */
+type SceneProps = { par?: string };
+
 const W = 1440;
 const H = 320;
 
@@ -20,7 +23,7 @@ const rand = (seed: number) => () => {
   return (seed - 1) / 2147483646;
 };
 
-const NeonCoast = () => {
+const NeonCoast = ({ par = 'xMidYMax slice' }: SceneProps) => {
   const r = rand(7);
   const towers = Array.from({ length: 26 }, (_, i) => ({ x: 560 + i * 26 + r() * 8, w: 14 + r() * 14, h: 30 + r() * 90 }));
   // A palm: a gently curved trunk and six drooping fronds.
@@ -38,7 +41,7 @@ const NeonCoast = () => {
     </g>
   );
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" className="h-full w-full">
+    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio={par} className="h-full w-full">
       <defs>
         <linearGradient id="fs-nc-sky" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#2b0f4c" />
@@ -78,10 +81,10 @@ const NeonCoast = () => {
   );
 };
 
-const FrontierDusk = () => {
+const FrontierDusk = ({ par = 'xMidYMax slice' }: SceneProps) => {
   const poles = [180, 330, 480, 630, 780];
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" className="h-full w-full">
+    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio={par} className="h-full w-full">
       <defs>
         <linearGradient id="fs-fd-sky" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#3b2a3f" />
@@ -124,12 +127,12 @@ const FrontierDusk = () => {
   );
 };
 
-const MoonlitField = () => {
+const MoonlitField = ({ par = 'xMidYMax slice' }: SceneProps) => {
   const r = rand(19);
   const blades = Array.from({ length: 150 }, (_, i) => ({ x: (i / 150) * W + r() * 10, h: 34 + r() * 46, lean: -10 + r() * 20 }));
   const leaves = Array.from({ length: 14 }, () => ({ x: r() * W, y: 40 + r() * 180, d: 6 + r() * 7, s: 3 + r() * 3 }));
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" className="h-full w-full">
+    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio={par} className="h-full w-full">
       <defs>
         <linearGradient id="fs-mf-sky" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#0f1a2e" />
@@ -168,12 +171,12 @@ const MoonlitField = () => {
   );
 };
 
-const CityNight = () => {
+const CityNight = ({ par = 'xMidYMax slice' }: SceneProps) => {
   const r = rand(31);
   const blocks = Array.from({ length: 40 }, (_, i) => ({ x: i * 37 + r() * 6, w: 26 + r() * 20, h: 50 + r() * 150 }));
   const stars = Array.from({ length: 24 }, () => ({ x: r() * W, y: 120 + r() * 70, o: 0.3 + r() * 0.5 }));
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" className="h-full w-full">
+    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio={par} className="h-full w-full">
       <defs>
         <linearGradient id="fs-cn-sky" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#0b1030" />
@@ -255,4 +258,5 @@ const FooterScenes = () => {
   );
 };
 
+export { NeonCoast, FrontierDusk, MoonlitField, CityNight };
 export default FooterScenes;

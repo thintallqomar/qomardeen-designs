@@ -32,17 +32,14 @@ const HeroBuilder = () => {
       <HeroGlow />
       <div className="container-custom relative z-10 flex flex-col items-center text-center">
         <motion.div {...rise(0)}>
-          <Link
-            to={localizedPath('/hire')}
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary/60 px-3.5 py-1.5 text-xs sm:text-sm font-medium hover:bg-secondary transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <span className="relative flex h-2 w-2">
+          {/* Availability is a status, not a button: no link, no hover, no arrow. */}
+          <p className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-secondary/40 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-muted-foreground cursor-default select-none">
+            <span className="relative flex h-2 w-2" aria-hidden="true">
               <span className="absolute inline-flex h-full w-full rounded-full bg-success opacity-60 animate-ping motion-reduce:animate-none" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
             </span>
             {t('hero.status')}
-            <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
-          </Link>
+          </p>
         </motion.div>
 
         <motion.h1 {...rise(0.06)} className="mt-6 text-[clamp(2.6rem,8vw,6rem)] font-bold tracking-tight leading-[0.98]">
@@ -64,7 +61,7 @@ const HeroBuilder = () => {
         </motion.div>
 
         {/* the split: designer | face | builder */}
-        <motion.div {...rise(0.26)} className="mt-6 w-full grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)_minmax(0,1fr)] items-center gap-6 lg:gap-10">
+        <motion.div {...rise(0.26)} className="mt-6 w-full grid grid-cols-[minmax(0,1fr)] items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_minmax(0,40.875rem)_minmax(0,1fr)] lg:gap-8">
           <motion.div style={{ opacity: designerOpacity }} className="hidden lg:block text-right">
             <h2 className="text-3xl font-bold tracking-tight">{t('hero.designerTitle')}</h2>
             <p className="mt-2 ml-auto max-w-xs text-muted-foreground leading-relaxed">{t('hero.designerDesc')}</p>

@@ -293,9 +293,9 @@
     "eng2Title": "Proyecto freelance",
     "eng2Body": "Dashboards, apps web y flujos móviles, de principio a fin o en sprints concretos.",
     "eng2Cta": "Empezar un proyecto",
-    "eng3Title": "Sistema de diseño y entrega",
-    "eng3Body": "Librerías de componentes, tokens y especificaciones para que lo que se lanza sea fiel al diseño.",
-    "eng3Cta": "Hablémoslo",
+    "eng3Title": "Contrato temporal",
+    "eng3Body": "Un puesto temporal o un alcance definido, dentro de tu equipo durante semanas o meses.",
+    "eng3Cta": "Hablar de un contrato",
     "proofTitle": "Pruebas, no promesas",
     "proofSub": "Tres casos de estudio de principio a fin, de la investigación al producto lanzado.",
     "tagSaas": "SaaS empresarial",
@@ -346,10 +346,16 @@
     "talkBody": "Comparte algunos detalles y te responderé con los siguientes pasos, plazos y alcance. O escríbeme directamente:",
     "portfolioTitle": "Este portafolio",
     "tagBuilt": "Diseñado y construido",
-    "portfolioDesc": "El sitio en el que estás: diseñado y luego construido por mí, con cada cambio medido."
+    "portfolioDesc": "El sitio en el que estás: diseñado y luego construido por mí, con cada cambio medido.",
+    "entrySub": "¿Contratas para un puesto o planeas un proyecto? Elige uno y el formulario de abajo estará listo.",
+    "entryJob": "Contrato para un puesto",
+    "entryProject": "Tengo un proyecto",
+    "howShipT": "Entregar y lanzar",
+    "howShipD": "Archivos de Figma listos para desarrollo, tokens y especificaciones, luego QA y apoyo en el lanzamiento. Puedo prototipar el front-end para demostrarlo.",
+    "talkBodyForm": "Comparte algunos detalles y te responderé con los siguientes pasos, plazos y alcance."
   },
   "inquiry": {
-    "title": "Cuéntame sobre tu proyecto",
+    "title": "Cuéntame sobre el puesto o el proyecto",
     "sub": "Cuanto más contexto compartas, más útil será mi primera respuesta.",
     "nameL": "Nombre *",
     "namePh": "Tu nombre completo",
@@ -391,7 +397,15 @@
     "errName": "El nombre es obligatorio",
     "errEmail": "Introduce un correo válido",
     "errType": "Elige un tipo de proyecto",
-    "errMsg": "Cuéntame un poco más (mínimo 10 caracteres)"
+    "errMsg": "Cuéntame un poco más (mínimo 10 caracteres)",
+    "kindLegend": "¿De qué se trata?",
+    "kindJob": "Un puesto",
+    "kindProject": "Un proyecto",
+    "roleTypeL": "Tipo de puesto *",
+    "tContract": "Puesto por contrato",
+    "messagePhJob": "El puesto, el equipo y lo que buscas…",
+    "messageLJob": "Sobre el puesto *",
+    "sendJob": "Enviar consulta"
   },
   "testimonials": {
     "title": "Lo que dicen de mí"
@@ -424,9 +438,36 @@
     "factsTitle": "Datos curiosos",
     "facts": [
       "Estudié anatomía humana antes que diseño.",
-      "En mi PS5: Ghost of Tsushima, Red Dead Redemption, Spider-Man 2.",
-      "Frijoles con plátano es mi comida reconfortante.",
-      "Y sí, swallow. Siempre swallow."
-    ]
+      "Frijoles y plátano. Siempre.",
+      "Amante del fútbol, fan del Arsenal desde 2008. Campeones de la Premier League 2025/26. #COYG"
+    ],
+    "factsSub": "Cuatro cosas que no caben en un CV.",
+    "gamesTitle": "En mi PS5 ahora mismo",
+    "nowPlaying": "Jugando ahora",
+    "gameGenreGhost": "Mundo abierto · Samurái",
+    "gameGenreRdr": "Mundo abierto · Western",
+    "gameGenreSpidey": "Acción · Superhéroes"
+  },
+  "aboutSkills": {
+    "title": "Habilidades",
+    "design": "Diseño",
+    "engineering": "Ingeniería e IA"
+  },
+  "contactLinks": {
+    "title": "Contáctame directamente",
+    "copyEmail": "Copiar correo",
+    "copyPhone": "Copiar teléfono",
+    "copied": "{{value}} copiado",
+    "copyFailed": "No se pudo copiar. Selecciónalo y cópialo tú."
+  },
+  "booking": {
+    "title": "Reservar una llamada",
+    "desc": "Elige el horario que te venga bien.",
+    "loading": "Cargando el calendario…",
+    "failedTitle": "El calendario no se cargó",
+    "failedBody": "Puede que tu navegador o tu red lo bloqueen. Abre la página de reservas en otra pestaña o escríbeme.",
+    "openPage": "Abrir página de reservas",
+    "email": "Escríbeme",
+    "close": "Cerrar"
   }
 }

@@ -11,6 +11,7 @@ import ScrollReveal from './ScrollReveal';
 import StaggeredReveal from './StaggeredReveal';
 import Icon3D from './Icon3D';
 import { z } from 'zod';
+import { BOOKING_URL } from '@/lib/booking';
 import { useTranslation } from 'react-i18next';
 
 const ease = [0.25, 0.1, 0.25, 1] as const;
@@ -90,7 +91,7 @@ const Contact = () => {
     { icon: <MapPin />, variant: 'rose' as const, label: t('contact.location'), value: t('contact.locationValue'), href: null },
     { icon: <Linkedin />, variant: 'accent' as const, label: t('contact.linkedin'), value: t('contact.linkedinValue'), href: "https://linkedin.com/in/qomardeentijani" },
     { icon: <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>, variant: 'primary' as const, label: t('contact.x'), value: "@the_Qomardeen", href: "https://x.com/the_Qomardeen" },
-    { icon: <Globe />, variant: 'teal' as const, label: t('contact.bookCall'), value: t('contact.bookCallValue'), href: "https://cal.com/the_Qomardeen" },
+    { icon: <Globe />, variant: 'teal' as const, label: t('contact.bookCall'), value: t('contact.bookCallValue'), href: BOOKING_URL },
   ];
 
   return (

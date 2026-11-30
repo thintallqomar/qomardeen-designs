@@ -293,9 +293,9 @@
     "eng2Title": "Aikin freelance",
     "eng2Body": "Dashboards, manhajojin yanar gizo da hanyoyin wayar hannu, daga farko har ƙarshe ko a cikin sprints na musamman.",
     "eng2Cta": "Fara aiki",
-    "eng3Title": "Tsarin ƙira da miƙa aiki",
-    "eng3Body": "Ɗakunan sassa, tokens da bayanai da ke sa abin da aka fitar ya yi daidai da zane.",
-    "eng3Cta": "Mu tattauna",
+    "eng3Title": "Kwangila",
+    "eng3Body": "Aiki na ƙayyadadden lokaci ko iyaka bayyananniya, a cikin ƙungiyarku na makonni ko watanni.",
+    "eng3Cta": "Mu tattauna kwangila",
     "proofTitle": "Shaida, ba alkawari ba",
     "proofSub": "Nazarin ayyuka uku daga farko zuwa ƙarshe, daga bincike zuwa samfurin da aka fitar.",
     "tagSaas": "SaaS na kamfani",
@@ -346,10 +346,16 @@
     "talkBody": "Raba ƴan bayanai kuma zan amsa da matakai na gaba, lokaci da iyakar aiki. Ko tuntuɓe ni kai tsaye:",
     "portfolioTitle": "Wannan portfolio",
     "tagBuilt": "An tsara kuma an gina",
-    "portfolioDesc": "Shafin da kake ciki: na tsara shi, sannan na gina shi da kaina, an auna kowane canji."
+    "portfolioDesc": "Shafin da kake ciki: na tsara shi, sannan na gina shi da kaina, an auna kowane canji.",
+    "entrySub": "Kuna ɗaukar ma'aikaci ko kuna shirin aiki? Zaɓi ɗaya, fom ɗin da ke ƙasa zai shirya.",
+    "entryJob": "Ina ɗaukar ma'aikaci",
+    "entryProject": "Ina da aiki",
+    "howShipT": "Miƙawa da ƙaddamarwa",
+    "howShipD": "Fayilolin Figma shirye don masu haɓakawa, tokens da bayanai, sannan QA da tallafin ƙaddamarwa. Zan iya yin samfurin front-end don tabbatarwa.",
+    "talkBodyForm": "Raba ƴan bayanai kuma zan amsa da matakai na gaba, lokaci da iyakar aiki."
   },
   "inquiry": {
-    "title": "Gaya mini game da aikinka",
+    "title": "Faɗa min game da aikin ko kuma aikin musamman",
     "sub": "Idan ka raba ƙarin bayani, amsata ta farko za ta fi amfani.",
     "nameL": "Suna *",
     "namePh": "Cikakken sunanka",
@@ -391,7 +397,15 @@
     "errName": "Ana buƙatar suna",
     "errEmail": "Shigar da imel mai inganci",
     "errType": "Zaɓi nau'in aiki",
-    "errMsg": "Ƙara gaya mini (aƙalla haruffa 10)"
+    "errMsg": "Ƙara gaya mini (aƙalla haruffa 10)",
+    "kindLegend": "Me ake magana a kai?",
+    "kindJob": "Aiki",
+    "kindProject": "Aikin musamman",
+    "roleTypeL": "Nau'in aiki *",
+    "tContract": "Aikin kwangila",
+    "messagePhJob": "Aikin, ƙungiyar, da abin da kuke nema…",
+    "messageLJob": "Game da aikin *",
+    "sendJob": "Aika buƙata"
   },
   "testimonials": {
     "title": "Abin da mutane ke cewa"
@@ -423,10 +437,37 @@
     ],
     "factsTitle": "Wasu abubuwa game da ni",
     "facts": [
-      "Na karanci ilimin jikin ɗan adam kafin ƙira.",
-      "A PS5 ɗina: Ghost of Tsushima, Red Dead Redemption, Spider-Man 2.",
-      "Wake da ayaba abincin da na fi so ne.",
-      "Kuma eh, tuwo. Kullum tuwo."
-    ]
+      "Na karanci ilimin jikin ɗan Adam kafin na karanci zane.",
+      "Wake da plantain. Kowane lokaci.",
+      "Mai son ƙwallon ƙafa, masoyin Arsenal tun 2008. Zakarun EPL 25/26. #COYG"
+    ],
+    "factsSub": "Abubuwa huɗu da ba sa shiga cikin CV.",
+    "gamesTitle": "A kan PS5 ɗina yanzu",
+    "nowPlaying": "Ina bugawa yanzu",
+    "gameGenreGhost": "Duniya a buɗe · Samurai",
+    "gameGenreRdr": "Duniya a buɗe · Western",
+    "gameGenreSpidey": "Faɗa · Jarumai"
+  },
+  "aboutSkills": {
+    "title": "Ƙwarewa",
+    "design": "Zane",
+    "engineering": "Injiniya da AI"
+  },
+  "contactLinks": {
+    "title": "Tuntuɓe ni kai tsaye",
+    "copyEmail": "Kwafi imel",
+    "copyPhone": "Kwafi lambar waya",
+    "copied": "An kwafi {{value}}",
+    "copyFailed": "Ba a iya kwafi ba. Zaɓe shi ka kwafa da kanka."
+  },
+  "booking": {
+    "title": "Shirya kira",
+    "desc": "Zaɓi lokacin da ya dace da kai.",
+    "loading": "Ana loda kalanda…",
+    "failedTitle": "Kalanda bai loda ba",
+    "failedBody": "Wataƙila burauzarka ko hanyar sadarwarka na toshe shi. Buɗe shafin shiri a sabon shafi, ko aiko min da imel.",
+    "openPage": "Buɗe shafin shiri",
+    "email": "Aiko min da imel",
+    "close": "Rufe"
   }
 }

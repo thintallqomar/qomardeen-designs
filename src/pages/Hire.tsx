@@ -1,8 +1,6 @@
-import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
-  ArrowRight, ArrowUpRight, Briefcase, CalendarDays, Code2, Layers,
-  Lightbulb, Linkedin, Mail, PenTool, Phone, Rocket,
+  ArrowRight, Briefcase, CalendarDays, FileSignature, Lightbulb, PenTool, Rocket, Send,
 } from 'lucide-react';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
@@ -14,44 +12,34 @@ import PageSEO from '@/components/PageSEO';
 import InquiryForm from '@/components/InquiryForm';
 import StickyHireBar from '@/components/StickyHireBar';
 import HeroGlow from '@/components/HeroGlow';
-import SplitPortrait from '@/components/SplitPortrait';
-import RollingNumber from '@/components/RollingNumber';
-import { useHiddenProjects } from '@/hooks/useSiteSettings';
 import CvDownloadButton from '@/components/CvDownloadButton';
 import Testimonials from '@/components/Testimonials';
+import ContactLinks from '@/components/hire/ContactLinks';
+import { openBooking } from '@/lib/booking';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { useLocalizedPath } from '@/hooks/useLocalizedNavigate';
-import uptimeCover from '@/assets/uptime-cover.png';
-import walpayCover from '@/assets/walpay/frame-01.png';
-import portfolioCover from '@/assets/portfolio/card.webp';
 
-const EMAIL = 'qomardeentijani@gmail.com';
-const BOOK_URL = 'https://cal.com/the_Qomardeen';
-const LINKEDIN_URL = 'https://linkedin.com/in/qomardeentijani';
+type Kind = 'job' | 'project';
+/** Jump to the enquiry form with "role" or "project" already chosen. */
+const toForm = (kind: Kind) => () => {
+  window.dispatchEvent(new CustomEvent('inquiry:kind', { detail: kind }));
+};
 
 const Hire = () => {
   const { t } = useTranslation();
-  const localizedPath = useLocalizedPath();
-  const hidden = useHiddenProjects();
 
-  const engagements = [
-    { icon: <Briefcase />, title: t('hire.eng1Title'), body: t('hire.eng1Body'), cta: t('hire.eng1Cta') },
-    { icon: <Rocket />, title: t('hire.eng2Title'), body: t('hire.eng2Body'), cta: t('hire.eng2Cta') },
-    { icon: <Layers />, title: t('hire.eng3Title'), body: t('hire.eng3Body'), cta: t('hire.eng3Cta') },
+  // Full-time first (and a little larger); freelance and contract are equally real options beside it.
+  const engagements: { icon: JSX.Element; title: string; body: string; cta: string; kind: Kind; lead?: boolean }[] = [
+    { icon: <Briefcase />, title: t('hire.eng1Title'), body: t('hire.eng1Body'), cta: t('hire.eng1Cta'), kind: 'job', lead: true },
+    { icon: <Rocket />, title: t('hire.eng2Title'), body: t('hire.eng2Body'), cta: t('hire.eng2Cta'), kind: 'project' },
+    { icon: <FileSignature />, title: t('hire.eng3Title'), body: t('hire.eng3Body'), cta: t('hire.eng3Cta'), kind: 'job' },
   ];
+  // Three stages: hand-off and delivery are one step (specs, then QA and launch support).
   const processSteps = [
     { icon: <Lightbulb />, title: t('hire.how1T'), description: t('hire.how1D') },
     { icon: <PenTool />, title: t('hire.how2T'), description: t('hire.how2D') },
-    { icon: <Code2 />, title: t('hire.how3T'), description: t('hire.how3D') },
-    { icon: <Rocket />, title: t('hire.how4T'), description: t('hire.how4D') },
+    { icon: <Rocket />, title: t('hire.howShipT'), description: t('hire.howShipD') },
   ];
-  const work = [
-    { title: 'UpTime CMMS', tag: t('hire.tagSaas'), desc: t('hire.uptimeDesc'), route: '/projects/uptime', image: uptimeCover },
-    { title: 'WalPay', tag: t('hire.tagFintech'), desc: t('hire.walpayDesc'), route: '/projects/walpay', image: walpayCover },
-    { title: t('hire.portfolioTitle'), tag: t('hire.tagBuilt'), desc: t('hire.portfolioDesc'), route: '/projects/portfolio', image: portfolioCover },
-  ];
-  const shownWork = work.filter(w => !hidden.has(w.route.split('/').pop() ?? ''));
-  const faqs = [2, 3, 5].map(n => ({ q: t(`hire.faq${n}Q`), a: t(`hire.faq${n}A`) }));
+  const faqs = [1, 2, 3, 5].map(n => ({ q: t(`hire.faq${n}Q`), a: t(`hire.faq${n}A`) }));
 
   return (
     <>
@@ -71,16 +59,16 @@ const Hire = () => {
                 <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] gap-10 lg:gap-14 items-center">
                   <ScrollReveal>
                     <div>
-                      <div className="inline-flex max-w-full items-center gap-2 px-4 py-2 rounded-full border border-border bg-secondary/60 text-xs sm:text-sm font-medium mb-6">
-                        <span className="relative flex h-2 w-2">
-                          <span className="absolute inline-flex h-full w-full rounded-full bg-success opacity-60 animate-ping" />
+                      <p className="inline-flex max-w-full items-center gap-2 px-4 py-2 rounded-full border border-border bg-secondary/60 text-xs sm:text-sm font-medium mb-6">
+                        <span className="relative flex h-2 w-2" aria-hidden="true">
+                          <span className="absolute inline-flex h-full w-full rounded-full bg-success opacity-60 animate-ping motion-reduce:animate-none" />
                           <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
                         </span>
                         <span>
                           <span className="sm:hidden">{t('hire.badgeNow')}</span>
                           <span className="hidden sm:inline">{t('hire.badgeImmediately')}</span> · {t('hire.badgeTz')}
                         </span>
-                      </div>
+                      </p>
                       <h1 className="t-display">
                         {t('nav.hire').toLocaleLowerCase()}<span className="text-primary">.</span>
                       </h1>
@@ -89,56 +77,36 @@ const Hire = () => {
                       </p>
                       <p className="t-lead mt-3 max-w-xl mb-8">{t('hire.intro')}</p>
                       <div className="flex flex-col sm:flex-row gap-3">
-                        <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" className="btn-primary group">
-                          <CalendarDays className="w-4 h-4" />
+                        <button type="button" onClick={e => openBooking(e.currentTarget)} aria-haspopup="dialog" className="btn-primary group">
+                          <CalendarDays className="w-4 h-4" aria-hidden="true" />
                           {t('hire.bookCall')}
-                          <ArrowRight className="w-4 h-4 rtl:rotate-180 group-hover:translate-x-1 transition-transform" />
-                        </a>
+                          <ArrowRight className="w-4 h-4 rtl:rotate-180 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                        </button>
                         <CvDownloadButton className="btn-outline" label={t('hire.downloadCv')} />
                       </div>
+                      {/* Direct lines, right where people look first (copy buttons beside email and phone) */}
+                      <ContactLinks className="mt-8" />
                     </div>
                   </ScrollReveal>
 
-                  {/* Identical to the Home hero portrait */}
-                  <SplitPortrait slot="hire" />
-                </div>
-              </div>
-            </section>
-
-            {/* ── Selected work ── */}
-            <section className="section-padding">
-              <div className="container-custom">
-                <ScrollReveal>
-                  <div className="mb-10 max-w-2xl">
-                    <h2 className="t-h2 mb-3">{t('hire.proofTitle')}</h2>
-                    <p className="text-muted-foreground">{t('hire.proofSub')}</p>
-                  </div>
-                </ScrollReveal>
-                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {shownWork.map(w => (
-                    <Link
-                      key={w.title}
-                      to={localizedPath(w.route)}
-                      className="group block rounded-2xl border border-border bg-card overflow-hidden hover:shadow-elegant transition-shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                    >
-                      <div className="aspect-video bg-muted overflow-hidden">
-                        <img src={w.image} alt={`${w.title}`} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  {/* A compact way into the enquiry form further down */}
+                  <ScrollReveal delay={0.1}>
+                    <div className="inquiry-glass p-6 md:p-8">
+                      <span className="grid h-11 w-11 place-items-center rounded-2xl bg-primary/10 text-primary mb-5" aria-hidden="true">
+                        <Send className="h-5 w-5" />
+                      </span>
+                      <h2 className="t-h3">{t('inquiry.title')}</h2>
+                      <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{t('hire.entrySub')}</p>
+                      <div className="mt-6 grid gap-3">
+                        <a href="#contact" onClick={toForm('job')} className="btn-primary justify-between">
+                          {t('hire.entryJob')} <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
+                        </a>
+                        <a href="#contact" onClick={toForm('project')} className="btn-outline justify-between">
+                          {t('hire.entryProject')} <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
+                        </a>
                       </div>
-                      <div className="p-5">
-                        <span className="text-xs font-semibold uppercase tracking-widest text-primary">{w.tag}</span>
-                        <h3 className="t-h3 mt-1 mb-1.5">{w.title}</h3>
-                        <p className="text-sm text-muted-foreground mb-4">{w.desc}</p>
-                        <span className="inline-flex items-center gap-1.5 text-sm font-semibold">
-                          {t('hire.viewCase')} <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                        </span>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-                <div className="mt-8">
-                  <Link to={localizedPath('/projects')} className="btn-outline">
-                    {t('hire.seeAll')} <ArrowRight className="w-4 h-4 rtl:rotate-180" />
-                  </Link>
+                    </div>
+                  </ScrollReveal>
                 </div>
               </div>
             </section>
@@ -152,14 +120,14 @@ const Hire = () => {
                     <p className="text-muted-foreground">{t('hire.waysSub')}</p>
                   </div>
                 </ScrollReveal>
-                <StaggeredReveal className="grid md:grid-cols-3 gap-5" staggerDelay={0.1}>
+                <StaggeredReveal className="grid md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)_minmax(0,1fr)] gap-5" staggerDelay={0.1}>
                   {engagements.map(e => (
-                    <div key={e.title} className="card-elegant flex flex-col h-full">
+                    <div key={e.title} className={`card-elegant flex flex-col h-full ${e.lead ? 'border-primary/40 bg-primary/[0.04] md:p-8' : ''}`}>
                       <Icon3D variant="primary" size="md" className="mb-4">{e.icon}</Icon3D>
-                      <h3 className="t-h3 mb-2">{e.title}</h3>
+                      <h3 className={`${e.lead ? 't-h2 !text-2xl' : 't-h3'} mb-2`}>{e.title}</h3>
                       <p className="text-sm text-muted-foreground leading-relaxed mb-5 flex-1">{e.body}</p>
-                      <a href="#contact" className="inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-primary hover:underline">
-                        {e.cta} <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+                      <a href="#contact" onClick={toForm(e.kind)} className={e.lead ? 'btn-primary self-start' : 'inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-primary hover:underline'}>
+                        {e.cta} <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
                       </a>
                     </div>
                   ))}
@@ -173,12 +141,12 @@ const Hire = () => {
                 <ScrollReveal>
                   <h2 className="t-h2 mb-10">{t('hire.howTitle')}</h2>
                 </ScrollReveal>
-                <StaggeredReveal className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5" staggerDelay={0.1}>
+                <StaggeredReveal className="grid md:grid-cols-3 gap-5" staggerDelay={0.1}>
                   {processSteps.map((s, i) => (
                     <div key={s.title} className="card-elegant h-full">
                       <div className="flex items-center justify-between mb-4">
                         <Icon3D variant="primary" size="md">{s.icon}</Icon3D>
-                        <span className="text-sm font-semibold text-muted-foreground tabular-nums"><RollingNumber value={i + 1} pad={2} /></span>
+                        <span className="text-sm font-semibold text-muted-foreground tabular-nums">{String(i + 1).padStart(2, '0')}</span>
                       </div>
                       <h3 className="font-semibold mb-1.5">{s.title}</h3>
                       <p className="text-sm text-muted-foreground leading-relaxed">{s.description}</p>
@@ -217,19 +185,7 @@ const Hire = () => {
                   <ScrollReveal>
                     <div className="mb-10">
                       <h2 className="t-h2 mb-3">{t('hire.talkTitle')}</h2>
-                      <p className="text-muted-foreground max-w-xl mb-2">{t('hire.talkBody')}</p>
-                      {/* Direct lines, carried over from the old Contact page */}
-                      <div className="flex flex-wrap items-center gap-x-5 text-sm text-muted-foreground">
-                        <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-1.5 py-2 hover:text-primary transition-colors">
-                          <Mail className="w-4 h-4" /> {EMAIL}
-                        </a>
-                        <a href="tel:+2348139469192" className="inline-flex items-center gap-1.5 py-2 hover:text-primary transition-colors">
-                          <Phone className="w-4 h-4" /> +234 813 946 9192
-                        </a>
-                        <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 py-2 hover:text-primary transition-colors">
-                          <Linkedin className="w-4 h-4" /> LinkedIn
-                        </a>
-                      </div>
+                      <p className="text-muted-foreground max-w-xl">{t('hire.talkBodyForm')}</p>
                     </div>
                   </ScrollReveal>
                   <ScrollReveal delay={0.1}>
@@ -242,7 +198,7 @@ const Hire = () => {
           <Footer />
         </div>
       </PageTransition>
-      <StickyHireBar bookUrl={BOOK_URL} />
+      <StickyHireBar />
     </>
   );
 };

@@ -89,38 +89,42 @@ const SplitPortrait = ({
 
   return (
     <div className={`flex w-full flex-col items-center ${className}`}>
-      <div
-        className="relative w-full max-w-[22rem] sm:max-w-[26rem] lg:max-w-[30rem] aspect-square select-none"
-        style={{ WebkitMaskImage: BLEND, maskImage: BLEND }}
-      >
-        <img
-          src={designerImg}
-          alt={t('hero.portraitAlt')}
-          className="absolute inset-0 w-full h-full object-contain object-bottom"
-          loading="eager"
-          {...{ fetchpriority: 'high' }}
-          decoding="async"
-          draggable={false}
-          onError={() => setFailed(true)}
-        />
-        {split && <motion.img
-          src={builderImg}
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-contain object-bottom"
-          style={{ clipPath: clip, WebkitClipPath: clip }}
-          decoding="async"
-          draggable={false}
-          onError={() => setFailed(true)}
-        />}
-        {/* the seam */}
-        {split && <motion.div aria-hidden="true" className="absolute top-[6%] bottom-0 w-px bg-primary/70" style={{ left }}>
-          <span className="absolute top-[18%] -translate-x-1/2 grid h-7 w-7 place-items-center rounded-full border border-primary/60 bg-background/80 backdrop-blur text-[10px] font-mono text-primary">
-            {'</>'}
-          </span>
-        </motion.div>}
-        {/* soft floor so the shoulders sit on the page instead of ending in a hard line */}
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/5 bg-gradient-to-t from-background to-transparent" />
+      {/* Same frame as every portrait on the site: 59:44 (a 1180×880 photo), up to 654px wide.
+          The cut-out is square, so it sits centred in the frame at full height: nothing is cropped or stretched. */}
+      <div className="relative w-full max-w-[40.875rem] aspect-[59/44] select-none">
+        <div
+          className="absolute inset-y-0 left-1/2 -translate-x-1/2 aspect-square h-full"
+          style={{ WebkitMaskImage: BLEND, maskImage: BLEND }}
+        >
+          <img
+            src={designerImg}
+            alt={t('hero.portraitAlt')}
+            className="absolute inset-0 w-full h-full object-contain object-bottom"
+            loading="eager"
+            {...{ fetchpriority: 'high' }}
+            decoding="async"
+            draggable={false}
+            onError={() => setFailed(true)}
+          />
+          {split && <motion.img
+            src={builderImg}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-contain object-bottom"
+            style={{ clipPath: clip, WebkitClipPath: clip }}
+            decoding="async"
+            draggable={false}
+            onError={() => setFailed(true)}
+          />}
+          {/* the seam */}
+          {split && <motion.div aria-hidden="true" className="absolute top-[6%] bottom-0 w-px bg-primary/70" style={{ left }}>
+            <span className="absolute top-[18%] -translate-x-1/2 grid h-7 w-7 place-items-center rounded-full border border-primary/60 bg-background/80 backdrop-blur text-[10px] font-mono text-primary">
+              {'</>'}
+            </span>
+          </motion.div>}
+          {/* soft floor so the shoulders sit on the page instead of ending in a hard line */}
+          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/5 bg-gradient-to-t from-background to-transparent" />
+        </div>
       </div>
       {split && !split.fine && <SplitToggle raw={split.raw} />}
     </div>

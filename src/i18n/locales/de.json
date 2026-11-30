@@ -293,9 +293,9 @@
     "eng2Title": "Freelance-Projekt",
     "eng2Body": "Dashboards, Web-Apps und mobile Flows, von Anfang bis Ende oder in gezielten Sprints.",
     "eng2Cta": "Projekt starten",
-    "eng3Title": "Designsystem & Übergabe",
-    "eng3Body": "Komponentenbibliotheken, Tokens und Spezifikationen, damit das Ausgelieferte dem Design treu bleibt.",
-    "eng3Cta": "Gemeinsam besprechen",
+    "eng3Title": "Vertragseinsatz",
+    "eng3Body": "Eine befristete Rolle oder ein klarer Umfang, wochen- oder monatelang in Ihrem Team.",
+    "eng3Cta": "Über einen Vertrag sprechen",
     "proofTitle": "Belege statt Versprechen",
     "proofSub": "Drei durchgängige Fallstudien, von der Recherche bis zum ausgelieferten Produkt.",
     "tagSaas": "Enterprise-SaaS",
@@ -346,10 +346,16 @@
     "talkBody": "Nennen Sie mir ein paar Details, und ich melde mich mit nächsten Schritten, Zeitrahmen und Umfang. Oder direkt:",
     "portfolioTitle": "Dieses Portfolio",
     "tagBuilt": "Gestaltet & gebaut",
-    "portfolioDesc": "Die Website, auf der Sie gerade sind: von mir gestaltet und gebaut, jede Änderung gemessen."
+    "portfolioDesc": "Die Website, auf der Sie gerade sind: von mir gestaltet und gebaut, jede Änderung gemessen.",
+    "entrySub": "Sie stellen ein oder planen ein Projekt? Wählen Sie aus, und das Formular unten ist vorbereitet.",
+    "entryJob": "Ich stelle ein",
+    "entryProject": "Ich habe ein Projekt",
+    "howShipT": "Übergeben & launchen",
+    "howShipD": "Entwicklerfertige Figma-Dateien, Tokens und Specs, danach QA und Launch-Support. Ich kann das Front-end prototypen, um es zu beweisen.",
+    "talkBodyForm": "Nennen Sie mir ein paar Details, und ich melde mich mit nächsten Schritten, Zeitrahmen und Umfang."
   },
   "inquiry": {
-    "title": "Erzählen Sie mir von Ihrem Projekt",
+    "title": "Erzählen Sie mir von der Stelle oder dem Projekt",
     "sub": "Je mehr Kontext Sie teilen, desto hilfreicher wird meine erste Antwort.",
     "nameL": "Name *",
     "namePh": "Ihr vollständiger Name",
@@ -391,7 +397,15 @@
     "errName": "Name ist erforderlich",
     "errEmail": "Geben Sie eine gültige E-Mail ein",
     "errType": "Wählen Sie eine Projektart",
-    "errMsg": "Erzählen Sie mir etwas mehr (mind. 10 Zeichen)"
+    "errMsg": "Erzählen Sie mir etwas mehr (mind. 10 Zeichen)",
+    "kindLegend": "Worum geht es?",
+    "kindJob": "Eine Stelle",
+    "kindProject": "Ein Projekt",
+    "roleTypeL": "Art der Stelle *",
+    "tContract": "Vertragsrolle",
+    "messagePhJob": "Die Stelle, das Team und was Sie suchen…",
+    "messageLJob": "Zur Stelle *",
+    "sendJob": "Anfrage senden"
   },
   "testimonials": {
     "title": "Das sagen andere"
@@ -423,10 +437,37 @@
     ],
     "factsTitle": "Zufällige Fakten",
     "facts": [
-      "Vor dem Design habe ich Humananatomie studiert.",
-      "Auf meiner PS5: Ghost of Tsushima, Red Dead Redemption, Spider-Man 2.",
-      "Bohnen mit Kochbanane sind mein Wohlfühlessen.",
-      "Und ja, Swallow. Immer Swallow."
-    ]
+      "Ich habe Humananatomie studiert, bevor ich Design studiert habe.",
+      "Bohnen und Kochbananen. Immer.",
+      "Fußballfan, Arsenal-Anhänger seit 2008. Premier-League-Meister 2025/26. #COYG"
+    ],
+    "factsSub": "Vier Dinge, die in keinen Lebenslauf passen.",
+    "gamesTitle": "Gerade auf meiner PS5",
+    "nowPlaying": "Läuft gerade",
+    "gameGenreGhost": "Open World · Samurai",
+    "gameGenreRdr": "Open World · Western",
+    "gameGenreSpidey": "Action · Superhelden"
+  },
+  "aboutSkills": {
+    "title": "Fähigkeiten",
+    "design": "Design",
+    "engineering": "Engineering und KI"
+  },
+  "contactLinks": {
+    "title": "Direkt erreichen",
+    "copyEmail": "E-Mail kopieren",
+    "copyPhone": "Telefonnummer kopieren",
+    "copied": "{{value}} kopiert",
+    "copyFailed": "Kopieren nicht möglich. Bitte markieren und selbst kopieren."
+  },
+  "booking": {
+    "title": "Gespräch buchen",
+    "desc": "Wählen Sie einen passenden Termin.",
+    "loading": "Kalender wird geladen…",
+    "failedTitle": "Der Kalender wurde nicht geladen",
+    "failedBody": "Ihr Browser oder Netzwerk blockiert ihn eventuell. Öffnen Sie die Buchungsseite in einem neuen Tab oder schreiben Sie mir.",
+    "openPage": "Buchungsseite öffnen",
+    "email": "E-Mail schreiben",
+    "close": "Schließen"
   }
 }

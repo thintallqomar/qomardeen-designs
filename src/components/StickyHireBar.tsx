@@ -2,12 +2,14 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { CalendarDays } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { openBooking } from '@/lib/booking';
 
 /**
  * Mobile-only "Book a call" bar that slides up once the visitor scrolls past the top of the Hire page.
  * It sits below the chat bubble (z-40 vs z-50) and leaves the bottom-right corner free for it.
  */
-const StickyHireBar = ({ bookUrl }: { bookUrl: string }) => {
+/** Opens the same booking pop-up as the Hire hero (see src/lib/booking.ts). */
+const StickyHireBar = () => {
   const [show, setShow] = useState(false);
   const { t } = useTranslation();
 
@@ -31,16 +33,16 @@ const StickyHireBar = ({ bookUrl }: { bookUrl: string }) => {
       }`}
       style={{ paddingBottom: 'calc(0.75rem + env(safe-area-inset-bottom, 0px))' }}
     >
-      <a
-        href={bookUrl}
-        target="_blank"
-        rel="noopener noreferrer"
+      <button
+        type="button"
+        onClick={e => openBooking(e.currentTarget)}
+        aria-haspopup="dialog"
         tabIndex={show ? 0 : -1}
         className="btn-primary w-full !px-4 !py-3"
       >
         <CalendarDays className="w-4 h-4" />
         {t('hire.bookCall')}
-      </a>
+      </button>
     </div>,
     document.body,
   );

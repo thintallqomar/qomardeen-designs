@@ -293,9 +293,9 @@
     "eng2Title": "Iṣẹ́ àkànṣe aládàáṣe",
     "eng2Body": "Dashboard, áàpù wẹ́ẹ̀bù àti ìlànà orí fóònù, láti ìbẹ̀rẹ̀ dé òpin tàbí ní àwọn sprint pàtó.",
     "eng2Cta": "Bẹ̀rẹ̀ iṣẹ́ àkànṣe",
-    "eng3Title": "Ètò àpẹẹrẹ àti ìfisílẹ̀",
-    "eng3Body": "Àkójọ àwọn èròjà, token àti àlàyé tó ń jẹ́ kí ohun tí a gbé jáde bá àpẹẹrẹ mu.",
-    "eng3Cta": "Jẹ́ ká sọ̀rọ̀",
+    "eng3Title": "Iṣẹ́ àdéhùn",
+    "eng3Body": "Iṣẹ́ alákòókò tàbí ààlà iṣẹ́ tó ṣe kedere, nínú ẹgbẹ́ yín fún ọ̀sẹ̀ tàbí oṣù.",
+    "eng3Cta": "Sọ̀rọ̀ nípa àdéhùn",
     "proofTitle": "Ẹ̀rí, kì í ṣe àwọn ìlérí",
     "proofSub": "Ìwádìí iṣẹ́ mẹ́ta láti ìbẹ̀rẹ̀ dé òpin, láti ìwádìí dé ọjà tí a ti tú jáde.",
     "tagSaas": "SaaS ilé-iṣẹ́",
@@ -346,10 +346,16 @@
     "talkBody": "Sọ àwọn àlàyé díẹ̀, màá sì fèsì pẹ̀lú ìgbésẹ̀ tó kàn, àkókò àti ààlà iṣẹ́. Tàbí kàn sí mi tààrà:",
     "portfolioTitle": "Portfolio yìí",
     "tagBuilt": "Àpẹẹrẹ àti kíkọ́",
-    "portfolioDesc": "Ojú-ìwé tí o wà yìí: mo ṣe àpẹẹrẹ rẹ̀, mo sì kọ́ ọ fúnra mi, a sì wọn gbogbo àyípadà."
+    "portfolioDesc": "Ojú-ìwé tí o wà yìí: mo ṣe àpẹẹrẹ rẹ̀, mo sì kọ́ ọ fúnra mi, a sì wọn gbogbo àyípadà.",
+    "entrySub": "Ṣé ẹ ń gbaṣẹ́ tàbí ẹ ń ṣètò iṣẹ́ àkànṣe? Yan ọ̀kan, fọ́ọ̀mù ìsàlẹ̀ yóò sì ti ṣetán.",
+    "entryJob": "Mò ń gbaṣẹ́",
+    "entryProject": "Mo ní iṣẹ́ àkànṣe",
+    "howShipT": "Ìfijiṣẹ́ àti ìgbéjáde",
+    "howShipD": "Fáìlì Figma tó ṣetán fún olùdàgbàsókè, token àti àlàyé, lẹ́yìn náà QA àti ìrànlọ́wọ́ ìgbéjáde. Mo lè ṣe àpẹẹrẹ front-end láti fi hàn.",
+    "talkBodyForm": "Sọ àwọn àlàyé díẹ̀, màá sì fèsì pẹ̀lú ìgbésẹ̀ tó kàn, àkókò àti ààlà iṣẹ́."
   },
   "inquiry": {
-    "title": "Sọ nípa iṣẹ́ àkànṣe rẹ fún mi",
+    "title": "Sọ fún mi nípa iṣẹ́ náà tàbí iṣẹ́ àkànṣe",
     "sub": "Bí o bá ṣe pín àyíká iṣẹ́ sí i, bẹ́ẹ̀ ni ìdáhùn mi àkọ́kọ́ yóò wúlò sí i.",
     "nameL": "Orúkọ *",
     "namePh": "Orúkọ rẹ pípé",
@@ -391,7 +397,15 @@
     "errName": "Orúkọ ṣe pàtàkì",
     "errEmail": "Tẹ ímeèlì tó tọ́",
     "errType": "Yan irú iṣẹ́ àkànṣe",
-    "errMsg": "Sọ díẹ̀ sí i fún mi (o kéré tán àmì 10)"
+    "errMsg": "Sọ díẹ̀ sí i fún mi (o kéré tán àmì 10)",
+    "kindLegend": "Kí ni ó jẹ́ nípa?",
+    "kindJob": "Iṣẹ́",
+    "kindProject": "Iṣẹ́ àkànṣe",
+    "roleTypeL": "Irú iṣẹ́ *",
+    "tContract": "Iṣẹ́ àdéhùn",
+    "messagePhJob": "Iṣẹ́ náà, ẹgbẹ́ náà, àti ohun tí ẹ ń wá…",
+    "messageLJob": "Nípa iṣẹ́ náà *",
+    "sendJob": "Fi ìbéèrè ránṣẹ́"
   },
   "testimonials": {
     "title": "Ohun tí àwọn ènìyàn sọ"
@@ -423,10 +437,37 @@
     ],
     "factsTitle": "Àwọn òtítọ́ díẹ̀",
     "facts": [
-      "Mo kẹ́kọ̀ọ́ nípa ara ènìyàn kí n tó kọ́ àpẹẹrẹ.",
-      "Lórí PS5 mi: Ghost of Tsushima, Red Dead Redemption, Spider-Man 2.",
-      "Ẹ̀wà àti dòdò ni oúnjẹ tí mo fẹ́ràn jù.",
-      "Bẹ́ẹ̀ni, swallow. Swallow nígbà gbogbo."
-    ]
+      "Mo kẹ́kọ̀ọ́ anatomy ènìyàn kí n tó kẹ́kọ̀ọ́ àpẹẹrẹ.",
+      "Ẹ̀wà àti dòdò. Nígbà gbogbo.",
+      "Olólùfẹ́ bọ́ọ̀lù, olùfẹ́ Arsenal láti 2008. Aṣíwájú EPL 25/26. #COYG"
+    ],
+    "factsSub": "Ohun mẹ́rin tí kò lè wọ inú CV.",
+    "gamesTitle": "Lórí PS5 mi báyìí",
+    "nowPlaying": "Mò ń ṣe é báyìí",
+    "gameGenreGhost": "Ayé ṣíṣí · Samurai",
+    "gameGenreRdr": "Ayé ṣíṣí · Western",
+    "gameGenreSpidey": "Ìjà · Akọni"
+  },
+  "aboutSkills": {
+    "title": "Ọgbọ́n iṣẹ́",
+    "design": "Àpẹẹrẹ",
+    "engineering": "Ìmọ̀-ẹ̀rọ àti AI"
+  },
+  "contactLinks": {
+    "title": "Kàn sí mi tààrà",
+    "copyEmail": "Ṣe ẹ̀dà ímeèlì",
+    "copyPhone": "Ṣe ẹ̀dà nọ́ńbà fóònù",
+    "copied": "A ti ṣe ẹ̀dà {{value}}",
+    "copyFailed": "Kò ṣeé ṣe ẹ̀dà. Yàn án kí o sì ṣe ẹ̀dà rẹ̀ fúnra rẹ."
+  },
+  "booking": {
+    "title": "Ṣètò ìpè",
+    "desc": "Yan àkókò tó bá ọ mu.",
+    "loading": "Kàlẹ́ńdà ń gbé wọlé…",
+    "failedTitle": "Kàlẹ́ńdà kò gbé wọlé",
+    "failedBody": "Ó ṣeé ṣe kí aṣàwákiri tàbí nẹ́tíwọ́ọ̀kì rẹ dí i lọ́wọ́. Ṣí ojú-ìwé ìṣètò ní táàbù tuntun, tàbí fi ímeèlì ránṣẹ́ sí mi.",
+    "openPage": "Ṣí ojú-ìwé ìṣètò",
+    "email": "Fi ímeèlì ránṣẹ́",
+    "close": "Pa á dé"
   }
 }

@@ -293,9 +293,9 @@
     "eng2Title": "Freelance project",
     "eng2Body": "Dashboards, web apps and mobile flows, from start to finish or for focused sprints.",
     "eng2Cta": "Start project",
-    "eng3Title": "Design system and handoff",
-    "eng3Body": "Component libraries, tokens and specs wey make wetin dey ship match the design.",
-    "eng3Cta": "Make we talk",
+    "eng3Title": "Contract work",
+    "eng3Body": "Role wey get end date or clear scope, inside your team for weeks or months.",
+    "eng3Cta": "Make we talk contract",
     "proofTitle": "Proof, no be promise",
     "proofSub": "Three case studies from start to finish, from research reach product wey don ship.",
     "tagSaas": "Enterprise SaaS",
@@ -346,10 +346,16 @@
     "talkBody": "Share small details and I go reply with next steps, timing and scope. Or reach me direct:",
     "portfolioTitle": "Dis portfolio",
     "tagBuilt": "Designed & built",
-    "portfolioDesc": "Di site wey you dey so: I design am, then I build am myself, and I measure every change."
+    "portfolioDesc": "Di site wey you dey so: I design am, then I build am myself, and I measure every change.",
+    "entrySub": "You dey hire or you dey plan project? Pick one and the form below go ready for you.",
+    "entryJob": "I dey hire",
+    "entryProject": "I get project",
+    "howShipT": "Hand off & ship",
+    "howShipD": "Figma files wey developers fit use, tokens and specs, then QA and launch support. I fit prototype the front-end to show am.",
+    "talkBodyForm": "Share small details and I go reply with next steps, timing and scope."
   },
   "inquiry": {
-    "title": "Tell me about your project",
+    "title": "Tell me about the role or the project",
     "sub": "Di more context you share, di more useful my first reply go be.",
     "nameL": "Name *",
     "namePh": "Your full name",
@@ -391,7 +397,15 @@
     "errName": "Name dey required",
     "errEmail": "Put correct email",
     "errType": "Choose project type",
-    "errMsg": "Tell me small more (10+ characters)"
+    "errMsg": "Tell me small more (10+ characters)",
+    "kindLegend": "Wetin e concern?",
+    "kindJob": "Role",
+    "kindProject": "Project",
+    "roleTypeL": "Role type *",
+    "tContract": "Contract role",
+    "messagePhJob": "The role, the team, and wetin you dey find…",
+    "messageLJob": "About the role *",
+    "sendJob": "Send am"
   },
   "testimonials": {
     "title": "Wetin people dey talk"
@@ -423,10 +437,37 @@
     ],
     "factsTitle": "Small facts about me",
     "facts": [
-      "I study human anatomy before I study design.",
-      "For my PS5: Ghost of Tsushima, Red Dead Redemption, Spider-Man 2.",
-      "Beans and plantain na my comfort food.",
-      "And yes, swallow. Always swallow."
-    ]
+      "I read human anatomy before I read design.",
+      "Beans and plantain. Every time.",
+      "Football lover, Arsenal fan since '08. 25/26 EPL Champions. #COYG"
+    ],
+    "factsSub": "Four tins wey no fit enter CV.",
+    "gamesTitle": "Wetin dey my PS5 now",
+    "nowPlaying": "I dey play am now",
+    "gameGenreGhost": "Open world · Samurai",
+    "gameGenreRdr": "Open world · Western",
+    "gameGenreSpidey": "Action · Superhero"
+  },
+  "aboutSkills": {
+    "title": "Skills",
+    "design": "Design",
+    "engineering": "Engineering and AI"
+  },
+  "contactLinks": {
+    "title": "Reach me direct",
+    "copyEmail": "Copy email",
+    "copyPhone": "Copy phone number",
+    "copied": "{{value}} don copy",
+    "copyFailed": "E no copy. Select am and copy am yourself."
+  },
+  "booking": {
+    "title": "Book call",
+    "desc": "Pick time wey work for you.",
+    "loading": "Calendar dey load…",
+    "failedTitle": "Calendar no load",
+    "failedBody": "Your browser or network fit dey block am. Open the booking page for new tab, or send me email.",
+    "openPage": "Open booking page",
+    "email": "Send me email",
+    "close": "Close"
   }
 }

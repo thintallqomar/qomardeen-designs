@@ -1,4 +1,5 @@
-import { GraduationCap, Briefcase, MapPin, Award } from 'lucide-react';
+import { GraduationCap, Briefcase, MapPin, Award, Wrench } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { useAboutContent } from '@/hooks/useAboutContent';
 import ScrollReveal from './ScrollReveal';
@@ -7,8 +8,15 @@ import Icon3D from './Icon3D';
 
 const ease = [0.25, 0.1, 0.25, 1] as const;
 
+/** Product names stay as they are in every language; only the group names are translated. */
+const SKILLS = [
+  { key: 'design', items: ['Figma', 'Figma Make', 'FigJam'] },
+  { key: 'engineering', items: ['Claude', 'Claude Code', 'ChatGPT', 'GitHub'] },
+] as const;
+
 const About = () => {
   const c = useAboutContent();
+  const { t } = useTranslation();
   return (
     <section id="about" className="section-padding bg-muted/30">
       <div className="container-custom">
@@ -99,6 +107,31 @@ const About = () => {
                   </li>
                 ))}
               </ul>
+            </motion.div>
+
+            {/* Skills: the tools I actually use, no levels or years */}
+            <motion.div
+              id="skills"
+              className="grid md:grid-cols-[220px_minmax(0,1fr)] gap-5 md:gap-10 border-t border-border pt-7 md:pt-8 scroll-mt-20"
+            >
+              <div className="flex items-center gap-3">
+                <Icon3D variant="primary" size="md">
+                  <Wrench />
+                </Icon3D>
+                <h3 className="t-h3">{t('aboutSkills.title')}</h3>
+              </div>
+              <div className="grid sm:grid-cols-2 gap-x-8">
+                {SKILLS.map(group => (
+                  <div key={group.key} className="border-t border-border py-4">
+                    <h4 className="font-medium mb-3">{t(`aboutSkills.${group.key}`)}</h4>
+                    <ul className="flex flex-wrap gap-2" aria-label={t(`aboutSkills.${group.key}`)}>
+                      {group.items.map(item => (
+                        <li key={item} className="rounded-full border border-border bg-secondary/40 px-3 py-1.5 text-sm">{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
             </motion.div>
           </StaggeredReveal>
 

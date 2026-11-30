@@ -11,6 +11,7 @@ import { useTranslation } from "react-i18next";
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
 import AIAssistantWidget from "./components/AIAssistantWidget";
+import BookingDialog from "./components/BookingDialog";
 import { useVisitorTracking } from "./hooks/useVisitorTracking";
 import { supportedLanguages, rtlLanguages, type SupportedLanguage } from "./i18n";
 import { useStaffAuth } from "./hooks/useStaffAuth";
@@ -266,6 +267,7 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
+      <BookingDialog />
       <BrowserRouter>
         <AnimatedRoutes />
         <AIAssistantWidget />

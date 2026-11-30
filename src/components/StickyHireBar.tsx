@@ -15,14 +15,22 @@ const StickyHireBar = () => {
 
   useEffect(() => {
     // Hide again once the contact section (which has its own Book a call button) is on screen.
-    const onScroll = () => {
-      const contact = document.getElementById('contact');
-      const contactVisible = contact ? contact.getBoundingClientRect().top < window.innerHeight * 0.85 : false;
-      setShow(window.scrollY > 520 && !contactVisible);
+    // Watched with an IntersectionObserver rather than measured on every scroll, which forced a layout per event.
+    let contactVisible = false;
+    let shown = false;
+    // Only touches React state when the bar actually shows or hides, not on every scroll event.
+    const update = () => {
+      const next = window.scrollY > 520 && !contactVisible;
+      if (next !== shown) { shown = next; setShow(next); }
     };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const contact = document.getElementById('contact');
+    const io = contact
+      ? new IntersectionObserver(([e]) => { contactVisible = e.isIntersecting || e.boundingClientRect.top < 0; update(); }, { rootMargin: '0px 0px -15% 0px' })
+      : null;
+    if (contact && io) io.observe(contact);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => { io?.disconnect(); window.removeEventListener('scroll', update); };
   }, []);
 
   return createPortal(

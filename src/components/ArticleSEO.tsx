@@ -83,7 +83,7 @@ const ArticleSEO = ({ post }: ArticleSEOProps) => {
     setMeta('og:description', post.seo.metaDescription, true);
     setMeta('og:type', 'article', true);
     setMeta('og:url', url, true);
-    setMeta('og:site_name', 'DesignQit', true);
+    setMeta('og:site_name', 'Qomardeen Tijani', true);
     setMeta('og:locale', currentLang.replace('-', '_'), true);
     setMeta('og:image', absoluteImage, true);
     setMeta('og:image:alt', imageAlt, true);
@@ -124,7 +124,7 @@ const ArticleSEO = ({ post }: ArticleSEOProps) => {
     document.head.appendChild(script);
 
     return () => {
-      document.title = 'DesignQit — Qomardeen Tijani';
+      document.title = 'Qomardeen Tijani — Product Designer (UI/UX) · Fintech & SaaS';
       const schemaScript = document.getElementById('article-schema');
       if (schemaScript) schemaScript.remove();
       document

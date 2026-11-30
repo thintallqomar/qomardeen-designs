@@ -1132,7 +1132,8 @@ html { position: relative; }
   color: hsl(var(--primary));
 }
 .now-playing-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 14px; }
-.now-playing-bars i { width: 3px; border-radius: 2px; background: currentColor; animation: np-bar 1s ease-in-out infinite; transform-origin: bottom; }
+.now-playing-bars i { width: 3px; border-radius: 2px; background: currentColor; animation: np-bar 1s ease-in-out infinite; animation-play-state: paused; transform-origin: bottom; }
+.now-playing[data-playing] .now-playing-bars i { animation-play-state: running; }
 .now-playing-bars i:nth-child(1) { height: 6px; }
 .now-playing-bars i:nth-child(2) { height: 12px; animation-delay: 0.2s; }
 .now-playing-bars i:nth-child(3) { height: 8px; animation-delay: 0.4s; }

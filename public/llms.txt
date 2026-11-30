@@ -1,29 +1,31 @@
-# DesignQit — Qomardeen Tijani
+# Qomardeen Tijani — Product Designer (UI/UX)
 
-> Portfolio of Qomardeen Tijani, a product designer who builds: he designs products, then builds them. Case studies, essays, and contact.
+> Portfolio of Qomardeen Tijani, a product designer in Nigeria who designs fintech and SaaS products, then builds them with code and AI. Case studies, writing, and how to hire him.
 
-Qomardeen Tijani is a Product Designer focused on building scalable, user-centered digital products — fintech, SaaS dashboards, and AI-native tools. This site collects shipped case studies, written essays on design and AI, and the entry points for hiring or collaboration.
+Qomardeen designs end to end: research, flows, UI and design systems in Figma, then front-end builds (this site is one). He is open to Product and UI/UX roles (remote, local or international) and to freelance or contract projects. The site is available in 11 languages: en, fr, es, de, pt, ru, ar, yo, ha, ig, pcm (replace /en/ in any link).
 
 ## Pages
 
-- [Home](/en): Overview of work, profile, and featured projects.
-- [About](/en/about): Background, education, and design philosophy.
-- [Projects](/en/projects): Case studies of shipped product work.
-- [Architecture](/en/architecture): How systems are designed beyond the interface.
-- [Hire](/en/hire): Availability, process, and booking.
-- [Contact](/en/hire#contact): Message form, email, LinkedIn and booking link (bottom of the Hire page).
+- [Home](https://qomardeentijani.lovable.app/en): Who he is, featured case studies.
+- [About](https://qomardeentijani.lovable.app/en/about): Background (anatomy graduate turned designer), skills and tools, a few personal facts.
+- [Projects](https://qomardeentijani.lovable.app/en/projects): All case studies.
+- [Hire](https://qomardeentijani.lovable.app/en/hire): Ways to work together, process, FAQ, booking a call and the enquiry form. This is also the contact page.
 
-## Blog
+## Case studies
 
-- [Blog index](/en/blog): All published articles.
-- [The Designer Who Ships](/en/article/the-designer-who-ships): How AI changes the product-design job and what staying valuable looks like.
+- [WalPay](https://qomardeentijani.lovable.app/en/projects/walpay): Fintech wallet and currency exchange app for cross-border transfers.
+- [UpTime CMMS](https://qomardeentijani.lovable.app/en/projects/uptime): SaaS maintenance and equipment-tracking web app.
+- [This portfolio](https://qomardeentijani.lovable.app/en/projects/portfolio): How the site was designed and built.
 
-## Thinking
+## Writing
 
-- [Thinking index](/en/thinking): Essays on design process, systems, and craft.
+- [Articles](https://qomardeentijani.lovable.app/en/explore/articles): Long-form essays on product design and AI.
+- [The Designer Who Ships](https://qomardeentijani.lovable.app/en/explore/articles/the-designer-who-ships): How AI changes the product-design job.
+- [Thinking](https://qomardeentijani.lovable.app/en/explore/thinking): Short opinion pieces.
+- [Architecture](https://qomardeentijani.lovable.app/en/explore/architecture): System design and patterns.
 
-## Optional
+## Contact
 
-- [WalPay case study](/en/projects/walpay): Fintech case study on cross-border transfers.
-- [Uptime case study](/en/projects/uptime): SaaS asset-tracking platform case study.
-- [Portfolio case study](/en/projects/portfolio): How this site was designed and built, with measured before/after results.
+- Email: qomardeentijani@gmail.com
+- Book a call: https://cal.com/qomardeen-tijani
+- LinkedIn: https://linkedin.com/in/qomardeentijani

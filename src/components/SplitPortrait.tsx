@@ -23,16 +23,25 @@ export function useSplit(area: RefObject<HTMLElement>) {
   useEffect(() => {
     const el = area.current;
     if (!el || !fine || reduce) return;
+    // Measured when the pointer enters (and on resize), not on every move.
+    let r = el.getBoundingClientRect();
+    const measure = () => { r = el.getBoundingClientRect(); };
     const move = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect();
       // the whole width of the area maps onto 15%..85% of the portrait, so small movements still feel alive
       const t = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
       raw.set(85 - t * 70);
     };
     const leave = () => raw.set(50);
+    el.addEventListener('pointerenter', measure);
     el.addEventListener('pointermove', move);
     el.addEventListener('pointerleave', leave);
-    return () => { el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave); };
+    window.addEventListener('resize', measure);
+    return () => {
+      el.removeEventListener('pointerenter', measure);
+      el.removeEventListener('pointermove', move);
+      el.removeEventListener('pointerleave', leave);
+      window.removeEventListener('resize', measure);
+    };
   }, [area, fine, reduce, raw]);
 
   return { pos: reduce ? raw : pos, set: (v: number) => raw.set(v), raw, fine };

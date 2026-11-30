@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import ogDefault from '@/assets/og-default.jpg';
 
 const SITE_ORIGIN = 'https://qomardeentijani.lovable.app';
-const SITE_NAME = 'DesignQit — Qomardeen Tijani';
+const SITE_NAME = 'Qomardeen Tijani';
 
 interface PageSEOProps {
   title: string;

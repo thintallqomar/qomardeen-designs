@@ -1,109 +1,383 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Every page exists in 11 languages; the alternates tell search engines which version to show where. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://qomardeentijani.lovable.app/en</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qomardeentijani.lovable.app/en"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://qomardeentijani.lovable.app/fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://qomardeentijani.lovable.app/es"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://qomardeentijani.lovable.app/de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://qomardeentijani.lovable.app/pt"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://qomardeentijani.lovable.app/ru"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qomardeentijani.lovable.app/ar"/>
+    <xhtml:link rel="alternate" hreflang="yo" href="https://qomardeentijani.lovable.app/yo"/>
+    <xhtml:link rel="alternate" hreflang="ha" href="https://qomardeentijani.lovable.app/ha"/>
+    <xhtml:link rel="alternate" hreflang="ig" href="https://qomardeentijani.lovable.app/ig"/>
+    <xhtml:link rel="alternate" hreflang="pcm" href="https://qomardeentijani.lovable.app/pcm"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qomardeentijani.lovable.app/en"/>
   </url>
   <url>
     <loc>https://qomardeentijani.lovable.app/en/about</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qomardeentijani.lovable.app/en/about"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://qomardeentijani.lovable.app/fr/about"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://qomardeentijani.lovable.app/es/about"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://qomardeentijani.lovable.app/de/about"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://qomardeentijani.lovable.app/pt/about"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://qomardeentijani.lovable.app/ru/about"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qomardeentijani.lovable.app/ar/about"/>
+    <xhtml:link rel="alternate" hreflang="yo" href="https://qomardeentijani.lovable.app/yo/about"/>
+    <xhtml:link rel="alternate" hreflang="ha" href="https://qomardeentijani.lovable.app/ha/about"/>
+    <xhtml:link rel="alternate" hreflang="ig" href="https://qomardeentijani.lovable.app/ig/about"/>
+    <xhtml:link rel="alternate" hreflang="pcm" href="https://qomardeentijani.lovable.app/pcm/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qomardeentijani.lovable.app/en/about"/>
   </url>
   <url>
     <loc>https://qomardeentijani.lovable.app/en/projects</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qomardeentijani.lovable.app/en/projects"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://qomardeentijani.lovable.app/fr/projects"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://qomardeentijani.lovable.app/es/projects"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://qomardeentijani.lovable.app/de/projects"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://qomardeentijani.lovable.app/pt/projects"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://qomardeentijani.lovable.app/ru/projects"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qomardeentijani.lovable.app/ar/projects"/>
+    <xhtml:link rel="alternate" hreflang="yo" href="https://qomardeentijani.lovable.app/yo/projects"/>
+    <xhtml:link rel="alternate" hreflang="ha" href="https://qomardeentijani.lovable.app/ha/projects"/>
+    <xhtml:link rel="alternate" hreflang="ig" href="https://qomardeentijani.lovable.app/ig/projects"/>
+    <xhtml:link rel="alternate" hreflang="pcm" href="https://qomardeentijani.lovable.app/pcm/projects"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qomardeentijani.lovable.app/en/projects"/>
   </url>
   <url>
     <loc>https://qomardeentijani.lovable.app/en/projects/uptime</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qomardeentijani.lovable.app/en/projects/uptime"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://qomardeentijani.lovable.app/fr/projects/uptime"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://qomardeentijani.lovable.app/es/projects/uptime"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://qomardeentijani.lovable.app/de/projects/uptime"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://qomardeentijani.lovable.app/pt/projects/uptime"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://qomardeentijani.lovable.app/ru/projects/uptime"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qomardeentijani.lovable.app/ar/projects/uptime"/>
+    <xhtml:link rel="alternate" hreflang="yo" href="https://qomardeentijani.lovable.app/yo/projects/uptime"/>
+    <xhtml:link rel="alternate" hreflang="ha" href="https://qomardeentijani.lovable.app/ha/projects/uptime"/>
+    <xhtml:link rel="alternate" hreflang="ig" href="https://qomardeentijani.lovable.app/ig/projects/uptime"/>
+    <xhtml:link rel="alternate" hreflang="pcm" href="https://qomardeentijani.lovable.app/pcm/projects/uptime"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qomardeentijani.lovable.app/en/projects/uptime"/>
   </url>
   <url>
     <loc>https://qomardeentijani.lovable.app/en/projects/walpay</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qomardeentijani.lovable.app/en/projects/walpay"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://qomardeentijani.lovable.app/fr/projects/walpay"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://qomardeentijani.lovable.app/es/projects/walpay"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://qomardeentijani.lovable.app/de/projects/walpay"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://qomardeentijani.lovable.app/pt/projects/walpay"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://qomardeentijani.lovable.app/ru/projects/walpay"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qomardeentijani.lovable.app/ar/projects/walpay"/>
+    <xhtml:link rel="alternate" hreflang="yo" href="https://qomardeentijani.lovable.app/yo/projects/walpay"/>
+    <xhtml:link rel="alternate" hreflang="ha" href="https://qomardeentijani.lovable.app/ha/projects/walpay"/>
+    <xhtml:link rel="alternate" hreflang="ig" href="https://qomardeentijani.lovable.app/ig/projects/walpay"/>
+    <xhtml:link rel="alternate" hreflang="pcm" href="https://qomardeentijani.lovable.app/pcm/projects/walpay"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qomardeentijani.lovable.app/en/projects/walpay"/>
   </url>
   <url>
     <loc>https://qomardeentijani.lovable.app/en/projects/portfolio</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qomardeentijani.lovable.app/en/projects/portfolio"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://qomardeentijani.lovable.app/fr/projects/portfolio"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://qomardeentijani.lovable.app/es/projects/portfolio"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://qomardeentijani.lovable.app/de/projects/portfolio"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://qomardeentijani.lovable.app/pt/projects/portfolio"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://qomardeentijani.lovable.app/ru/projects/portfolio"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qomardeentijani.lovable.app/ar/projects/portfolio"/>
+    <xhtml:link rel="alternate" hreflang="yo" href="https://qomardeentijani.lovable.app/yo/projects/portfolio"/>
+    <xhtml:link rel="alternate" hreflang="ha" href="https://qomardeentijani.lovable.app/ha/projects/portfolio"/>
+    <xhtml:link rel="alternate" hreflang="ig" href="https://qomardeentijani.lovable.app/ig/projects/portfolio"/>
+    <xhtml:link rel="alternate" hreflang="pcm" href="https://qomardeentijani.lovable.app/pcm/projects/portfolio"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qomardeentijani.lovable.app/en/projects/portfolio"/>
   </url>
   <url>
     <loc>https://qomardeentijani.lovable.app/en/architecture</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qomardeentijani.lovable.app/en/architecture"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://qomardeentijani.lovable.app/fr/architecture"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://qomardeentijani.lovable.app/es/architecture"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://qomardeentijani.lovable.app/de/architecture"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://qomardeentijani.lovable.app/pt/architecture"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://qomardeentijani.lovable.app/ru/architecture"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qomardeentijani.lovable.app/ar/architecture"/>
+    <xhtml:link rel="alternate" hreflang="yo" href="https://qomardeentijani.lovable.app/yo/architecture"/>
+    <xhtml:link rel="alternate" hreflang="ha" href="https://qomardeentijani.lovable.app/ha/architecture"/>
+    <xhtml:link rel="alternate" hreflang="ig" href="https://qomardeentijani.lovable.app/ig/architecture"/>
+    <xhtml:link rel="alternate" hreflang="pcm" href="https://qomardeentijani.lovable.app/pcm/architecture"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qomardeentijani.lovable.app/en/architecture"/>
   </url>
   <url>
     <loc>https://qomardeentijani.lovable.app/en/explore</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qomardeentijani.lovable.app/en/explore"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://qomardeentijani.lovable.app/fr/explore"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://qomardeentijani.lovable.app/es/explore"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://qomardeentijani.lovable.app/de/explore"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://qomardeentijani.lovable.app/pt/explore"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://qomardeentijani.lovable.app/ru/explore"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qomardeentijani.lovable.app/ar/explore"/>
+    <xhtml:link rel="alternate" hreflang="yo" href="https://qomardeentijani.lovable.app/yo/explore"/>
+    <xhtml:link rel="alternate" hreflang="ha" href="https://qomardeentijani.lovable.app/ha/explore"/>
+    <xhtml:link rel="alternate" hreflang="ig" href="https://qomardeentijani.lovable.app/ig/explore"/>
+    <xhtml:link rel="alternate" hreflang="pcm" href="https://qomardeentijani.lovable.app/pcm/explore"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qomardeentijani.lovable.app/en/explore"/>
   </url>
   <url>
     <loc>https://qomardeentijani.lovable.app/en/explore/articles</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qomardeentijani.lovable.app/en/explore/articles"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://qomardeentijani.lovable.app/fr/explore/articles"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://qomardeentijani.lovable.app/es/explore/articles"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://qomardeentijani.lovable.app/de/explore/articles"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://qomardeentijani.lovable.app/pt/explore/articles"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://qomardeentijani.lovable.app/ru/explore/articles"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qomardeentijani.lovable.app/ar/explore/articles"/>
+    <xhtml:link rel="alternate" hreflang="yo" href="https://qomardeentijani.lovable.app/yo/explore/articles"/>
+    <xhtml:link rel="alternate" hreflang="ha" href="https://qomardeentijani.lovable.app/ha/explore/articles"/>
+    <xhtml:link rel="alternate" hreflang="ig" href="https://qomardeentijani.lovable.app/ig/explore/articles"/>
+    <xhtml:link rel="alternate" hreflang="pcm" href="https://qomardeentijani.lovable.app/pcm/explore/articles"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qomardeentijani.lovable.app/en/explore/articles"/>
   </url>
   <url>
     <loc>https://qomardeentijani.lovable.app/en/explore/thinking</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qomardeentijani.lovable.app/en/explore/thinking"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://qomardeentijani.lovable.app/fr/explore/thinking"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://qomardeentijani.lovable.app/es/explore/thinking"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://qomardeentijani.lovable.app/de/explore/thinking"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://qomardeentijani.lovable.app/pt/explore/thinking"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://qomardeentijani.lovable.app/ru/explore/thinking"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qomardeentijani.lovable.app/ar/explore/thinking"/>
+    <xhtml:link rel="alternate" hreflang="yo" href="https://qomardeentijani.lovable.app/yo/explore/thinking"/>
+    <xhtml:link rel="alternate" hreflang="ha" href="https://qomardeentijani.lovable.app/ha/explore/thinking"/>
+    <xhtml:link rel="alternate" hreflang="ig" href="https://qomardeentijani.lovable.app/ig/explore/thinking"/>
+    <xhtml:link rel="alternate" hreflang="pcm" href="https://qomardeentijani.lovable.app/pcm/explore/thinking"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qomardeentijani.lovable.app/en/explore/thinking"/>
   </url>
   <url>
     <loc>https://qomardeentijani.lovable.app/en/explore/architecture</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qomardeentijani.lovable.app/en/explore/architecture"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://qomardeentijani.lovable.app/fr/explore/architecture"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://qomardeentijani.lovable.app/es/explore/architecture"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://qomardeentijani.lovable.app/de/explore/architecture"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://qomardeentijani.lovable.app/pt/explore/architecture"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://qomardeentijani.lovable.app/ru/explore/architecture"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qomardeentijani.lovable.app/ar/explore/architecture"/>
+    <xhtml:link rel="alternate" hreflang="yo" href="https://qomardeentijani.lovable.app/yo/explore/architecture"/>
+    <xhtml:link rel="alternate" hreflang="ha" href="https://qomardeentijani.lovable.app/ha/explore/architecture"/>
+    <xhtml:link rel="alternate" hreflang="ig" href="https://qomardeentijani.lovable.app/ig/explore/architecture"/>
+    <xhtml:link rel="alternate" hreflang="pcm" href="https://qomardeentijani.lovable.app/pcm/explore/architecture"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qomardeentijani.lovable.app/en/explore/architecture"/>
   </url>
   <url>
     <loc>https://qomardeentijani.lovable.app/en/explore/resources</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qomardeentijani.lovable.app/en/explore/resources"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://qomardeentijani.lovable.app/fr/explore/resources"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://qomardeentijani.lovable.app/es/explore/resources"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://qomardeentijani.lovable.app/de/explore/resources"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://qomardeentijani.lovable.app/pt/explore/resources"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://qomardeentijani.lovable.app/ru/explore/resources"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qomardeentijani.lovable.app/ar/explore/resources"/>
+    <xhtml:link rel="alternate" hreflang="yo" href="https://qomardeentijani.lovable.app/yo/explore/resources"/>
+    <xhtml:link rel="alternate" hreflang="ha" href="https://qomardeentijani.lovable.app/ha/explore/resources"/>
+    <xhtml:link rel="alternate" hreflang="ig" href="https://qomardeentijani.lovable.app/ig/explore/resources"/>
+    <xhtml:link rel="alternate" hreflang="pcm" href="https://qomardeentijani.lovable.app/pcm/explore/resources"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qomardeentijani.lovable.app/en/explore/resources"/>
   </url>
   <url>
     <loc>https://qomardeentijani.lovable.app/en/thinking</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qomardeentijani.lovable.app/en/thinking"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://qomardeentijani.lovable.app/fr/thinking"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://qomardeentijani.lovable.app/es/thinking"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://qomardeentijani.lovable.app/de/thinking"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://qomardeentijani.lovable.app/pt/thinking"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://qomardeentijani.lovable.app/ru/thinking"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qomardeentijani.lovable.app/ar/thinking"/>
+    <xhtml:link rel="alternate" hreflang="yo" href="https://qomardeentijani.lovable.app/yo/thinking"/>
+    <xhtml:link rel="alternate" hreflang="ha" href="https://qomardeentijani.lovable.app/ha/thinking"/>
+    <xhtml:link rel="alternate" hreflang="ig" href="https://qomardeentijani.lovable.app/ig/thinking"/>
+    <xhtml:link rel="alternate" hreflang="pcm" href="https://qomardeentijani.lovable.app/pcm/thinking"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qomardeentijani.lovable.app/en/thinking"/>
   </url>
   <url>
     <loc>https://qomardeentijani.lovable.app/en/hire</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qomardeentijani.lovable.app/en/hire"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://qomardeentijani.lovable.app/fr/hire"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://qomardeentijani.lovable.app/es/hire"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://qomardeentijani.lovable.app/de/hire"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://qomardeentijani.lovable.app/pt/hire"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://qomardeentijani.lovable.app/ru/hire"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qomardeentijani.lovable.app/ar/hire"/>
+    <xhtml:link rel="alternate" hreflang="yo" href="https://qomardeentijani.lovable.app/yo/hire"/>
+    <xhtml:link rel="alternate" hreflang="ha" href="https://qomardeentijani.lovable.app/ha/hire"/>
+    <xhtml:link rel="alternate" hreflang="ig" href="https://qomardeentijani.lovable.app/ig/hire"/>
+    <xhtml:link rel="alternate" hreflang="pcm" href="https://qomardeentijani.lovable.app/pcm/hire"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qomardeentijani.lovable.app/en/hire"/>
   </url>
   <url>
     <loc>https://qomardeentijani.lovable.app/en/explore/articles/the-designer-who-ships</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qomardeentijani.lovable.app/en/explore/articles/the-designer-who-ships"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://qomardeentijani.lovable.app/fr/explore/articles/the-designer-who-ships"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://qomardeentijani.lovable.app/es/explore/articles/the-designer-who-ships"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://qomardeentijani.lovable.app/de/explore/articles/the-designer-who-ships"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://qomardeentijani.lovable.app/pt/explore/articles/the-designer-who-ships"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://qomardeentijani.lovable.app/ru/explore/articles/the-designer-who-ships"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qomardeentijani.lovable.app/ar/explore/articles/the-designer-who-ships"/>
+    <xhtml:link rel="alternate" hreflang="yo" href="https://qomardeentijani.lovable.app/yo/explore/articles/the-designer-who-ships"/>
+    <xhtml:link rel="alternate" hreflang="ha" href="https://qomardeentijani.lovable.app/ha/explore/articles/the-designer-who-ships"/>
+    <xhtml:link rel="alternate" hreflang="ig" href="https://qomardeentijani.lovable.app/ig/explore/articles/the-designer-who-ships"/>
+    <xhtml:link rel="alternate" hreflang="pcm" href="https://qomardeentijani.lovable.app/pcm/explore/articles/the-designer-who-ships"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qomardeentijani.lovable.app/en/explore/articles/the-designer-who-ships"/>
   </url>
   <url>
     <loc>https://qomardeentijani.lovable.app/en/explore/case-studies</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qomardeentijani.lovable.app/en/explore/case-studies"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://qomardeentijani.lovable.app/fr/explore/case-studies"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://qomardeentijani.lovable.app/es/explore/case-studies"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://qomardeentijani.lovable.app/de/explore/case-studies"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://qomardeentijani.lovable.app/pt/explore/case-studies"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://qomardeentijani.lovable.app/ru/explore/case-studies"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qomardeentijani.lovable.app/ar/explore/case-studies"/>
+    <xhtml:link rel="alternate" hreflang="yo" href="https://qomardeentijani.lovable.app/yo/explore/case-studies"/>
+    <xhtml:link rel="alternate" hreflang="ha" href="https://qomardeentijani.lovable.app/ha/explore/case-studies"/>
+    <xhtml:link rel="alternate" hreflang="ig" href="https://qomardeentijani.lovable.app/ig/explore/case-studies"/>
+    <xhtml:link rel="alternate" hreflang="pcm" href="https://qomardeentijani.lovable.app/pcm/explore/case-studies"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qomardeentijani.lovable.app/en/explore/case-studies"/>
   </url>
   <url>
     <loc>https://qomardeentijani.lovable.app/en/explore/case-studies/uptime-cmms</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qomardeentijani.lovable.app/en/explore/case-studies/uptime-cmms"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://qomardeentijani.lovable.app/fr/explore/case-studies/uptime-cmms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://qomardeentijani.lovable.app/es/explore/case-studies/uptime-cmms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://qomardeentijani.lovable.app/de/explore/case-studies/uptime-cmms"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://qomardeentijani.lovable.app/pt/explore/case-studies/uptime-cmms"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://qomardeentijani.lovable.app/ru/explore/case-studies/uptime-cmms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qomardeentijani.lovable.app/ar/explore/case-studies/uptime-cmms"/>
+    <xhtml:link rel="alternate" hreflang="yo" href="https://qomardeentijani.lovable.app/yo/explore/case-studies/uptime-cmms"/>
+    <xhtml:link rel="alternate" hreflang="ha" href="https://qomardeentijani.lovable.app/ha/explore/case-studies/uptime-cmms"/>
+    <xhtml:link rel="alternate" hreflang="ig" href="https://qomardeentijani.lovable.app/ig/explore/case-studies/uptime-cmms"/>
+    <xhtml:link rel="alternate" hreflang="pcm" href="https://qomardeentijani.lovable.app/pcm/explore/case-studies/uptime-cmms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qomardeentijani.lovable.app/en/explore/case-studies/uptime-cmms"/>
   </url>
   <url>
     <loc>https://qomardeentijani.lovable.app/en/explore/case-studies/walpay</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qomardeentijani.lovable.app/en/explore/case-studies/walpay"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://qomardeentijani.lovable.app/fr/explore/case-studies/walpay"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://qomardeentijani.lovable.app/es/explore/case-studies/walpay"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://qomardeentijani.lovable.app/de/explore/case-studies/walpay"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://qomardeentijani.lovable.app/pt/explore/case-studies/walpay"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://qomardeentijani.lovable.app/ru/explore/case-studies/walpay"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qomardeentijani.lovable.app/ar/explore/case-studies/walpay"/>
+    <xhtml:link rel="alternate" hreflang="yo" href="https://qomardeentijani.lovable.app/yo/explore/case-studies/walpay"/>
+    <xhtml:link rel="alternate" hreflang="ha" href="https://qomardeentijani.lovable.app/ha/explore/case-studies/walpay"/>
+    <xhtml:link rel="alternate" hreflang="ig" href="https://qomardeentijani.lovable.app/ig/explore/case-studies/walpay"/>
+    <xhtml:link rel="alternate" hreflang="pcm" href="https://qomardeentijani.lovable.app/pcm/explore/case-studies/walpay"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qomardeentijani.lovable.app/en/explore/case-studies/walpay"/>
   </url>
   <url>
     <loc>https://qomardeentijani.lovable.app/en/explore/articles/complex-workflows-simple-screens</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qomardeentijani.lovable.app/en/explore/articles/complex-workflows-simple-screens"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://qomardeentijani.lovable.app/fr/explore/articles/complex-workflows-simple-screens"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://qomardeentijani.lovable.app/es/explore/articles/complex-workflows-simple-screens"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://qomardeentijani.lovable.app/de/explore/articles/complex-workflows-simple-screens"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://qomardeentijani.lovable.app/pt/explore/articles/complex-workflows-simple-screens"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://qomardeentijani.lovable.app/ru/explore/articles/complex-workflows-simple-screens"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qomardeentijani.lovable.app/ar/explore/articles/complex-workflows-simple-screens"/>
+    <xhtml:link rel="alternate" hreflang="yo" href="https://qomardeentijani.lovable.app/yo/explore/articles/complex-workflows-simple-screens"/>
+    <xhtml:link rel="alternate" hreflang="ha" href="https://qomardeentijani.lovable.app/ha/explore/articles/complex-workflows-simple-screens"/>
+    <xhtml:link rel="alternate" hreflang="ig" href="https://qomardeentijani.lovable.app/ig/explore/articles/complex-workflows-simple-screens"/>
+    <xhtml:link rel="alternate" hreflang="pcm" href="https://qomardeentijani.lovable.app/pcm/explore/articles/complex-workflows-simple-screens"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qomardeentijani.lovable.app/en/explore/articles/complex-workflows-simple-screens"/>
   </url>
   <url>
     <loc>https://qomardeentijani.lovable.app/en/explore/articles/running-a-design-project</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qomardeentijani.lovable.app/en/explore/articles/running-a-design-project"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://qomardeentijani.lovable.app/fr/explore/articles/running-a-design-project"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://qomardeentijani.lovable.app/es/explore/articles/running-a-design-project"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://qomardeentijani.lovable.app/de/explore/articles/running-a-design-project"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://qomardeentijani.lovable.app/pt/explore/articles/running-a-design-project"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://qomardeentijani.lovable.app/ru/explore/articles/running-a-design-project"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qomardeentijani.lovable.app/ar/explore/articles/running-a-design-project"/>
+    <xhtml:link rel="alternate" hreflang="yo" href="https://qomardeentijani.lovable.app/yo/explore/articles/running-a-design-project"/>
+    <xhtml:link rel="alternate" hreflang="ha" href="https://qomardeentijani.lovable.app/ha/explore/articles/running-a-design-project"/>
+    <xhtml:link rel="alternate" hreflang="ig" href="https://qomardeentijani.lovable.app/ig/explore/articles/running-a-design-project"/>
+    <xhtml:link rel="alternate" hreflang="pcm" href="https://qomardeentijani.lovable.app/pcm/explore/articles/running-a-design-project"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qomardeentijani.lovable.app/en/explore/articles/running-a-design-project"/>
   </url>
   <url>
     <loc>https://qomardeentijani.lovable.app/en/explore/thinking/trust-is-a-design-material</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qomardeentijani.lovable.app/en/explore/thinking/trust-is-a-design-material"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://qomardeentijani.lovable.app/fr/explore/thinking/trust-is-a-design-material"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://qomardeentijani.lovable.app/es/explore/thinking/trust-is-a-design-material"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://qomardeentijani.lovable.app/de/explore/thinking/trust-is-a-design-material"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://qomardeentijani.lovable.app/pt/explore/thinking/trust-is-a-design-material"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://qomardeentijani.lovable.app/ru/explore/thinking/trust-is-a-design-material"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qomardeentijani.lovable.app/ar/explore/thinking/trust-is-a-design-material"/>
+    <xhtml:link rel="alternate" hreflang="yo" href="https://qomardeentijani.lovable.app/yo/explore/thinking/trust-is-a-design-material"/>
+    <xhtml:link rel="alternate" hreflang="ha" href="https://qomardeentijani.lovable.app/ha/explore/thinking/trust-is-a-design-material"/>
+    <xhtml:link rel="alternate" hreflang="ig" href="https://qomardeentijani.lovable.app/ig/explore/thinking/trust-is-a-design-material"/>
+    <xhtml:link rel="alternate" hreflang="pcm" href="https://qomardeentijani.lovable.app/pcm/explore/thinking/trust-is-a-design-material"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qomardeentijani.lovable.app/en/explore/thinking/trust-is-a-design-material"/>
   </url>
 </urlset>

@@ -140,10 +140,13 @@ const AtlasOrb = ({ size = 32, state = 'idle', className = '' }: { size?: number
     let last = 0;
     let speed = SPEED[stateRef.current];
     let onScreen = false;
+    let lastScroll = 0;
+    const onScroll = () => { lastScroll = performance.now(); };
     const tick = (now: number) => {
       const s = stateRef.current;
-      // While idle the drift is slow, so 30 frames a second looks the same and halves the work.
-      if (s === 'idle' && last && now - last < 30) { raf = requestAnimationFrame(tick); return; }
+      // While idle the drift is slow, so ~24 frames a second looks the same and saves most of the work;
+      // and while the page is being scrolled the idle orb holds still, leaving the frame budget to the scroll.
+      if (s === 'idle' && last && (now - last < 40 || now - lastScroll < 180)) { raf = requestAnimationFrame(tick); return; }
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
       last = now;
       // ease between states so a change never jumps
@@ -162,7 +165,13 @@ const AtlasOrb = ({ size = 32, state = 'idle', className = '' }: { size?: number
     const io = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); });
     io.observe(canvas);
     document.addEventListener('visibilitychange', sync);
-    return () => { cancelAnimationFrame(raf); io.disconnect(); document.removeEventListener('visibilitychange', sync); };
+    window.addEventListener('scroll', onScroll, { passive: true, capture: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      io.disconnect();
+      document.removeEventListener('visibilitychange', sync);
+      window.removeEventListener('scroll', onScroll, { capture: true });
+    };
   }, [size]);
 
   const outer = Math.round(size * 1.3);

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import ScrollReveal from '@/components/ScrollReveal';
@@ -78,6 +78,25 @@ const GameLoop = ({ src, poster }: { src: string; poster?: string }) => {
   );
 };
 
+/** The "Now playing" bars only animate while they are on screen. */
+const NowPlaying = ({ label }: { label: string }) => {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setOn(e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <span ref={ref} className="now-playing" data-playing={on || undefined}>
+      <span className="now-playing-bars" aria-hidden="true"><i /><i /><i /></span>
+      {label}
+    </span>
+  );
+};
+
 const GameTile = ({ g }: { g: Game }) => {
   const { t } = useTranslation();
   const Scene = SCENES[g.scene];
@@ -125,10 +144,7 @@ const RandomFacts = ({ title, facts }: { title: string; facts: string[] }) => {
                   </span>
                   {t('aboutIntro.gamesTitle')}
                 </h3>
-                <span className="now-playing">
-                  <span className="now-playing-bars" aria-hidden="true"><i /><i /><i /></span>
-                  {t('aboutIntro.nowPlaying')}
-                </span>
+                <NowPlaying label={t('aboutIntro.nowPlaying')} />
               </div>
               <ul className="game-shelf" aria-label={t('aboutIntro.gamesTitle')}>
                 {GAMES.map(g => <GameTile key={g.id} g={g} />)}

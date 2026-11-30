@@ -71,10 +71,10 @@ const Navigation = () => {
   ];
 
   const exploreItems = [
-    { name: t('nav.blog', { defaultValue: 'Articles' }), href: '/explore/articles', icon: <Icon3D variant="primary" size="sm"><FileText /></Icon3D>, desc: t('nav.articlesDesc', { defaultValue: 'Long-form essays' }) },
-    { name: t('nav.thinking'), href: '/explore/thinking', icon: <Icon3D variant="violet" size="sm"><Brain /></Icon3D>, desc: t('nav.thinkingDesc', { defaultValue: 'Short opinion pieces' }) },
-    { name: t('nav.architecture'), href: '/explore/architecture', icon: <Icon3D variant="teal" size="sm"><Compass /></Icon3D>, desc: t('nav.architectureDesc', { defaultValue: 'System design & patterns' }) },
-    { name: t('nav.resources', { defaultValue: 'Resources' }), href: '/explore/resources', icon: <Icon3D variant="blue" size="sm"><Download /></Icon3D>, desc: t('nav.resourcesDesc', { defaultValue: 'Templates & downloads' }) },
+    { name: t('nav.blog', { defaultValue: 'Articles' }), href: '/explore/articles', Icon: FileText as LucideIcon, icon: <Icon3D variant="primary" size="sm"><FileText /></Icon3D>, desc: t('nav.articlesDesc', { defaultValue: 'Long-form essays' }) },
+    { name: t('nav.thinking'), href: '/explore/thinking', Icon: Brain as LucideIcon, icon: <Icon3D variant="violet" size="sm"><Brain /></Icon3D>, desc: t('nav.thinkingDesc', { defaultValue: 'Short opinion pieces' }) },
+    { name: t('nav.architecture'), href: '/explore/architecture', Icon: Compass as LucideIcon, icon: <Icon3D variant="teal" size="sm"><Compass /></Icon3D>, desc: t('nav.architectureDesc', { defaultValue: 'System design & patterns' }) },
+    { name: t('nav.resources', { defaultValue: 'Resources' }), href: '/explore/resources', Icon: Download as LucideIcon, icon: <Icon3D variant="blue" size="sm"><Download /></Icon3D>, desc: t('nav.resourcesDesc', { defaultValue: 'Templates & downloads' }) },
   ];
 
   const isActive = (href: string) => {
@@ -347,8 +347,9 @@ const Navigation = () => {
                       to={localizedPath(item.href)}
                       onClick={() => setIsOpen(false)}
                       aria-current={isActive(item.href) ? 'page' : undefined}
-                      className={`block ps-[2.375rem] pe-3 py-2.5 rounded-lg transition-colors text-sm ${isActive(item.href) ? 'text-primary font-medium hover:bg-foreground/[0.05]' : 'text-foreground hover:text-primary hover:bg-foreground/[0.05]'}`}
+                      className={`flex items-center gap-2.5 px-3 py-2.5 rounded-lg transition-colors text-sm ${isActive(item.href) ? 'text-primary font-medium hover:bg-foreground/[0.05]' : 'text-foreground hover:text-primary hover:bg-foreground/[0.05]'}`}
                     >
+                      <item.Icon className="w-4 h-4 opacity-70" strokeWidth={1.75} aria-hidden="true" />
                       {item.name}
                     </Link>
                   </motion.div>

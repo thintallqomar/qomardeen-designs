@@ -4,9 +4,12 @@ import { useTranslation } from 'react-i18next';
 import { Mail, ArrowRight, CheckCircle, Loader2 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
-import { z } from 'zod';
-
-const emailSchema = z.string().trim().email('Please enter a valid email').max(255);
+// A plain check instead of a validation library: this form is in every page's footer, so it stays light.
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const checkEmail = (raw: string) => {
+  const value = raw.trim();
+  return EMAIL_RE.test(value) && value.length <= 255 ? { success: true as const, data: value } : { success: false as const };
+};
 
 const NewsletterCapture = ({ compact = false }: { compact?: boolean }) => {
   const [email, setEmail] = useState('');
@@ -16,9 +19,9 @@ const NewsletterCapture = ({ compact = false }: { compact?: boolean }) => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    const result = emailSchema.safeParse(email);
+    const result = checkEmail(email);
     if (!result.success) {
-      toast.error(result.error.issues[0].message);
+      toast.error('Please enter a valid email');
       return;
     }
 

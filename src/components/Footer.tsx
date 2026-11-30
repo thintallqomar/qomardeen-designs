@@ -14,18 +14,30 @@ const XIcon = () => (
 );
 
 /** Qomardeen's local time (Lagos), refreshed every 30 seconds. */
+// Built once and reused: creating a time-zone formatter is slow, so it is not done on every tick.
+let lagosFormatter: Intl.DateTimeFormat | null | undefined;
+const lagosNow = () => {
+  try {
+    if (lagosFormatter === undefined) lagosFormatter = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Lagos' });
+    return lagosFormatter ? lagosFormatter.format(new Date()) : '';
+  } catch {
+    lagosFormatter = null;
+    return '';
+  }
+};
+
+/** Lagos time for the footer. Filled in once the browser is idle, so it never slows the first paint. */
 const useLagosTime = () => {
-  const fmt = () => {
-    try {
-      return new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Lagos' }).format(new Date());
-    } catch {
-      return '';
-    }
-  };
-  const [time, setTime] = useState(fmt);
+  const [time, setTime] = useState('');
   useEffect(() => {
-    const id = window.setInterval(() => setTime(fmt()), 30_000);
-    return () => window.clearInterval(id);
+    const update = () => setTime(lagosNow());
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+    const idle = w.requestIdleCallback ? w.requestIdleCallback(update, { timeout: 2000 }) : window.setTimeout(update, 300);
+    const id = window.setInterval(update, 30_000);
+    return () => {
+      if (w.cancelIdleCallback) w.cancelIdleCallback(idle); else window.clearTimeout(idle);
+      window.clearInterval(id);
+    };
   }, []);
   return time;
 };

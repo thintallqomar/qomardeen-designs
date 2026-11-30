@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { motion, useReducedMotion, type Variants } from 'framer-motion';
 import heroPortrait from '@/assets/hero-portrait.webp';
-import profileImage from '@/assets/new-profile.jpg';
+import profileImage from '@/assets/new-profile.webp';
 import { useSiteSettingsState } from '@/hooks/useSiteSettings';
 
 type Look = 'arch' | 'fade';

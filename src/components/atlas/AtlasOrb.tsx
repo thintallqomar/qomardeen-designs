@@ -141,9 +141,11 @@ const AtlasOrb = ({ size = 32, state = 'idle', className = '' }: { size?: number
     let speed = SPEED[stateRef.current];
     let onScreen = false;
     const tick = (now: number) => {
+      const s = stateRef.current;
+      // While idle the drift is slow, so 30 frames a second looks the same and halves the work.
+      if (s === 'idle' && last && now - last < 30) { raf = requestAnimationFrame(tick); return; }
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
       last = now;
-      const s = stateRef.current;
       // ease between states so a change never jumps
       speed += (SPEED[s] - speed) * Math.min(1, dt * 3);
       const target = s === 'speaking' ? ENERGY.speaking + 0.25 * Math.sin(now / 180) : ENERGY[s];

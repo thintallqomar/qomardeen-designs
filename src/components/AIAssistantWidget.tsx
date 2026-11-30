@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback, memo } from 'react';
+import { useState, useRef, useEffect, useCallback, memo, lazy, Suspense } from 'react';
 import {
   X, Volume2, VolumeX, Mic, MicOff, Loader2, ArrowUp, Square, FileText, Check, XCircle,
   MessagesSquare, Plus, Trash2, ArrowLeft, Brain, Copy, ExternalLink, Hand,
@@ -6,7 +6,6 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useLocation, useNavigate } from 'react-router-dom';
-import ReactMarkdown from 'react-markdown';
 import { supabase } from '@/integrations/supabase/client';
 import { useAdminAuth } from '@/hooks/useAdminAuth';
 import { useAtlasHistory } from '@/hooks/useAtlasHistory';
@@ -33,6 +32,9 @@ declare global {
 type Message = AtlasChatMessage;
 type View = 'chat' | 'chats' | 'memory';
 type BlogDraft = { title: string; excerpt: string; content: string; category: string; tags: string[]; readTime: string };
+
+// The Markdown renderer only downloads once a reply is shown, not with every page.
+const ReactMarkdown = lazy(() => import('react-markdown'));
 
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/ai-chat`;
 const TTS_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/elevenlabs-tts`;
@@ -166,7 +168,7 @@ const MessageRow = memo(({
         <div className="whitespace-pre-wrap break-words text-[15px] leading-relaxed text-foreground/90">{text}</div>
       ) : (
         <div className="prose prose-sm max-w-none break-words text-[15px] leading-relaxed text-foreground/90 dark:prose-invert [&>*:first-child]:mt-0 [&>*:last-child]:mb-0 [&_p]:my-2 [&_ul]:my-2 [&_ol]:my-2 [&_li]:my-0.5 [&_h3]:mt-4 [&_h3]:mb-1 [&_h3]:text-[15px] [&_strong]:text-foreground [&_a]:text-primary">
-          <ReactMarkdown>{text}</ReactMarkdown>
+          <Suspense fallback={<div className="whitespace-pre-wrap">{text}</div>}><ReactMarkdown>{text}</ReactMarkdown></Suspense>
         </div>
       )}
       {links.length > 0 && (

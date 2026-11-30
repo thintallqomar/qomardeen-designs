@@ -12,16 +12,16 @@ import StickyScrollSection from '@/components/StickyScrollSection';
 
 
 // Import all case study frames
-import frame01 from '@/assets/uptime/frame-01.png';
-import frame02 from '@/assets/uptime/frame-02.png';
-import frame03 from '@/assets/uptime/frame-03.png';
-import frame04 from '@/assets/uptime/frame-04.png';
-import frame05 from '@/assets/uptime/frame-05.png';
-import frame06 from '@/assets/uptime/frame-06.png';
-import frame07 from '@/assets/uptime/frame-07.png';
-import frame08 from '@/assets/uptime/frame-08.png';
-import frame09 from '@/assets/uptime/frame-09.png';
-import frame10 from '@/assets/uptime/frame-10.png';
+import frame01 from '@/assets/uptime/frame-01.webp';
+import frame02 from '@/assets/uptime/frame-02.webp';
+import frame03 from '@/assets/uptime/frame-03.webp';
+import frame04 from '@/assets/uptime/frame-04.webp';
+import frame05 from '@/assets/uptime/frame-05.webp';
+import frame06 from '@/assets/uptime/frame-06.webp';
+import frame07 from '@/assets/uptime/frame-07.webp';
+import frame08 from '@/assets/uptime/frame-08.webp';
+import frame09 from '@/assets/uptime/frame-09.webp';
+import frame10 from '@/assets/uptime/frame-10.webp';
 
 const caseStudyImages = [
   { src: frame01, alt: 'UpTime Cover - UI/UX Case Study', label: 'Cover' },

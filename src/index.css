@@ -956,18 +956,15 @@ html { position: relative; }
 .footer-link:hover { background-size: 100% 1px; }
 .footer-icon {
   border: 1px solid hsl(var(--foreground) / 0.1);
-  background: hsl(var(--background) / 0.45);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  /* No backdrop blur here: the footer videos play behind these, and a blur would be redrawn on every video frame. */
+  background: hsl(var(--background) / 0.6);
   transition: color .2s ease, border-color .2s ease, transform .2s ease;
 }
 .footer-icon:hover { border-color: hsl(var(--foreground) / 0.25); transform: translateY(-1px); }
 .site-footer form { min-width: 0; flex: 1 1 auto; }
 @media (min-width: 640px) { .site-footer form { flex: 0 1 auto; } }
 .site-footer input[type='email'] {
-  background: hsl(var(--background) / 0.6);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  background: hsl(var(--background) / 0.7);
 }
 
 .footer-scenes {

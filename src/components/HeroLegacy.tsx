@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { useLocalizedNavigate, useLocalizedPath } from '@/hooks/useLocalizedNavigate';
 import CVViewer from '@/components/CVViewer';
-import profileImage from '@/assets/new-profile.jpg';
+import profileImage from '@/assets/new-profile.webp';
 
 const ease = [0.25, 0.1, 0.25, 1] as const;
 

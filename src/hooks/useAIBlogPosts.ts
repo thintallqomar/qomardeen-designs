@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import type { BlogPost } from '@/data/articles';
-import profileImg from '@/assets/new-profile.jpg';
+import profileImg from '@/assets/new-profile.webp';
 
 export interface AIBlogPost {
   id: string;

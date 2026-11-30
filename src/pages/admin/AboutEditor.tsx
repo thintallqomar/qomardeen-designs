@@ -115,7 +115,14 @@ const AboutEditor = () => {
   const [saving, setSaving] = useState(false);
   const { data, isLoading, isError, refetch } = useQuery({ queryKey: ['about-content-admin'], queryFn: fetchAbout, retry: false });
 
-  const defaults = useMemo(() => aboutDefaults(i18n.getFixedT(lang)), [lang]);
+  // Language files load on demand; fetch the chosen one before reading its default text.
+  const [loadedLang, setLoadedLang] = useState<string>(i18n.hasResourceBundle(lang, 'translation') ? lang : '');
+  useEffect(() => {
+    let live = true;
+    i18n.loadLanguages(lang).then(() => { if (live) setLoadedLang(lang); });
+    return () => { live = false; };
+  }, [lang]);
+  const defaults = useMemo(() => aboutDefaults(i18n.getFixedT(lang)), [lang, loadedLang]); // eslint-disable-line react-hooks/exhaustive-deps
   const saved = data?.langs?.[lang];
   const baseline = useMemo(() => mergeAbout(defaults, saved), [defaults, saved]);
 

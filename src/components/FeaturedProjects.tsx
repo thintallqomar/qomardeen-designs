@@ -5,8 +5,8 @@ import { useLocalizedPath } from '@/hooks/useLocalizedNavigate';
 import { useHiddenProjects } from '@/hooks/useSiteSettings';
 import ScrollReveal from './ScrollReveal';
 import StaggeredReveal from './StaggeredReveal';
-import uptimeCover from '@/assets/uptime-cover.png';
-import walpayCover from '@/assets/walpay/frame-01.png';
+import uptimeCover from '@/assets/uptime-cover.webp';
+import walpayCover from '@/assets/walpay/frame-01.webp';
 
 const btnFocus =
   'focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background';

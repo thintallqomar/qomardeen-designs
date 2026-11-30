@@ -3,16 +3,6 @@ import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 
 import en from './locales/en.json';
-import fr from './locales/fr.json';
-import es from './locales/es.json';
-import yo from './locales/yo.json';
-import ha from './locales/ha.json';
-import ig from './locales/ig.json';
-import pcm from './locales/pcm.json';
-import ar from './locales/ar.json';
-import de from './locales/de.json';
-import pt from './locales/pt.json';
-import ru from './locales/ru.json';
 
 export const supportedLanguages = ['en', 'fr', 'es', 'de', 'pt', 'ru', 'yo', 'ha', 'ig', 'pcm', 'ar'] as const;
 export type SupportedLanguage = typeof supportedLanguages[number];
@@ -50,23 +40,29 @@ export const getFlagUrl = (lang: SupportedLanguage) =>
 
 export const rtlLanguages: SupportedLanguage[] = ['ar'];
 
-i18n
+const otherLocales = import.meta.glob(['./locales/*.json', '!./locales/en.json'], { import: 'default' });
+
+/** Loads a language's file on demand (i18next "backend"). */
+const lazyLocales = {
+  type: 'backend' as const,
+  init() { /* nothing to set up */ },
+  read(lng: string, _ns: string, done: (err: unknown, data?: Record<string, unknown>) => void) {
+    const load = otherLocales[`./locales/${lng}.json`];
+    if (!load) { done(null, {}); return; }
+    load().then(data => done(null, data as Record<string, unknown>), err => done(err));
+  },
+};
+
+export const i18nReady = i18n
+  .use(lazyLocales)
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
-    resources: {
-      en: { translation: en },
-      fr: { translation: fr },
-      es: { translation: es },
-      de: { translation: de },
-      pt: { translation: pt },
-      ru: { translation: ru },
-      yo: { translation: yo },
-      ha: { translation: ha },
-      ig: { translation: ig },
-      pcm: { translation: pcm },
-      ar: { translation: ar },
-    },
+    // English ships with the page (it is also the fallback). Every other language is its own small file,
+    // downloaded only when a visitor uses that language.
+    resources: { en: { translation: en } },
+    partialBundledLanguages: true,
+    react: { useSuspense: false },
     fallbackLng: 'en',
     supportedLngs: supportedLanguages as unknown as string[],
     interpolation: {

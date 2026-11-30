@@ -1,16 +1,16 @@
-import profileImg from '@/assets/new-profile.jpg';
-import imgDesignSystems from '@/assets/blog/design-systems.jpg';
-import imgAiNative from '@/assets/blog/ai-native-products.jpg';
-import imgAiWorkflows from '@/assets/blog/ai-workflows.jpg';
-import imgDashboard from '@/assets/blog/dashboard-design.jpg';
-import imgFintech from '@/assets/blog/fintech-trust.jpg';
-import imgSystems from '@/assets/blog/systems-thinking.jpg';
-import imgFashion from '@/assets/blog/fashion-to-design.jpg';
+import profileImg from '@/assets/new-profile.webp';
+import imgDesignSystems from '@/assets/blog/design-systems.webp';
+import imgAiNative from '@/assets/blog/ai-native-products.webp';
+import imgAiWorkflows from '@/assets/blog/ai-workflows.webp';
+import imgDashboard from '@/assets/blog/dashboard-design.webp';
+import imgFintech from '@/assets/blog/fintech-trust.webp';
+import imgSystems from '@/assets/blog/systems-thinking.webp';
+import imgFashion from '@/assets/blog/fashion-to-design.webp';
 import imgMobileBanking from '@/assets/blog/mobile-banking-ux.jpg';
 import imgNotionTeardown from '@/assets/blog/notion-teardown.jpg';
-import imgAiBeyondChatbots from '@/assets/blog/ai-beyond-chatbots.jpg';
+import imgAiBeyondChatbots from '@/assets/blog/ai-beyond-chatbots.webp';
 import imgSystemsDesigners from '@/assets/blog/systems-thinking-designers.jpg';
-import imgDesignerWhoShips from '@/assets/blog/designer-who-ships.jpg';
+import imgDesignerWhoShips from '@/assets/blog/designer-who-ships.webp';
 
 export type BlogCategory =
   | 'Product Design'

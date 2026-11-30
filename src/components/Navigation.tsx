@@ -96,7 +96,7 @@ const Navigation = () => {
   const nigerianLangs: SupportedLanguage[] = ['yo', 'ha', 'ig', 'pcm'];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-xl border-b border-border shadow-sm">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/95 border-b border-border shadow-sm">
       {/* Tapping anywhere outside the open menu closes it (and the tap does not hit the page underneath).
           Rendered into <body>: the header's blur effect would otherwise shrink a "full screen" layer to the header's size. */}
       {(isOpen || langOpen) &&

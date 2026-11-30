@@ -11,19 +11,19 @@ import ImageViewer from '@/components/ImageViewer';
 import StickyScrollSection from '@/components/StickyScrollSection';
 
 
-import frame01 from '@/assets/walpay/frame-01.png';
-import frame02 from '@/assets/walpay/frame-02.png';
-import frame03 from '@/assets/walpay/frame-03.png';
-import frame04 from '@/assets/walpay/frame-04.png';
-import frame05 from '@/assets/walpay/frame-05.png';
-import frame06 from '@/assets/walpay/frame-06.png';
-import frame07 from '@/assets/walpay/frame-07.png';
-import frame08 from '@/assets/walpay/frame-08.png';
-import frame09 from '@/assets/walpay/frame-09.png';
-import frame10 from '@/assets/walpay/frame-10.png';
-import frame11 from '@/assets/walpay/frame-11.png';
-import frame12 from '@/assets/walpay/frame-12.png';
-import frame13 from '@/assets/walpay/frame-13.png';
+import frame01 from '@/assets/walpay/frame-01.webp';
+import frame02 from '@/assets/walpay/frame-02.webp';
+import frame03 from '@/assets/walpay/frame-03.webp';
+import frame04 from '@/assets/walpay/frame-04.webp';
+import frame05 from '@/assets/walpay/frame-05.webp';
+import frame06 from '@/assets/walpay/frame-06.webp';
+import frame07 from '@/assets/walpay/frame-07.webp';
+import frame08 from '@/assets/walpay/frame-08.webp';
+import frame09 from '@/assets/walpay/frame-09.webp';
+import frame10 from '@/assets/walpay/frame-10.webp';
+import frame11 from '@/assets/walpay/frame-11.webp';
+import frame12 from '@/assets/walpay/frame-12.webp';
+import frame13 from '@/assets/walpay/frame-13.webp';
 
 const caseStudyImages = [
   { src: frame01, alt: 'WalPay Cover - UI/UX Case Study', label: 'Cover' },

@@ -1027,24 +1027,28 @@ html { position: relative; }
   position: relative;
   padding-top: 1.5rem;
   min-width: 0;
+  /* one shadow for tab and body together, so the tab doesn't look pasted on */
+  filter: drop-shadow(0 6px 14px rgb(0 0 0 / 0.35));
 }
+.light .fact-file { filter: drop-shadow(0 4px 12px hsl(220 25% 15% / 0.08)); }
+/* The tab is drawn as one outline with the body (see FactTab): same fill, same 1px border running up its slope,
+   and it covers the body's top border underneath, so tab and folder read as one sheet. */
 .fact-tab {
   position: absolute;
-  top: 1px;
+  top: 0;
   left: 0;
   z-index: 1;
   display: inline-flex;
   align-items: center;
-  height: 1.625rem;
+  height: calc(1.5rem + 1px);
   width: 5.5rem;
   padding-inline-start: 0.875rem;
   color: hsl(var(--primary));
-  background: var(--fact-surface);
-  border-radius: 0.75rem 0 0 0;
-  box-shadow: inset 1px 1px 0 hsl(var(--border));
-  clip-path: polygon(0 0, calc(100% - 1.25rem) 0, 100% 100%, 0 100%);
 }
-[dir='rtl'] .fact-tab { left: auto; right: 0; border-radius: 0 0.75rem 0 0; clip-path: polygon(1.25rem 0, 100% 0, 100% 100%, 0 100%); }
+.fact-tab > svg.fact-tab-shape { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: -1; }
+.fact-tab > svg:not(.fact-tab-shape) { position: relative; top: 1px; }
+[dir='rtl'] .fact-tab { left: auto; right: 0; }
+[dir='rtl'] .fact-tab > svg.fact-tab-shape { transform: scaleX(-1); }
 .fact-body {
   position: relative;
   overflow: hidden;
@@ -1052,15 +1056,17 @@ html { position: relative; }
   background: var(--fact-surface);
   border: 1px solid hsl(var(--border));
   border-radius: 0 1rem 1rem 1rem;
-  box-shadow: var(--shadow-md);
 }
 [dir='rtl'] .fact-body { border-radius: 1rem 0 1rem 1rem; }
-.fact-pic { position: relative; height: 10.5rem; overflow: hidden; }
+/* The picture sits inside the folder like a print in a sleeve: a small margin of card colour all round,
+   so no picture edge ever meets the tab directly. */
+.fact-pic { position: relative; height: 10rem; overflow: hidden; margin: 0.5rem 0.5rem 0.75rem; border-radius: 0.625rem; }
 .fact-pic::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 50%, hsl(var(--card)) 100%);
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px hsl(0 0% 100% / 0.06);
   pointer-events: none;
 }
 /* No hover lift: the cards are not links, so they should not look clickable. */

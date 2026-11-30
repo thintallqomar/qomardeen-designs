@@ -27,7 +27,7 @@ const AboutIntro = () => {
     <section className="pt-16 md:pt-24 pb-12 md:pb-16">
       <div className="container-custom">
         {/* Intro on the left, the portrait (the photo the Hire page used to show) on the right */}
-        <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,40.875rem)] gap-x-10 gap-y-2 lg:items-center mb-10 md:mb-14">
+        <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_auto] gap-x-10 gap-y-2 lg:items-center mb-10 md:mb-14">
           <PageIntro
             word={c.word}
             lead={c.lead}
@@ -41,7 +41,7 @@ const AboutIntro = () => {
             stacked
           />
           {/* the same photo and slot the Hire page used (Admin > Site > Hire image), now shown here */}
-          <SplitPortrait slot="hire" />
+          <SplitPortrait slot="hire" tight />
         </div>
 
         {aboutPhotos.length > 0 && (

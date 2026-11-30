@@ -82,8 +82,12 @@ const SplitToggle = ({ raw }: { raw: MotionValue<number> }) => {
 const BLEND = 'radial-gradient(ellipse 50% 58% at 50% 42%, #000 62%, transparent 100%)';
 
 const SplitPortrait = ({
-  split, slot = 'home', className = '',
-}: { split?: ReturnType<typeof useSplit>; slot?: 'home' | 'hire'; className?: string }) => {
+  split, slot = 'home', className = '', tight = false,
+}: {
+  split?: ReturnType<typeof useSplit>; slot?: 'home' | 'hire'; className?: string;
+  /** Beside text on desktop: the column takes only what is visible (see below), so the text gets the rest. */
+  tight?: boolean;
+}) => {
   const { t } = useTranslation();
   const { settings } = useSiteSettingsState();
   const uploaded = slot === 'hire' ? settings.hireHero ?? settings.homeHero : settings.homeHero;
@@ -94,16 +98,17 @@ const SplitPortrait = ({
   const clip = useTransform(pos, v => `inset(0 0 0 ${v}%)`);
   const left = useTransform(pos, v => `${v}%`);
 
-  // Home hero on desktop: its column takes the portrait's own width, so give it one (the full 1180x880 frame).
-  if (uploaded?.url || failed) return <HeroPortrait slot={slot} className={`${slot === 'home' ? 'lg:w-[32rem] xl:w-[40.875rem]' : ''} ${className}`} />;
+  // Beside text on desktop the column takes the portrait's own width, so give it one (an uploaded photo fills
+  // the whole 1180x880 frame, so that frame is what is visible).
+  if (uploaded?.url || failed) return <HeroPortrait slot={slot} className={`${tight ? 'lg:w-[32rem] xl:w-[40.875rem]' : ''} ${className}`} />;
 
   return (
     <div className={`flex w-full flex-col items-center ${className}`}>
       {/* Same frame as every portrait on the site: 59:44 (a 1180×880 photo), up to 654px wide.
           The cut-out is square, so it sits centred in the frame at full height: nothing is cropped or stretched. */}
-      {/* Home hero on desktop: only the visible square (same height, so the portrait keeps its size), so the
-          empty sides of the frame do not push the designer / builder texts. Phones, tablets and About: the frame. */}
-      <div className={`relative w-full max-w-[40.875rem] aspect-[59/44] select-none ${slot === 'home' ? 'lg:w-[23.875rem] xl:w-[30.5rem] lg:aspect-square' : ''}`}>
+      {/* `tight` (beside text on desktop): only the visible square (same height, so the portrait keeps its size),
+          so the empty sides of the frame do not push the text beside it. Phones and tablets: the frame. */}
+      <div className={`relative w-full max-w-[40.875rem] aspect-[59/44] select-none ${tight ? 'lg:w-[23.875rem] xl:w-[30.5rem] lg:aspect-square' : ''}`}>
         <div
           className="absolute inset-y-0 left-1/2 -translate-x-1/2 aspect-square h-full"
           style={{ WebkitMaskImage: BLEND, maskImage: BLEND }}

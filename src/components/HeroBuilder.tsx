@@ -68,7 +68,7 @@ const HeroBuilder = () => {
             <h2 className="text-3xl font-bold tracking-tight">{t('hero.designerTitle')}</h2>
             <p className="mt-2 ml-auto max-w-xs text-muted-foreground leading-relaxed">{t('hero.designerDesc')}</p>
           </motion.div>
-          <SplitPortrait split={split} />
+          <SplitPortrait split={split} tight />
           <motion.div style={{ opacity: builderOpacity }} className="hidden lg:block text-left">
             <h2 className="font-mono text-3xl font-bold tracking-tight text-primary">{t('hero.builderTitle')}</h2>
             <p className="mt-2 max-w-xs text-muted-foreground leading-relaxed">{t('hero.builderDesc')}</p>

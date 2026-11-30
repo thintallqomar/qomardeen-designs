@@ -92,7 +92,7 @@ const CommentsSection = ({ articleSlug }: CommentsSectionProps) => {
   return (
     <section className="mt-14 pt-10 border-t border-border">
       {/* Header */}
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mb-6">
         <h3 className="text-lg font-semibold text-foreground flex items-center gap-2">
           <MessageSquare className="w-5 h-5 text-primary" />
           Discussion {commentCount > 0 && <span className="text-sm font-normal text-muted-foreground">({commentCount})</span>}

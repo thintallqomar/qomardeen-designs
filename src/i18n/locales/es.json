@@ -427,7 +427,7 @@
   },
   "aboutIntro": {
     "big": "sobre mí",
-    "lead": "Soy Qomardeen, Product Designer en Nigeria. Graduado en anatomía convertido en diseñador, ahora aprendo a construir lo que diseño.",
+    "lead": "Soy Qomardeen, Product Designer en Nigeria. Estudié anatomía humana, me encantó la sastrería y luego me enamoré del diseño. Ahora diseño productos fintech y SaaS y los construyo con código e IA.",
     "partDesigner": "Parte diseñador",
     "partCoder": "parte programador",
     "splitNote": "{{design}} % diseño · {{code}} % código",
@@ -477,5 +477,47 @@
     "openPage": "Abrir página de reservas",
     "email": "Escríbeme",
     "close": "Cerrar"
+  },
+  "seo": {
+    "home": {
+      "title": "Qomardeen Tijani — Product Designer (UI/UX) · Fintech y SaaS",
+      "description": "Product Designer (UI/UX) en Nigeria: diseño productos fintech y SaaS y luego los construyo. Casos de estudio con el proceso y las decisiones."
+    },
+    "about": {
+      "title": "Sobre Qomardeen Tijani — Product Designer en Nigeria",
+      "description": "De la anatomía a la sastrería y al diseño: Qomardeen diseña productos fintech y SaaS y los construye con código e IA."
+    },
+    "projects": {
+      "title": "Proyectos — Casos de diseño de producto | Qomardeen Tijani",
+      "description": "Casos de estudio de diseño de producto en fintech y SaaS: de la investigación y los flujos a la interfaz lanzada, con sus decisiones."
+    },
+    "hire": {
+      "title": "Contrata a Qomardeen Tijani — Product Designer (UI/UX)",
+      "description": "Product Designer para equipos fintech y SaaS. Disponible a tiempo completo, freelance o por contrato, en remoto o presencial. Reserva una llamada o mira mi CV."
+    },
+    "architecture": {
+      "title": "Arquitectura y diseño de sistemas — Qomardeen Tijani",
+      "description": "Cómo piensa Qomardeen Tijani la arquitectura de producto más allá de la interfaz: datos, flujos del sistema y decisiones de escalado."
+    },
+    "explore": {
+      "title": "Explorar — Artículos, ideas, arquitectura y recursos",
+      "description": "Un espacio de conocimiento sobre diseño de producto: artículos extensos, ideas breves, documentos de arquitectura y recursos descargables."
+    },
+    "articles": {
+      "title": "Artículos — Ensayos de diseño de producto | Qomardeen Tijani",
+      "description": "Ensayos extensos sobre diseño de producto, IA y lanzar productos, por Qomardeen Tijani."
+    },
+    "thinking": {
+      "title": "Ideas — Opiniones breves sobre diseño | Qomardeen Tijani",
+      "description": "Artículos de opinión breves sobre criterio de diseño, sistemas y el oficio de lanzar producto."
+    },
+    "exploreArchitecture": {
+      "title": "Notas de arquitectura — Diseño de sistemas y patrones",
+      "description": "Notas sobre el diseño de sistemas y los patrones detrás de los productos que Qomardeen diseña y construye."
+    },
+    "resources": {
+      "title": "Recursos — Plantillas y descargas para diseñadores",
+      "description": "Plantillas y recursos gratuitos para product designers."
+    }
   }
 }

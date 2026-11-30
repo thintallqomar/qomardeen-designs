@@ -427,7 +427,7 @@
   },
   "aboutIntro": {
     "big": "nípa mi",
-    "lead": "Qomardeen ni mí, olùṣàpẹẹrẹ ọjà ní Nàìjíríà. Mo kẹ́kọ̀ọ́ anatomy, mo di onímọ̀ àpẹẹrẹ, mo sì ń kọ́ láti kọ́ ohun tí mo ṣe àpẹẹrẹ rẹ̀.",
+    "lead": "Qomardeen ni mí, olùṣàpẹẹrẹ ọjà ní Nàìjíríà. Mo kẹ́kọ̀ọ́ anatomy ara ènìyàn, mo fẹ́ràn iṣẹ́ aṣọ rírán, lẹ́yìn náà mo nífẹ̀ẹ́ sí àpẹẹrẹ. Ní báyìí, mo ń ṣe àpẹẹrẹ ọjà fintech àti SaaS, mo sì ń kọ́ wọn pẹ̀lú kóòdù àti AI.",
     "partDesigner": "Apá kan olùṣàpẹẹrẹ",
     "partCoder": "apá kan olùkọ̀ kóòdù",
     "splitNote": "{{design}}% àpẹẹrẹ · {{code}}% kóòdù",
@@ -477,5 +477,47 @@
     "openPage": "Ṣí ojú-ìwé ìṣètò",
     "email": "Fi ímeèlì ránṣẹ́",
     "close": "Pa á dé"
+  },
+  "seo": {
+    "home": {
+      "title": "Qomardeen Tijani — Olùṣàpẹẹrẹ ọjà (UI/UX) · Fintech àti SaaS",
+      "description": "Olùṣàpẹẹrẹ ọjà (UI/UX) ní Nàìjíríà: mo ń ṣe àpẹẹrẹ ọjà fintech àti SaaS, lẹ́yìn náà mo kọ́ wọn. Àwọn ìwádìí iṣẹ́ pẹ̀lú ìlànà àti àwọn ìpinnu."
+    },
+    "about": {
+      "title": "Nípa Qomardeen Tijani — Olùṣàpẹẹrẹ ọjà ní Nàìjíríà",
+      "description": "Láti anatomy sí aṣọ rírán sí àpẹẹrẹ: Qomardeen ń ṣe àpẹẹrẹ ọjà fintech àti SaaS ó sì ń kọ́ wọn pẹ̀lú kóòdù àti AI."
+    },
+    "projects": {
+      "title": "Àwọn iṣẹ́ — Ìwádìí iṣẹ́ àpẹẹrẹ ọjà | Qomardeen Tijani",
+      "description": "Ìwádìí iṣẹ́ àpẹẹrẹ ọjà nínú fintech àti SaaS: láti ìwádìí àti ìrìnàjò olùlò dé ojú-ìwé tí a ti tẹ̀ jáde, pẹ̀lú àwọn ìpinnu."
+    },
+    "hire": {
+      "title": "Gba Qomardeen Tijani — Olùṣàpẹẹrẹ ọjà (UI/UX)",
+      "description": "Olùṣàpẹẹrẹ ọjà fún àwọn ẹgbẹ́ fintech àti SaaS. Ó wà fún iṣẹ́ àkókò kíkún, freelance àti àdéhùn, láti ọ̀nà jíjìn tàbí ní ọ́fíìsì. Ṣètò ìpè tàbí wo CV mi."
+    },
+    "architecture": {
+      "title": "Ìlànà ètò àti àgbékalẹ̀ sístẹ́mù — Qomardeen Tijani",
+      "description": "Bí Qomardeen Tijani ṣe ń ronú nípa ètò ọjà kọjá ojú-ìwé: ìtòjọ dátà, ìṣàn sístẹ́mù àti ìpinnu ìdàgbàsókè."
+    },
+    "explore": {
+      "title": "Ṣàwárí — Àròkọ, ìrònú, ìlànà ètò àti ohun èlò",
+      "description": "Ibi ìmọ̀ nípa àpẹẹrẹ ọjà: àròkọ gígùn, èrò kúkúrú, ìwé ìlànà ètò àti ohun èlò ọ̀fẹ́ láti gbà sílẹ̀."
+    },
+    "articles": {
+      "title": "Àròkọ — Àròkọ lórí àpẹẹrẹ ọjà | Qomardeen Tijani",
+      "description": "Àròkọ gígùn lórí àpẹẹrẹ ọjà, AI àti fífi ọjà jáde, láti ọwọ́ Qomardeen Tijani."
+    },
+    "thinking": {
+      "title": "Ìrònú — Èrò kúkúrú lórí àpẹẹrẹ | Qomardeen Tijani",
+      "description": "Èrò kúkúrú lórí ìdájọ́ àpẹẹrẹ, sístẹ́mù àti iṣẹ́ ọnà fífi ọjà jáde."
+    },
+    "exploreArchitecture": {
+      "title": "Àkọsílẹ̀ ìlànà ètò — Àgbékalẹ̀ sístẹ́mù àti àpẹẹrẹ",
+      "description": "Àkọsílẹ̀ lórí àgbékalẹ̀ sístẹ́mù àti àpẹẹrẹ lẹ́yìn àwọn ọjà tí Qomardeen ń ṣe tí ó sì ń kọ́."
+    },
+    "resources": {
+      "title": "Ohun èlò — Àwòṣe àti ohun ìgbàsílẹ̀ fún olùṣàpẹẹrẹ",
+      "description": "Àwòṣe àti ohun èlò ọ̀fẹ́ fún àwọn olùṣàpẹẹrẹ ọjà."
+    }
   }
 }

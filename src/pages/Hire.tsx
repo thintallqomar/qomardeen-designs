@@ -47,8 +47,8 @@ const Hire = () => {
     <>
       <Navigation />
       <PageSEO
-        title="Hire Qomardeen Tijani — Product Designer (UI/UX), Available Now"
-        description="Product Designer for fintech and SaaS teams. Open to remote full-time and freelance roles, available immediately. Book a call or download my CV."
+        title={t('seo.hire.title')}
+        description={t('seo.hire.description')}
         path="/hire"
       />
       <PageTransition>

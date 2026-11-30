@@ -43,7 +43,7 @@ interface ArticleLayoutProps {
 
 const ArticleLayout = ({ post, prev, next }: ArticleLayoutProps) => {
   const navigate = useLocalizedNavigate();
-  const backPath = post.section === 'thinking' ? '/thinking' : '/blog';
+  const backPath = post.section === 'thinking' ? '/explore/thinking' : '/explore/articles';
   const relatedPosts = getRelatedPosts(post.slug, post.category, 3, post.tags);
   const tldr = getTldr(post);
 

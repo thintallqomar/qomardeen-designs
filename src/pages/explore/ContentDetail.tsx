@@ -16,8 +16,8 @@ import { getPostBySlug } from '@/data/articles';
 import { useLocalizedPath } from '@/hooks/useLocalizedNavigate';
 import { safeHref } from '@/lib/safeUrl';
 import { Clock, Download } from 'lucide-react';
+import { SITE_ORIGIN } from '@/config/site';
 
-const SITE_ORIGIN = 'https://qomardeentijani.lovable.app';
 
 const ContentDetail = () => {
   const { section = 'articles', slug = '' } = useParams();

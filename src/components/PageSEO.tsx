@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import ogDefault from '@/assets/og-default.jpg';
+import { SITE_ORIGIN, SITE_LANGS } from '@/config/site';
 
-const SITE_ORIGIN = 'https://qomardeentijani.lovable.app';
 const SITE_NAME = 'Qomardeen Tijani';
 
 interface PageSEOProps {
@@ -17,7 +17,7 @@ interface PageSEOProps {
   type?: 'website' | 'article' | 'profile';
 }
 
-const SUPPORTED_LANGS = ['en', 'fr', 'es', 'de', 'pt', 'ru', 'yo', 'ha', 'ig', 'pcm', 'ar'];
+const SUPPORTED_LANGS: readonly string[] = SITE_LANGS;
 
 const PageSEO = ({ title, description, path, canonical, image, type = 'website' }: PageSEOProps) => {
   useEffect(() => {
@@ -51,7 +51,7 @@ const PageSEO = ({ title, description, path, canonical, image, type = 'website' 
 
     // hreflang alternates for every supported language
     document
-      .querySelectorAll('link[rel="alternate"][data-page-hreflang]')
+      .querySelectorAll('link[rel="alternate"][hreflang]') // also the ones pre-built into the page's HTML
       .forEach(el => el.remove());
     SUPPORTED_LANGS.forEach(lang => {
       const link = document.createElement('link');

@@ -11,6 +11,7 @@ import { useLocalizedPath } from '@/hooks/useLocalizedNavigate';
 import { fetchPublished, pathToType, CONTENT_TYPES } from '@/lib/cms';
 import { blogPosts, thinkingPosts } from '@/data/articles';
 import { Clock, Search, Download } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 interface Card {
   key: string;
@@ -23,7 +24,11 @@ interface Card {
   external?: string;
 }
 
+/** Translated page title/description per Explore section (see seo.* in the locale files). */
+const SEO_KEY: Record<string, string> = { articles: 'articles', thinking: 'thinking', architecture: 'exploreArchitecture', resources: 'resources' };
+
 const ExploreSection = () => {
+  const { t } = useTranslation();
   const { section = 'articles' } = useParams();
   const type = pathToType(section);
   const localizedPath = useLocalizedPath();
@@ -76,8 +81,8 @@ const ExploreSection = () => {
     <>
       <Navigation />
       <PageSEO
-        title={`${meta.label} — Explore`}
-        description={meta.blurb}
+        title={SEO_KEY[section] ? t(`seo.${SEO_KEY[section]}.title`) : `${meta.label} — Explore`}
+        description={SEO_KEY[section] ? t(`seo.${SEO_KEY[section]}.description`) : meta.blurb}
         path={`/explore/${section}`}
       />
       <PageTransition>

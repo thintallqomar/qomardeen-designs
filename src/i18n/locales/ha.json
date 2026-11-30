@@ -427,7 +427,7 @@
   },
   "aboutIntro": {
     "big": "game da ni",
-    "lead": "Ni ne Qomardeen, mai zanen kayayyaki a Najeriya. Na karanci anatomy, na koma zane, yanzu ina koyon gina abin da na zana.",
+    "lead": "Ni ne Qomardeen, mai zanen kayayyaki a Najeriya. Na karanci ilimin jikin ɗan adam, na so ɗinki, sannan na kamu da son zane. Yanzu ina zanen kayayyakin fintech da SaaS kuma ina gina su da code da AI.",
     "partDesigner": "Rabin mai ƙira",
     "partCoder": "rabin mai lamba",
     "splitNote": "{{design}}% ƙira · {{code}}% lamba",
@@ -477,5 +477,47 @@
     "openPage": "Buɗe shafin shiri",
     "email": "Aiko min da imel",
     "close": "Rufe"
+  },
+  "seo": {
+    "home": {
+      "title": "Qomardeen Tijani — Mai zanen kayayyaki (UI/UX) · Fintech da SaaS",
+      "description": "Mai zanen kayayyaki (UI/UX) a Najeriya: ina zanen kayayyakin fintech da SaaS, sannan in gina su. Nazarin ayyuka tare da tsari da zaɓuɓɓuka."
+    },
+    "about": {
+      "title": "Game da Qomardeen Tijani — Mai zanen kayayyaki a Najeriya",
+      "description": "Daga ilimin jikin ɗan adam zuwa ɗinki zuwa zane: Qomardeen yana zanen kayayyakin fintech da SaaS kuma yana gina su da code da AI."
+    },
+    "projects": {
+      "title": "Ayyuka — Nazarin ayyukan zanen kayayyaki | Qomardeen Tijani",
+      "description": "Nazarin ayyukan zanen kayayyaki a fintech da SaaS: daga bincike da hanyoyin mai amfani zuwa allon da aka fitar, tare da shawarwarin da aka yanke."
+    },
+    "hire": {
+      "title": "Ɗauki Qomardeen Tijani aiki — Mai zanen kayayyaki (UI/UX)",
+      "description": "Mai zanen kayayyaki ga ƙungiyoyin fintech da SaaS. Akwai shi don aiki na cikakken lokaci, freelance da kwangila, daga nesa ko a ofis. Tsara kira ko duba CV na."
+    },
+    "architecture": {
+      "title": "Tsarin gini da tsara na'ura — Qomardeen Tijani",
+      "description": "Yadda Qomardeen Tijani yake tunani game da tsarin kaya bayan allon: bayanai, gudanar tsarin da shawarwarin faɗaɗa."
+    },
+    "explore": {
+      "title": "Bincika — Makaloli, tunani, tsarin gini da kayan aiki",
+      "description": "Wurin ilimi game da zanen kayayyaki: dogayen makaloli, gajerun tunani, takardun tsarin gini da kayan aiki kyauta."
+    },
+    "articles": {
+      "title": "Makaloli — Rubuce-rubuce kan zanen kayayyaki | Qomardeen Tijani",
+      "description": "Dogayen makaloli kan zanen kayayyaki, AI da fitar da kaya, daga Qomardeen Tijani."
+    },
+    "thinking": {
+      "title": "Tunani — Gajerun ra'ayoyi kan zane | Qomardeen Tijani",
+      "description": "Gajerun ra'ayoyi kan hukuncin zane, tsare-tsare da sana'ar fitar da kaya."
+    },
+    "exploreArchitecture": {
+      "title": "Bayanan tsarin gini — Tsara na'ura da salo",
+      "description": "Bayanai kan tsara na'ura da salon da ke bayan kayayyakin da Qomardeen yake zane yake ginawa."
+    },
+    "resources": {
+      "title": "Kayan aiki — Samfura da abubuwan zazzagewa",
+      "description": "Samfura da kayan aiki kyauta ga masu zanen kayayyaki."
+    }
   }
 }

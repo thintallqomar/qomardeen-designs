@@ -5,14 +5,16 @@ import PageSEO from '@/components/PageSEO';
 import AboutIntro from '@/components/AboutIntro';
 import AboutSection from '@/components/About';
 import DesignPhilosophy from '@/components/DesignPhilosophy';
+import { useTranslation } from 'react-i18next';
 
 const About = () => {
+  const { t } = useTranslation();
     return (
     <>
       <Navigation />
       <PageSEO
-        title="About — Qomardeen Tijani, Product Designer"
-        description="Background, education, and design philosophy of Qomardeen Tijani — a Product Designer focused on SaaS, fintech, and AI-native products."
+        title={t('seo.about.title')}
+        description={t('seo.about.description')}
         path="/about"
       />
       <PageTransition>

@@ -427,7 +427,7 @@
   },
   "aboutIntro": {
     "big": "about me",
-    "lead": "I be Qomardeen, product designer for Naija. I read anatomy, turn designer, and now I dey learn to build wetin I design.",
+    "lead": "I be Qomardeen, product designer for Naija. I read human anatomy, I love tailoring, then design catch my heart. Now I dey design fintech and SaaS products and I dey build them with code and AI.",
     "partDesigner": "Part designer",
     "partCoder": "part coder",
     "splitNote": "{{design}}% design · {{code}}% code",
@@ -477,5 +477,47 @@
     "openPage": "Open booking page",
     "email": "Send me email",
     "close": "Close"
+  },
+  "seo": {
+    "home": {
+      "title": "Qomardeen Tijani — Product Designer (UI/UX) · Fintech & SaaS",
+      "description": "Product designer (UI/UX) for Naija wey dey design fintech and SaaS products, then build them. Case studies wey show the process and the trade-offs."
+    },
+    "about": {
+      "title": "About Qomardeen Tijani — Product Designer for Naija",
+      "description": "From anatomy to tailoring to design: Qomardeen dey design fintech and SaaS products and build them with code and AI."
+    },
+    "projects": {
+      "title": "Projects — Product Design Case Studies | Qomardeen Tijani",
+      "description": "Product design case studies for fintech and SaaS, from research and flows reach the UI wey don ship, with the decisions behind am."
+    },
+    "hire": {
+      "title": "Hire Qomardeen Tijani — Product Designer (UI/UX)",
+      "description": "Product designer for fintech and SaaS teams. E dey open for full-time, freelance and contract work, remote or for office. Book call or look my CV."
+    },
+    "architecture": {
+      "title": "Architecture & System Design — Qomardeen Tijani",
+      "description": "How Qomardeen Tijani dey think about product architecture pass the screen: data patterns, system flows and scaling decisions."
+    },
+    "explore": {
+      "title": "Explore — Articles, Thinking, Architecture & Resources",
+      "description": "Product design knowledge hub: long articles, short thinking, architecture documents and free resources wey you fit download."
+    },
+    "articles": {
+      "title": "Articles — Product Design Essays | Qomardeen Tijani",
+      "description": "Long essays on product design, AI and shipping, by Qomardeen Tijani."
+    },
+    "thinking": {
+      "title": "Thinking — Short Design Opinion | Qomardeen Tijani",
+      "description": "Short opinion on design judgment, systems and the work of shipping product."
+    },
+    "exploreArchitecture": {
+      "title": "Architecture Notes — System Design & Patterns",
+      "description": "Notes on system design and the patterns behind the products wey Qomardeen dey design and build."
+    },
+    "resources": {
+      "title": "Resources — Templates & Downloads for Designers",
+      "description": "Free templates and downloads for product designers."
+    }
   }
 }

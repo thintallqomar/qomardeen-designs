@@ -7,6 +7,7 @@ import Icon3D from '@/components/Icon3D';
 import PageSEO from '@/components/PageSEO';
 import { Database, Workflow, Server, Layers, ArrowRight, Box, Cpu, Globe, Shield, Zap, MonitorSmartphone, CircuitBoard, BarChart3 } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 
 const ease = [0.25, 0.1, 0.25, 1] as const;
 
@@ -141,12 +142,13 @@ const tradeoffs = [
 ];
 
 const Architecture = () => {
+  const { t } = useTranslation();
   return (
     <>
       <Navigation />
       <PageSEO
-        title="Architecture & System Design — Qomardeen Tijani"
-        description="How Qomardeen Tijani thinks about product architecture beyond the interface: database patterns, system flows, and scaling decisions."
+        title={t('seo.architecture.title')}
+        description={t('seo.architecture.description')}
         path="/architecture"
       />
       <PageTransition>

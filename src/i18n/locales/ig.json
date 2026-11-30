@@ -427,7 +427,7 @@
   },
   "aboutIntro": {
     "big": "banyere m",
-    "lead": "Abụ m Qomardeen, onye na-emepụta ngwaahịa na Naịjirịa. Agụrụ m anatomy, ghọọ onye imewe, ugbu a ana m amụ iwu ihe m na-emewe.",
+    "lead": "Abụ m Qomardeen, onye na-emepụta ngwaahịa na Naịjirịa. Agụrụ m anatomy mmadụ, hụ ịkwa akwa n'anya, wee hụ imewe n'anya. Ugbu a, ana m emepụta ngwaahịa fintech na SaaS ma na-eji koodu na AI ewu ha.",
     "partDesigner": "Ọkara onye nhazi",
     "partCoder": "ọkara onye koodu",
     "splitNote": "{{design}}% imewe · {{code}}% koodu",
@@ -477,5 +477,47 @@
     "openPage": "Mepee ibe ndokwa",
     "email": "Zitere m email",
     "close": "Mechie"
+  },
+  "seo": {
+    "home": {
+      "title": "Qomardeen Tijani — Onye na-emepụta ngwaahịa (UI/UX) · Fintech na SaaS",
+      "description": "Onye na-emepụta ngwaahịa (UI/UX) na Naịjirịa: m na-emepụta ngwaahịa fintech na SaaS, wee wuo ha. Ọmụmụ ọrụ nwere usoro na mkpebi."
+    },
+    "about": {
+      "title": "Banyere Qomardeen Tijani — Onye na-emepụta ngwaahịa na Naịjirịa",
+      "description": "Site na anatomy ruo ịkwa akwa ruo imewe: Qomardeen na-emepụta ngwaahịa fintech na SaaS ma na-eji koodu na AI ewu ha."
+    },
+    "projects": {
+      "title": "Ọrụ — Ọmụmụ ọrụ imewe ngwaahịa | Qomardeen Tijani",
+      "description": "Ọmụmụ ọrụ imewe ngwaahịa na fintech na SaaS: site na nchọpụta na ụzọ onye ọrụ ruo ihuenyo e wepụtara, ya na mkpebi ndị e mere."
+    },
+    "hire": {
+      "title": "Were Qomardeen Tijani n'ọrụ — Onye na-emepụta ngwaahịa (UI/UX)",
+      "description": "Onye na-emepụta ngwaahịa maka otu fintech na SaaS. Dị njikere maka ọrụ oge zuru ezu, freelance na nkwekọrịta, site n'ebe dị anya ma ọ bụ n'ọfịs. Hazie oku ma ọ bụ lee CV m."
+    },
+    "architecture": {
+      "title": "Nhazi na imewe sistemu — Qomardeen Tijani",
+      "description": "Otú Qomardeen Tijani si eche banyere nhazi ngwaahịa karịa ihuenyo: data, usoro sistemu na mkpebi mgbasawanye."
+    },
+    "explore": {
+      "title": "Nyochaa — Edemede, echiche, nhazi na akụrụngwa",
+      "description": "Ebe ihe ọmụma maka imewe ngwaahịa: edemede ogologo, echiche dị mkpirikpi, akwụkwọ nhazi na akụrụngwa n'efu."
+    },
+    "articles": {
+      "title": "Edemede — Edemede gbasara imewe ngwaahịa | Qomardeen Tijani",
+      "description": "Edemede ogologo gbasara imewe ngwaahịa, AI na iwepụta ngwaahịa, nke Qomardeen Tijani dere."
+    },
+    "thinking": {
+      "title": "Echiche — Echiche dị mkpirikpi gbasara imewe | Qomardeen Tijani",
+      "description": "Echiche dị mkpirikpi gbasara ikpe imewe, sistemu na nka iwepụta ngwaahịa."
+    },
+    "exploreArchitecture": {
+      "title": "Ndetu nhazi — Imewe sistemu na ụkpụrụ",
+      "description": "Ndetu gbasara imewe sistemu na ụkpụrụ dị n'azụ ngwaahịa Qomardeen na-emepụta ma na-ewu."
+    },
+    "resources": {
+      "title": "Akụrụngwa — Ndebiri na ihe nbudata",
+      "description": "Ndebiri na akụrụngwa n'efu maka ndị na-emepụta ngwaahịa."
+    }
   }
 }

@@ -8,6 +8,7 @@ import ScrollReveal from '@/components/ScrollReveal';
 import Icon3D from '@/components/Icon3D';
 import { useLocalizedPath } from '@/hooks/useLocalizedNavigate';
 import { FileText, Lightbulb, Boxes, Download, User, ArrowRight } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 const sections = [
   { path: '/explore/articles', label: 'Articles', desc: 'Long-form essays on product design, UX and systems.', icon: FileText, variant: 'primary' },
@@ -18,13 +19,14 @@ const sections = [
 ] as const;
 
 const ExploreHub = () => {
+  const { t } = useTranslation();
   const localizedPath = useLocalizedPath();
   return (
     <>
       <Navigation />
       <PageSEO
-        title="Explore — Articles, Thinking, Architecture & Resources"
-        description="A product design knowledge hub: long-form articles, short thinking pieces, systems architecture documents and free downloadable resources."
+        title={t('seo.explore.title')}
+        description={t('seo.explore.description')}
         path="/explore"
       />
       <PageTransition>

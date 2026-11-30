@@ -3,6 +3,7 @@ import type { BlogPost } from '@/data/articles';
 import { getLocalizedSlug } from '@/data/articles';
 import ogDefault from '@/assets/og-default.jpg';
 import { supportedLanguages } from '@/i18n';
+import { SITE_ORIGIN } from '@/config/site';
 
 interface ArticleSEOProps {
   post: BlogPost;
@@ -30,9 +31,11 @@ const ArticleSEO = ({ post }: ArticleSEOProps) => {
     const currentLang = pathMatch && (supportedLanguages as readonly string[]).includes(pathMatch[1])
       ? pathMatch[1]
       : 'en';
-    const origin = window.location.origin;
+    // Always the public address (not the preview host), and the Explore URL the sitemap lists.
+    const origin = SITE_ORIGIN;
+    const section = post.section === 'thinking' ? 'thinking' : 'articles';
     const localizedSlug = getLocalizedSlug(post, currentLang);
-    const canonicalPath = `/${currentLang}/article/${localizedSlug}`;
+    const canonicalPath = `/${currentLang}/explore/${section}/${localizedSlug}`;
     const url = `${origin}${canonicalPath}`;
 
     // Robust fallback chain: explicit social image → hero image → site default OG card
@@ -55,7 +58,7 @@ const ArticleSEO = ({ post }: ArticleSEOProps) => {
 
     // Remove any existing hreflang alternates from a previous article render
     document
-      .querySelectorAll('link[rel="alternate"][data-article-hreflang]')
+      .querySelectorAll('link[rel="alternate"][hreflang]') // also the ones pre-built into the page's HTML
       .forEach(el => el.remove());
 
     // hreflang alternates for every supported language
@@ -65,7 +68,7 @@ const ArticleSEO = ({ post }: ArticleSEOProps) => {
       const link = document.createElement('link');
       link.rel = 'alternate';
       link.hreflang = lang;
-      link.href = `${origin}/${lang}/article/${slug}`;
+      link.href = `${origin}/${lang}/explore/${section}/${slug}`;
       link.setAttribute('data-article-hreflang', 'true');
       document.head.appendChild(link);
       alternates.push(link);
@@ -73,7 +76,7 @@ const ArticleSEO = ({ post }: ArticleSEOProps) => {
     const xDefault = document.createElement('link');
     xDefault.rel = 'alternate';
     xDefault.hreflang = 'x-default';
-    xDefault.href = `${origin}/en/article/${post.slug}`;
+    xDefault.href = `${origin}/en/explore/${section}/${post.slug}`;
     xDefault.setAttribute('data-article-hreflang', 'true');
     document.head.appendChild(xDefault);
     alternates.push(xDefault);

@@ -27,9 +27,7 @@ const WellnessProject = lazy(() => import("./pages/WellnessProject"));
 const PortfolioProject = lazy(() => import("./pages/PortfolioProject"));
 const CaseStudyPage = lazy(() => import("./pages/CaseStudyPage"));
 const Architecture = lazy(() => import("./pages/Architecture"));
-const Thinking = lazy(() => import("./pages/Thinking"));
 const Hire = lazy(() => import("./pages/Hire"));
-const ArticlePage = lazy(() => import("./pages/ArticlePage"));
 const AdminLogin = lazy(() => import("./pages/AdminLogin"));
 const AdminResetPassword = lazy(() => import("./pages/AdminResetPassword"));
 const OAuthConsent = lazy(() => import("./pages/OAuthConsent"));
@@ -150,12 +148,15 @@ const LocalizedRoutes = () => {
           <Route path="about" element={<About />} />
           <Route path="contact" element={<ContactRedirect />} />
           <Route path="architecture" element={<Architecture />} />
-          <Route path="thinking" element={<Thinking />} />
+          {/* One address per page (duplicates split search ranking): these older paths redirect to the Explore / Projects pages. */}
+          <Route path="thinking" element={<Navigate to="../explore/thinking" replace />} />
           <Route path="hire" element={<Hire />} />
-          <Route path="article/:slug" element={<ArticlePage />} />
+          <Route path="article/:slug" element={<BlogSlugRedirect />} />
 
           {/* Explore knowledge hub */}
           <Route path="explore" element={<ExploreHub />} />
+          <Route path="explore/case-studies" element={<Navigate to="../projects" replace />} />
+          <Route path="explore/case-studies/:slug" element={<CaseStudyRedirect />} />
           <Route path="explore/:section" element={<ExploreSection />} />
           <Route path="explore/:section/:slug" element={<ContentDetail />} />
 
@@ -169,6 +170,12 @@ const LocalizedRoutes = () => {
       </LanguageSync>
     </Suspense>
   );
+};
+
+/** Case studies live under /projects; the Explore copy of the same page redirects there. */
+const CaseStudyRedirect = () => {
+  const { slug } = useParams<{ slug: string }>();
+  return <Navigate to={`../projects/${slug}`} replace />;
 };
 
 const BlogSlugRedirect = () => {

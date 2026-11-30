@@ -50,7 +50,7 @@ export const aboutDefaults = (t: TFunction): AboutContent => {
   return {
     word: t('aboutIntro.big'),
     lead: t('aboutIntro.lead'),
-    cvLabel: t('about.resume'),
+    cvLabel: t('hire.previewCv'),
     designerLabel: t('aboutIntro.partDesigner'),
     coderLabel: t('aboutIntro.partCoder'),
     designShare: 80,

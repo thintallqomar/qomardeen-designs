@@ -1,10 +1,12 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { FileText } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useAboutContent } from '@/hooks/useAboutContent';
 import ScrollReveal from './ScrollReveal';
 import RollingNumber from './RollingNumber';
 import PageIntro from './PageIntro';
-import CvDownloadButton from '@/components/CvDownloadButton';
+import CVViewer from '@/components/CVViewer';
 import { aboutPhotos } from '@/data/aboutPhotos';
 import RandomFacts from '@/components/about/RandomFacts';
 import SplitPortrait from '@/components/SplitPortrait';
@@ -14,6 +16,10 @@ import SplitPortrait from '@/components/SplitPortrait';
 const AboutIntro = () => {
   const { t } = useTranslation();
   const c = useAboutContent();
+  const [cvOpen, setCvOpen] = useState(false);
+  // The button opens the CV preview (Download is inside it). A label saved in Admin before this change
+  // still says "Download Resume"; that old default is shown as "Preview CV" instead.
+  const cvLabel = !c.cvLabel || c.cvLabel === t('about.resume') ? t('hire.previewCv') : c.cvLabel;
   const DESIGN_SHARE = c.designShare;
   const { designer, coder, facts } = c;
 
@@ -25,7 +31,12 @@ const AboutIntro = () => {
           <PageIntro
             word={c.word}
             lead={c.lead}
-            action={<CvDownloadButton className="btn-outline" label={c.cvLabel} />}
+            action={
+              <button type="button" onClick={() => setCvOpen(true)} aria-haspopup="dialog" className="btn-outline">
+                <FileText className="w-4 h-4" aria-hidden="true" />
+                {cvLabel}
+              </button>
+            }
             className="mb-0 md:mb-0"
             stacked
           />
@@ -99,6 +110,7 @@ const AboutIntro = () => {
 
         <RandomFacts title={c.factsTitle} facts={facts} />
       </div>
+      <CVViewer open={cvOpen} onClose={() => setCvOpen(false)} />
     </section>
   );
 };

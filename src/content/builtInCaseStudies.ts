@@ -60,7 +60,7 @@ export interface BuiltInCaseStudy {
 
 /* ───────────────────────── This portfolio ───────────────────────── */
 // Measured on the real site at 1440px wide: footer 863px -> 199px (77% less; it now carries the
-// game scenery) · Hire page 5,615px -> 4,360px (22% shorter) · Hire sections 8 -> 6 · 11 languages.
+// game scenery) · Hire page 5,615px -> 3,636px (35% shorter, re-measured Nov 2026) · Hire sections 8 -> 5 · 11 languages.
 const portfolioFrames = [
   { src: pCover, alt: 'This portfolio: the Home page on desktop and the Hire page on a phone', label: 'Cover' },
   { src: pHome, alt: 'Home page before and after the redesign', label: 'Home: before and after' },
@@ -117,13 +117,13 @@ export const PORTFOLIO_CASE_STUDY: BuiltInCaseStudy = {
         subtitle: 'Iteration',
         title: 'Every section had to earn its place',
         description:
-          'If a visitor would read it twice, it went. The footer is 77% shorter with every link kept, and Hire went from 8 sections to 6.',
+          'If a visitor would read it twice, it went. The footer is 77% shorter with every link kept, and Hire went from 8 sections to 5.',
         image: pFooter,
         video: pFooterVideo,
         imageAlt: 'Footer before and after, with the game scenery changing behind it',
         metrics: [
           { label: 'Smaller footer', value: '77%' },
-          { label: 'Hire sections', value: '8 → 6' },
+          { label: 'Hire sections', value: '8 → 5' },
         ],
       },
     ],
@@ -136,7 +136,7 @@ export const PORTFOLIO_CASE_STUDY: BuiltInCaseStudy = {
         intro: 'Measured on the live site, before and after.',
         items: [
           { value: 77, suffix: '%', label: 'less footer height, with the same links' },
-          { value: 22, suffix: '%', label: 'shorter Hire page, with one clear next step' },
+          { value: 35, suffix: '%', label: 'shorter Hire page, with one clear next step' },
           { value: 11, suffix: '', label: 'languages, including Yoruba, Hausa, Igbo and Pidgin' },
           { value: 1, suffix: '', label: 'editor for every piece of content in the admin' },
         ],
@@ -159,7 +159,7 @@ export const PORTFOLIO_CASE_STUDY: BuiltInCaseStudy = {
           {
             title: 'Contact merged into Hire',
             body: 'Two pages did one job. Contact links now open the form on Hire, and old links still work.',
-            aside: 'A longer page, so I cut two repeated sections. Still 22% shorter.',
+            aside: 'A longer page, so I cut the repeated sections. Still 35% shorter.',
           },
           {
             title: 'My own admin, with an on/off switch on everything',

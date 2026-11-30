@@ -14,6 +14,7 @@ import { downloadCv } from '@/lib/cv';
 import { errorMessage } from '@/lib/errorMessage';
 import heroPortrait from '@/assets/split-designer.webp';
 import { Switch } from '@/components/ui/switch';
+import { supabase } from '@/integrations/supabase/client';
 
 const FADE =
   '[mask-image:radial-gradient(ellipse_closest-side_at_50%_50%,black_38%,rgba(0,0,0,0.55)_75%,transparent_100%)] [-webkit-mask-image:radial-gradient(ellipse_closest-side_at_50%_50%,black_38%,rgba(0,0,0,0.55)_75%,transparent_100%)]';
@@ -251,6 +252,52 @@ const FooterScenesSwitch = ({ on, busy, onChange }: { on: boolean; busy: boolean
   </section>
 );
 
+
+/** Sends one test email and shows exactly what the email service answered, so a silent failure becomes readable. */
+const EmailTest = () => {
+  const [state, setState] = useState<'idle' | 'busy'>('idle');
+  const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
+  const run = async () => {
+    setState('busy');
+    setResult(null);
+    try {
+      const { data, error } = await supabase.functions.invoke('email-test', { body: {} });
+      if (error) {
+        const status = (error as { context?: Response }).context?.status;
+        setResult({ ok: false, text: status === 404
+          ? 'The email-test function is not deployed yet. Ask Lovable chat to deploy the edge functions, then try again.'
+          : 'Could not reach the email-test function. Check that you are signed in as an admin.' });
+      } else {
+        const r = data as { ok: boolean; to: string; testSender: boolean; hasKey: boolean; status: number | null; error: string | null };
+        if (r.ok) setResult({ ok: true, text: `Sent to ${r.to}. Check that inbox (and Spam). Enquiries and newsletter sign-ups use the same route.` });
+        else if (!r.hasKey) setResult({ ok: false, text: 'RESEND_API_KEY is missing. Add it in Lovable Cloud → Secrets (from resend.com → API Keys).' });
+        else setResult({ ok: false, text: `Resend refused it${r.status ? ` (${r.status})` : ''}: ${r.error ?? 'unknown error'}${r.testSender ? ' — with the test sender, Resend only delivers to the email that owns your Resend account. Use that email as NOTIFY_EMAIL, or verify a domain and set RESEND_FROM.' : ''}` });
+      }
+    } finally {
+      setState('idle');
+    }
+  };
+  return (
+    <section className="card-elegant p-5 md:p-6">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="max-w-xl">
+          <h2 className="text-lg font-semibold">Email notifications</h2>
+          <p className="text-sm text-muted-foreground mt-1">
+            The Hire form and the footer newsletter email you through Resend. Entries are always saved (Inquiries, newsletter list),
+            even when an email fails. Send a test to see exactly what the email service says.
+          </p>
+        </div>
+        <button type="button" onClick={run} disabled={state === 'busy'} className="btn-outline shrink-0">
+          {state === 'busy' ? <Loader2 className="h-4 w-4 animate-spin" /> : null} Send test email
+        </button>
+      </div>
+      {result && (
+        <p role="status" className={`mt-4 rounded-lg border px-3 py-2 text-sm ${result.ok ? 'border-success/40 text-success' : 'border-destructive/40 text-destructive'}`}>{result.text}</p>
+      )}
+    </section>
+  );
+};
+
 const AtlasNotes = ({ value, busy, onSave }: { value: string; busy: boolean; onSave: (v: string) => void }) => {
   const [draft, setDraft] = useState(value);
   useEffect(() => setDraft(value), [value]);
@@ -390,6 +437,7 @@ const SiteSettingsPanel = () => {
         busy={busy === 'footerScenes'}
         onChange={on => saveValue('footerScenes', on ? '' : 'off', on ? 'Footer scenery is on.' : 'Footer scenery is off.')}
       />
+      <EmailTest />
       <AtlasNotes
         value={atlasNotesOf(settings)}
         busy={busy === 'atlasNotes'}

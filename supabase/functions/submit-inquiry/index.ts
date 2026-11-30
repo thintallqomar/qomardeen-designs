@@ -1,5 +1,6 @@
 import { rateLimit, clientIp, sha256 } from "../_shared/admin-guard.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.58.0";
+import { sendEmail, esc, OWNER_EMAIL } from "../_shared/email.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -7,9 +8,6 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
-const esc = (s: string) =>
-  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;").replace(/'/g, "&#039;");
 
 const str = (v: unknown, max: number) =>
   typeof v === "string" && v.trim().length > 0 && v.trim().length <= max ? v.trim() : null;
@@ -79,17 +77,14 @@ Deno.serve(async (req) => {
       );
     }
 
-    const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
-    if (RESEND_API_KEY && isIntro) {
-      const res = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          from: "onboarding@resend.dev",
-          to: "qomardeentijani@gmail.com",
-          ...(email ? { reply_to: email } : {}),
-          subject: `${esc(name)} introduced themselves to Atlas`,
-          html: `
+    // Notify by email. The entry is already saved (Admin > Inquiries), so a failed email never loses it.
+    let mail;
+    if (isIntro) {
+      mail = await sendEmail({
+        to: OWNER_EMAIL,
+        replyTo: email,
+        subject: `${name} introduced themselves to Atlas`,
+        html: `
             <div style="font-family:Arial,sans-serif;max-width:620px;margin:0 auto;padding:20px">
               <h2 style="color:#111;border-bottom:2px solid #2563eb;padding-bottom:10px">Someone stopped by your portfolio</h2>
               <p style="margin:4px 0"><strong>Name:</strong> ${esc(name)}</p>
@@ -99,49 +94,36 @@ Deno.serve(async (req) => {
               ${message ? `<div style="background:#f9fafb;border-left:4px solid #2563eb;padding:16px;border-radius:4px;margin-top:16px"><p style="margin:0;white-space:pre-wrap">${esc(message)}</p></div>` : ""}
               <p style="color:#9ca3af;font-size:12px;margin-top:20px">Shared with Atlas on your site. ${email ? "Reply directly to respond." : "They didn't leave an email."}</p>
             </div>`,
-        }),
       });
-      if (!res.ok) console.error("resend error:", res.status, await res.text());
-    } else if (RESEND_API_KEY) {
+    } else {
       const rows = [
         ["Name", name],
         ["Email", email],
         ["Company", company ?? "—"],
-        ["Project type", projectType],
+        ["Enquiry type", projectType],
         ["Budget", budget ?? "—"],
         ["Timeline", timeline ?? "—"],
       ]
         .map(([k, v]) => `<p style="margin:4px 0"><strong>${esc(k!)}:</strong> ${esc(v!)}</p>`)
         .join("");
-
-      const res = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${RESEND_API_KEY}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          from: "onboarding@resend.dev",
-          to: "qomardeentijani@gmail.com",
-          reply_to: email,
-          subject: `New project inquiry — ${esc(projectType)} from ${esc(name)}`,
-          html: `
+      mail = await sendEmail({
+        to: OWNER_EMAIL,
+        replyTo: email,
+        subject: `New enquiry: ${projectType} from ${name}`,
+        html: `
             <div style="font-family:Arial,sans-serif;max-width:620px;margin:0 auto;padding:20px">
-              <h2 style="color:#111;border-bottom:2px solid #2563eb;padding-bottom:10px">New Project Inquiry</h2>
+              <h2 style="color:#111;border-bottom:2px solid #2563eb;padding-bottom:10px">New enquiry from your portfolio</h2>
               ${rows}
               <div style="background:#f9fafb;border-left:4px solid #2563eb;padding:16px;border-radius:4px;margin-top:16px">
-                <p style="margin:0;white-space:pre-wrap">${esc(message)}</p>
+                <p style="margin:0;white-space:pre-wrap">${esc(message!)}</p>
               </div>
-              <p style="color:#9ca3af;font-size:12px;margin-top:20px">Sent from the Hire page inquiry form. Reply directly to respond.</p>
+              <p style="color:#9ca3af;font-size:12px;margin-top:20px">Sent from the Hire page form. Reply directly to respond.</p>
             </div>`,
-        }),
       });
-      if (!res.ok) console.error("resend error:", res.status, await res.text());
-    } else {
-      console.error("RESEND_API_KEY not configured — inquiry saved without email notification");
     }
+    if (!mail.ok) console.error("inquiry saved, but the email notification failed:", mail.error);
 
-    return json({ success: true, id: row.id });
+    return json({ success: true, id: row.id, notified: mail.ok });
   } catch (e) {
     console.error("inquiry error:", e);
     return json({ error: "Unable to process your inquiry." }, 500);

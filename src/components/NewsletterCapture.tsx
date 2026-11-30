@@ -24,17 +24,20 @@ const NewsletterCapture = ({ compact = false }: { compact?: boolean }) => {
 
     setStatus('loading');
     try {
-      const { error } = await supabase
-        .from('newsletter_subscribers')
-        .insert({ email: result.data });
-
-      if (error) {
-        if (error.code === '23505') {
-          toast.info(t('newsletter.alreadySubscribed'));
-          setStatus('success');
-          return;
-        }
-        throw error;
+      // The sign-up function saves the address and emails a notification. If it is not deployed yet,
+      // fall back to saving the address directly, so no sign-up is ever lost.
+      const { data, error: fnError } = await supabase.functions.invoke('newsletter-subscribe', { body: { email: result.data } });
+      const reply = data as { success?: boolean; already?: boolean; error?: string } | null;
+      if (fnError || !reply?.success) {
+        const status = (fnError as { context?: Response } | null)?.context?.status;
+        if (reply?.error || (status && status !== 404 && status < 500)) throw new Error(reply?.error ?? 'subscribe failed');
+        const { error } = await supabase.from('newsletter_subscribers').insert({ email: result.data });
+        if (error && error.code !== '23505') throw error;
+        if (error) { toast.info(t('newsletter.alreadySubscribed')); setStatus('success'); return; }
+      } else if (reply.already) {
+        toast.info(t('newsletter.alreadySubscribed'));
+        setStatus('success');
+        return;
       }
 
       setStatus('success');

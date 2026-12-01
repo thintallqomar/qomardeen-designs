@@ -239,7 +239,7 @@ const FooterScenesSwitch = ({ on, busy, onChange }: { on: boolean; busy: boolean
         <h2 className="text-lg font-semibold">Footer scenery</h2>
         <p className="text-sm text-muted-foreground mt-1">
           {on
-            ? 'On: faded scenes inspired by your favourite games (a neon coast, a frontier at dusk, a moonlit field, a city at night) take turns behind the footer on every page.'
+            ? 'On: faded clips from your PS5 games (Ghost of Tsushima, Red Dead Redemption 2, Spider-Man 2) take turns behind the footer on every page.'
             : 'Off: the footer shows no scenery.'}
         </p>
         <p className="text-xs text-muted-foreground mt-1.5">Visitors who turn on reduced motion see one still scene.</p>

@@ -332,9 +332,11 @@ const AIAssistantWidget = () => {
   useEffect(() => {
     if (isAdmin || isLoading || messages.length === 0) return;
     const saved = chatId ? store.loadChats().find(c => c.id === chatId) : undefined;
+    const latestMessage = messages[messages.length - 1];
+    const latestSavedMessage = saved?.messages[saved.messages.length - 1];
     // Just reopening a chat shouldn't bump it to the top of the list.
-    if (saved && saved.messages.length === messages.length && saved.messages.at(-1)?.content === messages.at(-1)?.content
-      && JSON.stringify(saved.messages.at(-1)?.remembered ?? []) === JSON.stringify(messages.at(-1)?.remembered ?? [])) return;
+    if (saved && saved.messages.length === messages.length && latestSavedMessage?.content === latestMessage?.content
+      && JSON.stringify(latestSavedMessage?.remembered ?? []) === JSON.stringify(latestMessage?.remembered ?? [])) return;
     const id = chatId ?? store.newId();
     if (!chatId) { setChatId(id); store.setActiveChatId(id); }
     const firstUser = messages.find(m => m.role === 'user')?.content ?? 'New chat';

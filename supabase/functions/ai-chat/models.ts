@@ -4,8 +4,11 @@ import { pickGeminiModel } from "../_shared/gemini-model.ts";
  * Atlas's model chain. Each provider is tried in turn until one starts answering:
  *   1. Google Gemini   (GEMINI_API_KEY; model GEMINI_MODEL, default gemini-3.8-flash)
  *      busy (429/500/503): one retry, then another flash model the key can use; retired (404): that model straight away
- *   2. Anthropic Claude (ANTHROPIC_API_KEY; model ANTHROPIC_MODEL, default claude-haiku-5-5)
- *   3. Lovable AI gateway (LOVABLE_API_KEY), only if that key is set
+ *   2. Groq (GROQ_API_KEY; model GROQ_MODEL, default llama-3.3-70b-versatile; free tier)
+ *      gets the compact prompt (less live content) to stay inside its free per-minute token limit;
+ *      an unknown/retired model is swapped for another one the key lists
+ *   3. Anthropic Claude (ANTHROPIC_API_KEY; model ANTHROPIC_MODEL, default claude-haiku-5-5), only if set
+ *   4. Lovable AI gateway (LOVABLE_API_KEY), only if that key is set
  * Whichever answers, the browser gets the same stream format it always read:
  *   data: {"choices":[{"delta":{"content":"..."}}]}   ...   data: [DONE]
  * A provider is only "chosen" once it returns 200, so a failure never reaches the visitor half-way.
@@ -107,6 +110,46 @@ async function gemini(system: string, messages: Msg[], attempts: Attempt[]): Pro
   return null;
 }
 
+/** Groq models to try, best first, when GROQ_MODEL is unset or no longer offered. */
+const GROQ_PREFERRED = ["llama-3.3-70b-versatile", "openai/gpt-oss-120b", "meta-llama/llama-4-maverick-17b-128e-instruct", "openai/gpt-oss-20b", "llama-3.1-8b-instant"];
+let groqPick: string | null = null;
+
+async function groqModels(key: string): Promise<string[]> {
+  try {
+    const res = await fetch("https://api.groq.com/openai/v1/models", { headers: { Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(8000) });
+    if (!res.ok) return [];
+    const data = await res.json() as { data?: { id: string; active?: boolean }[] };
+    const ids = (data.data ?? []).filter((m) => m.active !== false).map((m) => m.id);
+    console.log("Groq models this key can use:", ids.join(", "));
+    return ids;
+  } catch { return []; }
+}
+
+async function groq(compact: string, messages: Msg[], attempts: Attempt[]): Promise<ReadableStream<Uint8Array> | null> {
+  const key = Deno.env.get("GROQ_API_KEY");
+  if (!key) return null;
+  const call = (model: string) => post("https://api.groq.com/openai/v1/chat/completions", { Authorization: `Bearer ${key}` },
+    { model, messages: [{ role: "system", content: compact }, ...messages], stream: true, max_tokens: 1200, temperature: 0.6 });
+  const textOf = (e: any) => e?.choices?.[0]?.delta?.content ?? "";
+  let model = Deno.env.get("GROQ_MODEL") || groqPick || GROQ_PREFERRED[0];
+  let res = await call(model);
+  if (BUSY.includes(res.status)) {
+    await note(attempts, "groq", model, res);
+    await wait(700);
+    res = await call(model);
+  }
+  // Model retired or unknown (Groq answers 404, or 400 "model_decommissioned"/"model_not_found"): pick another.
+  if (res.status === 404 || (res.status === 400 && /model/i.test(await res.clone().text().catch(() => "")))) {
+    await note(attempts, "groq", model, res);
+    const available = await groqModels(key);
+    const next = GROQ_PREFERRED.find((m) => m !== model && available.includes(m));
+    if (next) { groqPick = next; model = next; res = await call(model); }
+  }
+  if (res.ok && res.body) { console.log(`atlas: answered by groq ${model}`); return reshape(res.body, textOf); }
+  await note(attempts, "groq", model, res);
+  return null;
+}
+
 async function claude(system: string, messages: Msg[], attempts: Attempt[]): Promise<ReadableStream<Uint8Array> | null> {
   const key = Deno.env.get("ANTHROPIC_API_KEY");
   if (!key) return null;
@@ -139,13 +182,23 @@ async function lovable(system: string, messages: Msg[], attempts: Attempt[]): Pr
   return null;
 }
 
-/** Returns a stream from the first provider that answers, or null (with every attempt logged) if none did. */
-export async function answer(system: string, raw: Msg[]): Promise<{ stream: ReadableStream<Uint8Array> | null; attempts: Attempt[]; configured: boolean }> {
+/**
+ * Returns a stream from the first provider that answers, or null (with every attempt logged) if none did.
+ * `compact` is the same prompt with less live content, for providers with small free limits (Groq);
+ * it is only built if needed.
+ */
+export async function answer(system: string, compact: () => Promise<string>, raw: Msg[]): Promise<{ stream: ReadableStream<Uint8Array> | null; attempts: Attempt[]; configured: boolean }> {
   const messages = tidy(raw);
   const attempts: Attempt[] = [];
-  const configured = ["GEMINI_API_KEY", "ANTHROPIC_API_KEY", "LOVABLE_API_KEY"].some((k) => !!Deno.env.get(k));
-  for (const provider of [gemini, claude, lovable]) {
-    const stream = await provider(system, messages, attempts);
+  const configured = ["GEMINI_API_KEY", "GROQ_API_KEY", "ANTHROPIC_API_KEY", "LOVABLE_API_KEY"].some((k) => !!Deno.env.get(k));
+  const chain: ((m: Msg[], a: Attempt[]) => Promise<ReadableStream<Uint8Array> | null>)[] = [
+    (m, a) => gemini(system, m, a),
+    async (m, a) => (Deno.env.get("GROQ_API_KEY") ? groq(await compact(), m, a) : null),
+    (m, a) => claude(system, m, a),
+    (m, a) => lovable(system, m, a),
+  ];
+  for (const provider of chain) {
+    const stream = await provider(messages, attempts);
     if (stream) return { stream, attempts, configured };
   }
   return { stream: null, attempts, configured };

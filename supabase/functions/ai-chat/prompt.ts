@@ -68,7 +68,8 @@ You cannot write or publish articles — that's reserved for Qomardeen. If a vis
  * Everything Atlas knows for this request: built-in knowledge, the About page and notes edited in the admin,
  * published content (public only), hidden projects, and what this visitor asked Atlas to remember.
  */
-export async function buildContext(reader: SupabaseClient, rawMemory: unknown): Promise<string> {
+/** `liveBudget` caps the published-content section (characters): smaller for models with small free limits. */
+export async function buildContext(reader: SupabaseClient, rawMemory: unknown, liveBudget = 40000): Promise<string> {
   // Live content from the admin: published + public only. Switched-off items are private,
   // so they never reach Atlas. Built-in projects switched off are removed from the knowledge too.
   let liveContext = "";
@@ -125,7 +126,7 @@ export async function buildContext(reader: SupabaseClient, rawMemory: unknown): 
       case_study: "/projects/", article: "/explore/articles/", thinking: "/explore/thinking/",
       architecture: "/explore/architecture/", resource: "/explore/resources/",
     };
-    let budget = 40000; // keep the prompt a sensible size
+    let budget = liveBudget; // keep the prompt a sensible size
     const lines: string[] = [];
     for (const it of items ?? []) {
       if (it.type === "case_study" && hidden.includes(it.slug)) continue;

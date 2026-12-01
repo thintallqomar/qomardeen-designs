@@ -57,14 +57,16 @@ export async function handler(req: Request): Promise<Response> {
     if (!messages.length || !messages.some((m) => m.role === "user")) return json(400, { error: "Invalid request" });
 
     const isAdmin = await isAdminCaller(req);
-    const system = (isAdmin ? BASE_SYSTEM_PROMPT + ADMIN_BLOG_PROMPT : BASE_SYSTEM_PROMPT + VISITOR_RESTRICTION)
-      + await buildContext(service() as never, rawMemory);
+    const rules = isAdmin ? BASE_SYSTEM_PROMPT + ADMIN_BLOG_PROMPT : BASE_SYSTEM_PROMPT + VISITOR_RESTRICTION;
+    const system = rules + await buildContext(service() as never, rawMemory);
+    // Smaller version (6,000 characters of live content instead of 40,000) for Groq's free per-minute limit.
+    const compact = async () => rules + await buildContext(service() as never, rawMemory, 6000);
 
-    const { stream, attempts, configured } = await answer(system, messages);
+    const { stream, attempts, configured } = await answer(system, compact, messages);
     if (stream) return new Response(stream, { headers: { ...corsHeaders, "Content-Type": "text/event-stream", "Cache-Control": "no-cache" } });
 
     if (!configured) {
-      console.error("atlas: no AI key set. Add GEMINI_API_KEY and/or ANTHROPIC_API_KEY in Supabase Edge Function secrets.");
+      console.error("atlas: no AI key set. Add GEMINI_API_KEY (and GROQ_API_KEY as backup) in Supabase Edge Function secrets.");
       return json(503, { error: "Atlas isn't set up yet. Please use the contact form on the Hire page." });
     }
     console.error("atlas: every provider failed:", JSON.stringify(attempts.map(({ provider, model, status }) => ({ provider, model, status }))));

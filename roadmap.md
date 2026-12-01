@@ -1,5 +1,6 @@
 # Roadmap
 
+- [x] Security: fix only the six selected database access rules and the critical dependency alert
 - [x] Hire page inquiry form + admin Inquiries inbox + email notification
 - [x] Explore case studies (UpTime CMMS, WalPay) published with related article and thinking post
 - [x] Project-management article published with cover image

@@ -216,7 +216,7 @@ var update_draft_default = defineTool5({
 });
 
 // src/lib/mcp/index.ts
-var projectRef = "kulchuplyzlngdfloiyt";
+var projectRef = "fsdrunpurzychhfvzfts";
 var mcp_default = defineMcp({
   name: "qomardeentijani",
   title: "qomardeentijani",

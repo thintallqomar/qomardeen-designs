@@ -249,8 +249,14 @@ serve(async (req) => {
         },
       );
       response = await callGemini(model);
-      // Model retired or unknown for this key: ask Google which models it can use and retry once.
-      if (response.status === 404) {
+      // Busy (503/429/500): wait a moment and try once more.
+      if ([429, 500, 503].includes(response.status)) {
+        console.error("Gemini busy, retrying:", response.status, await response.clone().text().catch(() => ""));
+        await new Promise((r) => setTimeout(r, 800));
+        response = await callGemini(model);
+      }
+      // Retired/unknown (404) or still busy: switch to another model this key can use, once.
+      if ([404, 429, 500, 503].includes(response.status)) {
         console.error("Gemini error:", response.status, await response.clone().text().catch(() => ""));
         const fallback = await pickGeminiModel(GEMINI_API_KEY, "streamGenerateContent", model);
         if (fallback) response = await callGemini(fallback);

@@ -2,7 +2,7 @@
  * Picks a Gemini model this API key can actually use.
  *
  * Google retires model names (e.g. gemini-2.5-flash now returns 404 "no longer available to new users").
- * When the configured model gives a 404, we ask Google which models the key can call and take the newest
+ * When the configured model gives a 404 (or stays busy: 503/429), we ask Google which models the key can call and take the newest
  * stable "flash" model that supports the method we need. The full list is logged, so the Supabase logs
  * show exactly what is available. The answer is cached for the life of the function instance.
  */
@@ -14,6 +14,7 @@ const version = (name: string) => {
 };
 
 export async function pickGeminiModel(key: string, method: "generateContent" | "streamGenerateContent", avoid: string): Promise<string | null> {
+  // Cached pick, unless it is the model that just failed.
   if (cached && cached.method === method && cached.model !== avoid) return cached.model;
   try {
     const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", {
@@ -35,7 +36,7 @@ export async function pickGeminiModel(key: string, method: "generateContent" | "
     const pick = flash[0] ?? usable.find(n => n !== avoid && n.startsWith("gemini-")) ?? null;
     if (pick) {
       cached = { method, model: pick };
-      console.log(`Gemini: "${avoid}" is unavailable, using "${pick}". Set the GEMINI_MODEL secret to "${pick}" to skip this lookup.`);
+      console.log(`Gemini: "${avoid}" failed, using "${pick}". Set the GEMINI_MODEL secret to "${pick}" to skip this lookup.`);
     }
     return pick;
   } catch (e) {

@@ -82,8 +82,13 @@ function geminiProvider(): AIProvider {
         },
       );
       let res = await call(m);
-      // Model retired or unknown for this key: ask Google which models it can use and retry once.
-      if (res.status === 404 && key) {
+      // Busy (503/429/500): wait a moment and try once more.
+      if ([429, 500, 503].includes(res.status)) {
+        await new Promise((r) => setTimeout(r, 800));
+        res = await call(m);
+      }
+      // Retired/unknown (404) or still busy: switch to another model this key can use, once.
+      if ([404, 429, 500, 503].includes(res.status) && key) {
         console.error("Gemini error:", res.status, await res.clone().text().catch(() => ""));
         const fallback = await pickGeminiModel(key, "generateContent", m);
         if (fallback) res = await call(fallback);

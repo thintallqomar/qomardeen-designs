@@ -231,7 +231,8 @@ serve(async (req) => {
     const GEMINI_API_KEY = Deno.env.get("GEMINI_API_KEY");
     let response: Response;
     if (GEMINI_API_KEY) {
-      const model = Deno.env.get("GEMINI_MODEL") || "gemini-2.5-flash";
+      // gemini-2.5-flash was retired for new keys (Google 404, Dec 2026). Override with the GEMINI_MODEL secret.
+      const model = Deno.env.get("GEMINI_MODEL") || "gemini-3.8-flash";
       response = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`,
         {

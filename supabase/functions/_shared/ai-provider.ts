@@ -62,9 +62,10 @@ function geminiProvider(): AIProvider {
   return {
     name: "gemini",
     available: !!key,
-    defaultModel: "gemini-2.5-flash",
+    // Same default as Atlas (ai-chat); the GEMINI_MODEL secret overrides both.
+    defaultModel: env("GEMINI_MODEL") || "gemini-3.8-flash",
     async complete({ messages, system, model }: CompleteOptions) {
-      const m = model || "gemini-2.5-flash";
+      const m = model || env("GEMINI_MODEL") || "gemini-3.8-flash";
       const res = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${key}`,
         {

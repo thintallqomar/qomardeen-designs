@@ -658,7 +658,8 @@ const AIAssistantWidget = () => {
       if (controller.signal.aborted) { if (soFar) flush(); return; }
       console.error(e);
       setIsLoading(false);
-      const msg = e instanceof Error && /quickly|rate/i.test(e.message)
+      // The server's own wording when it knows why (rate limit, AI busy, not set up); otherwise a connection hint.
+      const msg = e instanceof Error && /quickly|rate|busy|set up|contact form/i.test(e.message)
         ? e.message
         : "I couldn't reach my answers just now. Check your connection and send that again.";
       setMessages(prev => [...prev, { role: 'assistant', content: msg }]);

@@ -106,7 +106,7 @@ function anthropicProvider(): AIProvider {
   return {
     name: "anthropic",
     available: !!key,
-    defaultModel: "claude-sonnet-4-20250514",
+    defaultModel: env("ANTHROPIC_MODEL") || "claude-sonnet-5-5",
     async complete({ messages, system, model }: CompleteOptions) {
       const res = await fetch("https://api.anthropic.com/v1/messages", {
         method: "POST",
@@ -116,7 +116,7 @@ function anthropicProvider(): AIProvider {
           "anthropic-version": "2023-06-01",
         },
         body: JSON.stringify({
-          model: model || "claude-sonnet-4-20250514",
+          model: model || (env("ANTHROPIC_MODEL") || "claude-sonnet-5-5"),
           max_tokens: 4096,
           ...(system ? { system } : {}),
           messages: messages.filter((m) => m.role !== "system"),

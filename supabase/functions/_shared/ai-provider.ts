@@ -1,3 +1,4 @@
+import { pickGeminiModel } from "./gemini-model.ts";
 /**
  * Provider-agnostic AI service.
  *
@@ -66,11 +67,11 @@ function geminiProvider(): AIProvider {
     defaultModel: env("GEMINI_MODEL") || "gemini-3.8-flash",
     async complete({ messages, system, model }: CompleteOptions) {
       const m = model || env("GEMINI_MODEL") || "gemini-3.8-flash";
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${key}`,
+      const call = (name: string) => fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(name)}:generateContent`,
         {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", "x-goog-api-key": key ?? "" },
           body: JSON.stringify({
             ...(system ? { systemInstruction: { parts: [{ text: system }] } } : {}),
             contents: messages.map((msg) => ({
@@ -80,6 +81,13 @@ function geminiProvider(): AIProvider {
           }),
         },
       );
+      let res = await call(m);
+      // Model retired or unknown for this key: ask Google which models it can use and retry once.
+      if (res.status === 404 && key) {
+        console.error("Gemini error:", res.status, await res.clone().text().catch(() => ""));
+        const fallback = await pickGeminiModel(key, "generateContent", m);
+        if (fallback) res = await call(fallback);
+      }
       if (!res.ok) return res;
       const data = await res.json();
       const text = data?.candidates?.[0]?.content?.parts?.map((p: any) => p.text).join("") ?? "";

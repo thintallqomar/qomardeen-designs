@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.58.0";
 import { rateLimit, clientIp, sha256, mfaSatisfied } from "../_shared/admin-guard.ts";
 import { KNOWLEDGE } from "./knowledge.ts";
+import { pickGeminiModel } from "../_shared/gemini-model.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -233,8 +234,8 @@ serve(async (req) => {
     if (GEMINI_API_KEY) {
       // gemini-2.5-flash was retired for new keys (Google 404, Dec 2026). Override with the GEMINI_MODEL secret.
       const model = Deno.env.get("GEMINI_MODEL") || "gemini-3.8-flash";
-      response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`,
+      const callGemini = (name: string) => fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(name)}:streamGenerateContent?alt=sse`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json", "x-goog-api-key": GEMINI_API_KEY },
@@ -247,6 +248,13 @@ serve(async (req) => {
           }),
         },
       );
+      response = await callGemini(model);
+      // Model retired or unknown for this key: ask Google which models it can use and retry once.
+      if (response.status === 404) {
+        console.error("Gemini error:", response.status, await response.clone().text().catch(() => ""));
+        const fallback = await pickGeminiModel(GEMINI_API_KEY, "streamGenerateContent", model);
+        if (fallback) response = await callGemini(fallback);
+      }
       if (response.ok && response.body) {
         // Re-shape Google's stream into the same format the site already reads.
         const encoder = new TextEncoder();

@@ -107,6 +107,14 @@ describe('RLS: privileged data stays private', () => {
     expect(escalate.error).toBeTruthy();
   });
 
+  it('does not let anonymous visitors query account role status', async () => {
+    const result = await anon.rpc('has_role', {
+      _user_id: '00000000-0000-0000-0000-000000000000',
+      _role: 'admin',
+    });
+    expect(result.error).toBeTruthy();
+  });
+
   it('keeps the audit log unreadable and unforgeable for anon', async () => {
     const read = await anon.from('audit_log').select('*');
     expect(denied(read.error, read.data)).toBe(true);

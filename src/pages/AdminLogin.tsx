@@ -82,7 +82,7 @@ const AdminLogin = () => {
       const check = await guard({ action: 'check', email });
       if (check && check.allowed === false) {
         setLockedUntil(Date.now() + (check.retryAfterSeconds ?? 900) * 1000);
-        toast.error('Account temporarily locked after repeated failed sign-ins. Try again in 15 minutes.');
+        toast.error('This connection has too many failed sign-in attempts. Try again in 15 minutes.');
         setLoading(false);
         return;
       }
@@ -263,7 +263,7 @@ const AdminLogin = () => {
             </button>
             {lockedUntil && Date.now() < lockedUntil && (
               <p className="text-xs text-destructive text-center">
-                Sign-in locked after repeated failures. Try again in a few minutes.
+                This connection is temporarily locked after repeated sign-in failures.
               </p>
             )}
           </form>

@@ -1,5 +1,6 @@
 import { corsHeaders, requireActor, rateLimit, serviceClient, clientIp, sha256 } from "../_shared/admin-guard.ts";
-import { getProvider, listProviders, type AIMessage } from "../_shared/ai-provider.ts";
+import { getProvider, listProviders } from "../_shared/ai-provider.ts";
+import { ADMIN_AI_SYSTEM_PROMPT, parseAdminAiMessages } from "../_shared/admin-ai-input.ts";
 
 /**
  * Admin-only AI endpoint. Every request must carry a valid session bearer token
@@ -30,13 +31,13 @@ Deno.serve(async (req) => {
       return json({ providers: listProviders() });
     }
 
-    const messages: AIMessage[] = Array.isArray(body?.messages) ? body.messages : [];
-    if (!messages.length || messages.length > 50) return json({ error: "Invalid messages" }, 400);
+    const messages = parseAdminAiMessages(body?.messages);
+    if (!messages) return json({ error: "Invalid messages" }, 400);
 
     const provider = getProvider(typeof body?.provider === "string" ? body.provider : undefined);
     const res = await provider.complete({
       messages,
-      system: typeof body?.system === "string" ? body.system.slice(0, 8000) : undefined,
+      system: ADMIN_AI_SYSTEM_PROMPT,
       model: typeof body?.model === "string" ? body.model : undefined,
       temperature: typeof body?.temperature === "number" ? body.temperature : undefined,
       stream: body?.stream === true,

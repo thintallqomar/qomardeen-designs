@@ -1,4 +1,5 @@
 import { corsHeaders, serviceClient, clientIp, sha256 } from "../_shared/admin-guard.ts";
+import { countFailuresForIp } from "../_shared/login-guard.ts";
 
 const MAX_FAILURES = 5;
 const WINDOW_SECONDS = 900; // 15 minutes
@@ -37,13 +38,14 @@ Deno.serve(async (req) => {
 
     const { data: rows } = await db
       .from("auth_attempts")
-      .select("success, created_at")
+      .select("success, ip_hash, created_at")
       .eq("identifier", `login:${email}`)
+      .eq("ip_hash", ipHash)
       .gte("created_at", since)
       .order("created_at", { ascending: false })
       .limit(50);
 
-    const failures: number = (rows ?? []).filter((r: { success: boolean }) => !r.success).length;
+    const failures = countFailuresForIp(rows ?? [], ipHash);
 
     const { count: ipFailures } = await db
       .from("auth_attempts")

@@ -21,7 +21,6 @@ const AdminLogin = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
-  const [lockedUntil, setLockedUntil] = useState<number | null>(null);
   const [showPassword, setShowPassword] = useState(false);
   const [resetSending, setResetSending] = useState(false);
   // Second step: the 6-digit code from the authenticator app.
@@ -61,37 +60,13 @@ const AdminLogin = () => {
     else toast.success('If that email has an account, a reset link is on its way.');
   };
 
-  const guard = async (payload: Record<string, unknown>) => {
-    try {
-      const { data } = await supabase.functions.invoke('admin-login-guard', { body: payload });
-      return data as { allowed?: boolean; remaining?: number; retryAfterSeconds?: number } | null;
-    } catch {
-      return null;
-    }
-  };
-
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (lockedUntil && Date.now() < lockedUntil) {
-      toast.error('Too many failed attempts. Please try again later.');
-      return;
-    }
     setLoading(true);
 
     try {
-      const check = await guard({ action: 'check', email });
-      if (check && check.allowed === false) {
-        setLockedUntil(Date.now() + (check.retryAfterSeconds ?? 900) * 1000);
-        toast.error('This connection has too many failed sign-in attempts. Try again in 15 minutes.');
-        setLoading(false);
-        return;
-      }
-
       const { error } = await supabase.auth.signInWithPassword({ email, password });
-      if (error) {
-        await guard({ action: 'record', email, success: false });
-        throw error;
-      }
+      if (error) throw error;
 
       // Password accepted. If this account has an authenticator, ask for its code next.
       const mfa = await getMfaState();
@@ -121,12 +96,10 @@ const AdminLogin = () => {
 
     if (!roles || roles.length === 0) {
       await supabase.auth.signOut();
-      await guard({ action: 'record', email: user.email ?? email, success: false });
       toast.error('Access denied. Admin privileges required.');
       return;
     }
 
-    await guard({ action: 'record', email: user.email ?? email, success: true });
     await refreshStaffAuth(); // so the studio opens straight away instead of bouncing back here
     toast.success('Welcome back!');
     navigate(next ?? '/admin');
@@ -149,7 +122,6 @@ const AdminLogin = () => {
       if (tries >= MAX_CODE_TRIES) {
         // Too many wrong codes: drop the half-signed-in session and count it as a failed sign-in.
         await supabase.auth.signOut();
-        await guard({ action: 'record', email, success: false });
         setStep('password');
         setPassword('');
         setCodeTries(0);
@@ -256,16 +228,11 @@ const AdminLogin = () => {
             </div>
             <button
               type="submit"
-              disabled={loading || !!(lockedUntil && Date.now() < lockedUntil)}
+              disabled={loading}
               className="w-full py-2.5 bg-primary text-primary-foreground rounded-xl text-sm font-medium hover:opacity-90 transition-opacity flex items-center justify-center gap-2 disabled:opacity-50"
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Sign In'}
             </button>
-            {lockedUntil && Date.now() < lockedUntil && (
-              <p className="text-xs text-destructive text-center">
-                This connection is temporarily locked after repeated sign-in failures.
-              </p>
-            )}
           </form>
           )}
         </div>

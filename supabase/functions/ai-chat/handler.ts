@@ -1,5 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.58.0";
 import { rateLimit, clientIp, sha256, mfaSatisfied } from "../_shared/admin-guard.ts";
+import { parseChatMessages } from "../_shared/ai-chat-input.ts";
 import { BASE_SYSTEM_PROMPT, ADMIN_BLOG_PROMPT, VISITOR_RESTRICTION, buildContext } from "./prompt.ts";
 import { answer, type Msg } from "./models.ts";
 
@@ -46,17 +47,11 @@ export async function handler(req: Request): Promise<Response> {
     if (!limit.allowed) return json(429, { error: "You're sending messages too quickly. Please wait a few minutes and try again." });
 
     const { messages: rawMessages, memory: rawMemory } = await req.json().catch(() => ({}));
-    // Only plain user/assistant text is accepted from the browser. A visitor-supplied "system"
-    // message could otherwise override Atlas's instructions (prompt injection).
-    const messages: Msg[] = Array.isArray(rawMessages)
-      ? rawMessages
-          .filter((m: any) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
-          .slice(-20)
-          .map((m: any) => ({ role: m.role, content: m.content.slice(0, 2000) }))
-      : [];
+    const isAdmin = await isAdminCaller(req);
+    // Visitors cannot invent prior model replies; admin history remains available to authenticated staff.
+    const messages: Msg[] = parseChatMessages(rawMessages, isAdmin);
     if (!messages.length || !messages.some((m) => m.role === "user")) return json(400, { error: "Invalid request" });
 
-    const isAdmin = await isAdminCaller(req);
     const rules = isAdmin ? BASE_SYSTEM_PROMPT + ADMIN_BLOG_PROMPT : BASE_SYSTEM_PROMPT + VISITOR_RESTRICTION;
     const system = rules + await buildContext(service() as never, rawMemory);
     // Smaller version (6,000 characters of live content instead of 40,000) for Groq's free per-minute limit.

@@ -1,4 +1,5 @@
 # Project Rules
 
 - Public reads of comments and likes are limited to built-in or published articles; public like reads expose only row IDs and article slugs, media-library records remain staff-only, and public taxonomy or relations must reference live content, because draft and media metadata can be sensitive.
-- Privileged role checks must be self-scoped, admin AI instructions and accepted message roles stay server-controlled, and login failure limits are scoped to the requesting connection, because client-supplied identity and history are untrusted.
+- Privileged role checks are self-scoped, AI instructions and visitor-supplied assistant turns stay server-controlled, and sign-in protection does not trust browser-reported outcomes, because client identities and histories are untrusted.
+- Pure request validators for edge functions live in the shared edge-function utilities so runtime checks and tests use the same rules.

@@ -54,12 +54,12 @@ export const MonthInColour = () => {
           <p className="mt-6 text-xs" style={{ color: T.muted }}>Sample December, ₦181,740 so far, the same month as on Home. The pattern comes from the Insights screen in the file.</p>
         </div>
 
-        <div ref={ref} className="rounded-[2rem] border p-6 md:p-8" style={{ borderColor: T.line, background: 'rgba(21,26,51,.55)', boxShadow: '0 60px 120px -60px rgba(0,0,0,.8)' }}>
+        <div ref={ref} className="w-full justify-self-center rounded-[2rem] border p-6 md:p-7 lg:justify-self-end" style={{ maxWidth: 'max(330px, min(520px, calc((100svh - 360px) * 1.4 + 104px)))', borderColor: T.line, background: 'rgba(21,26,51,.55)', boxShadow: '0 60px 120px -60px rgba(0,0,0,.8)' }}>
           <div className="flex items-baseline justify-between">
             <p className="text-2xl font-extrabold tracking-[-0.03em]">December</p>
             <p className="text-sm tabular-nums" style={{ color: T.muted }}><strong style={{ color: T.text }}>₦181,740</strong> spent</p>
           </div>
-          <div className="mt-6 grid grid-cols-7 gap-2 text-center text-xs font-semibold" style={{ color: T.muted }} aria-hidden="true">
+          <div className="mt-5 grid grid-cols-7 gap-2 text-center text-xs font-semibold" style={{ color: T.muted }} aria-hidden="true">
             {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => <span key={i}>{d}</span>)}
           </div>
           <div className="mt-3 grid grid-cols-7 gap-2">
@@ -89,7 +89,7 @@ export const MonthInColour = () => {
               );
             })}
           </div>
-          <div className="mt-6 min-h-[3.5rem] rounded-2xl p-4 text-sm" style={{ background: 'rgba(243,244,250,.05)' }} aria-live="polite">
+          <div className="mt-5 min-h-[3.5rem] rounded-2xl p-4 text-sm" style={{ background: 'rgba(243,244,250,.05)' }} aria-live="polite">
             {a ? (
               <p><strong>{dow(a.day)} {a.day} December:</strong> <span className="tabular-nums">{naira(a.amount)}</span>, mostly <span style={{ color: cat(a.cat).dark }}>{cat(a.cat).name}</span>.{a.day === TODAY && ' Ringed: today.'}</p>
             ) : <p style={{ color: T.muted }}>Tap a coloured day to see what it cost.</p>}

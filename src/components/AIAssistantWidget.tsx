@@ -261,6 +261,16 @@ const AIAssistantWidget = () => {
   const [memoryOn, setMemoryOn] = useState(store.memoryEnabled);
   const [chatId, setChatId] = useState<string | null>(null);
   const [nudge, setNudge] = useState(false);
+  // Phones (under 640px wide) don't get the floating Ask Atlas button or its greeting; tablets and desktops do.
+  const phoneQuery = '(max-width: 639px)';
+  const [isPhone, setIsPhone] = useState(() => typeof window !== 'undefined' && window.matchMedia(phoneQuery).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(phoneQuery);
+    const on = () => setIsPhone(mq.matches);
+    on();
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
   const [introOpen, setIntroOpen] = useState(false);
   const [introBusy, setIntroBusy] = useState(false);
   const [introError, setIntroError] = useState('');
@@ -390,15 +400,15 @@ const AIAssistantWidget = () => {
 
   // The greeting: ~10s into a visit, once per visit, never after an introduction or in the admin.
   useEffect(() => {
-    if (hiddenForVisitors || isAdmin || location.pathname.startsWith('/admin') || !store.shouldGreet()) return;
+    if (isPhone || hiddenForVisitors || isAdmin || location.pathname.startsWith('/admin') || !store.shouldGreet()) return;
     const id = setTimeout(() => {
       if (!store.shouldGreet()) return;
       store.markGreeted();
       setNudge(true);
     }, 10000);
     return () => clearTimeout(id);
-  }, [hiddenForVisitors, isAdmin, location.pathname]);
-  useEffect(() => { if (isOpen) setNudge(false); }, [isOpen]);
+  }, [isPhone, hiddenForVisitors, isAdmin, location.pathname]);
+  useEffect(() => { if (isOpen || isPhone) setNudge(false); }, [isOpen, isPhone]);
 
   const startIntro = () => {
     setNudge(false);
@@ -808,7 +818,7 @@ const AIAssistantWidget = () => {
     <>
       {/* Launcher */}
       <AnimatePresence>
-        {!isOpen && (
+        {!isOpen && !isPhone && (
           <motion.button
             ref={launcherRef}
             initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.9, filter: 'blur(6px)' }}

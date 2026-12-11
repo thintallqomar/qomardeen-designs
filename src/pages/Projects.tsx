@@ -262,17 +262,24 @@ const Projects = () => {
                             key={project.id}
                             initial={{ opacity: 0, y: 24 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, margin: '-40px' }}
+                            viewport={{ once: true, margin: '0px 0px 80px 0px' }}
                             transition={{ delay: index * 0.12, duration: 0.5, ease }}
                           >
                             <motion.div
                               whileHover={{ y: -6 }}
                               transition={{ duration: 0.3, ease }}
-                              className="h-full"
+                              className="h-full relative"
                             >
+                              {/* The whole card opens the case study, so keyboard users can reach it too. The live link sits outside the card (positioned on top), so one link is never inside another. */}
                               <Card
-                                className={`group hover:shadow-elegant transition-all duration-300 overflow-hidden h-full flex flex-col ${project.hasPage ? 'cursor-pointer' : ''}`}
+                                className={`group hover:shadow-elegant transition-all duration-300 overflow-hidden h-full flex flex-col ${project.hasPage ? 'cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background' : ''}`}
                                 onClick={() => handleCardClick(project)}
+                                {...(project.hasPage ? {
+                                  role: 'link',
+                                  tabIndex: 0,
+                                  'aria-label': `${project.title}, ${t('projects.viewCaseStudy')}`,
+                                  onKeyDown: (e: React.KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleCardClick(project); } },
+                                } : {})}
                               >
                                 <div className="aspect-[16/10] bg-muted relative overflow-hidden">
                                   <img
@@ -311,20 +318,19 @@ const Projects = () => {
                                     <div className="mt-3 pt-3 border-t border-border flex items-center justify-between">
                                       {/* Same padding as the live link, so cards with and without one end at the same line */}
                                       <span className="py-2 text-xs text-primary font-medium">{t('projects.clickToView')}</span>
-                                      {safeHref(project.liveUrl) && <a
-                                        href={safeHref(project.liveUrl)}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-1 py-2 text-xs text-muted-foreground hover:text-primary transition-colors"
-                                        onClick={(e) => e.stopPropagation()}
-                                      >
-                                        {t('projects.liveLink')}
-                                        <ExternalLink size={12} />
-                                      </a>}
                                     </div>
                                   )}
                                 </CardContent>
                               </Card>
+                              {project.hasPage && safeHref(project.liveUrl) && <a
+                                href={safeHref(project.liveUrl)}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="absolute end-5 bottom-4 inline-flex items-center gap-1 py-2 text-xs text-muted-foreground hover:text-primary transition-colors"
+                              >
+                                {t('projects.liveLink')}
+                                <ExternalLink size={12} />
+                              </a>}
                             </motion.div>
                           </motion.div>
                         ))}
@@ -346,10 +352,10 @@ const Projects = () => {
                             key={project.id}
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, margin: '-40px' }}
+                            viewport={{ once: true, margin: '0px 0px 80px 0px' }}
                             transition={{ delay: (index % 3) * 0.08, duration: 0.45, ease }}
                           >
-                            <motion.div whileHover={{ y: -4 }} transition={{ duration: 0.25, ease }} className="h-full">
+                            <motion.div whileHover={{ y: -4 }} transition={{ duration: 0.25, ease }} className="h-full relative">
                               <div
                                 role="link"
                                 tabIndex={0}
@@ -366,20 +372,20 @@ const Projects = () => {
                                   {project.context && <p className="text-sm text-muted-foreground line-clamp-2">{project.context}</p>}
                                   <div className="mt-3 flex items-center justify-between">
                                     <span className="py-2 text-xs text-primary font-medium">{t('projects.viewProject')}</span>
-                                    {safeHref(project.liveUrl) && (
-                                      <a
-                                        href={safeHref(project.liveUrl)}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-1 py-2 text-xs text-muted-foreground hover:text-primary transition-colors"
-                                        onClick={(e) => e.stopPropagation()}
-                                      >
-                                        {t('projects.liveLink')} <ExternalLink size={12} />
-                                      </a>
-                                    )}
                                   </div>
                                 </div>
                               </div>
+                              {/* Outside the card, so one link is never inside another */}
+                              {safeHref(project.liveUrl) && (
+                                <a
+                                  href={safeHref(project.liveUrl)}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="absolute end-4 bottom-4 inline-flex items-center gap-1 py-2 text-xs text-muted-foreground hover:text-primary transition-colors"
+                                >
+                                  {t('projects.liveLink')} <ExternalLink size={12} />
+                                </a>
+                              )}
                             </motion.div>
                           </motion.div>
                         ))}

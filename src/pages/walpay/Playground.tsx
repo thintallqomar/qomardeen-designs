@@ -117,7 +117,7 @@ const Playground = () => {
 
       <div className="order-1 flex justify-center lg:order-2" style={{ ['--pp' as string]: fitPhone(340, 78, 210, 250) }}>
         <div className="relative">
-          <div aria-hidden="true" className="absolute left-1/2 top-1/2 h-[115%] w-[150%] -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ background: 'radial-gradient(closest-side, rgba(12,202,152,.22), transparent)' }} />
+          <div aria-hidden="true" className="absolute left-1/2 top-1/2 h-[115%] w-[min(150%,100vw)] -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ background: 'radial-gradient(closest-side, rgba(12,202,152,.22), transparent)' }} />
           <Phone width="var(--pp)">
             <div className="absolute inset-0" style={{ background: '#f5f5f5' }}>
               <AnimatePresence mode="wait" initial={false}>

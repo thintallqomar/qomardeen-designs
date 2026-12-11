@@ -3,8 +3,10 @@ import { motion } from 'framer-motion';
 import ImageViewer from '@/components/ImageViewer';
 import { WALPAY_CASE_STUDY as cs } from '@/content/builtInCaseStudies';
 import websiteImg from '@/assets/walpay/frame-08.webp';
-import { BODY, DISPLAY, MINT, PURPLE, SHOTS, W, type Code } from './data';
-import { Coin, CountUp, Eyebrow, H2, Phone, Rise, ShotView } from './ui';
+import { BODY, DISPLAY, MINT, PURPLE, W, type Code } from './data';
+import { screen } from './edges';
+import RealScreen from './RealScreen';
+import { Coin, CountUp, Eyebrow, H2, Phone, Rise } from './ui';
 
 /* ───────── The brief ───────── */
 
@@ -58,7 +60,17 @@ export const Brief = () => (
 
 /* ───────── Identity check ───────── */
 
-const KYC = [SHOTS.kycSetup, SHOTS.kycEmail, SHOTS.kycBvn, SHOTS.kycCamera, SHOTS.kycUpload, SHOTS.kycFace, SHOTS.kycReview, SHOTS.kycVerified];
+/** The identity check, screen by screen from the Figma file, unchanged. */
+const KYC = [
+  ['d-kyc-01-email-verification-flow', 'A checklist first', 'Complete your setup: verify your email next, with address, BVN and identity still pending'],
+  ['d-kyc-02-sent-email-notification', 'Email', 'Check your email, with Open my email and Resend email'],
+  ['d-kyc-03-bvn-registration-input', 'BVN, with help', 'Enter your 11-digit BVN, with a tip for finding a forgotten one'],
+  ['d-kyc-04-camera-permission', 'Why the camera', 'Allow camera access, and why it is needed'],
+  ['d-kyc-06-photo-id-upload', 'ID upload', 'Uploading your ID, with Retake photo'],
+  ['d-kyc-07-face-verication-animation', 'Face check', 'Face check processing'],
+  ['d-kyc-09-review-processing-notice', 'An honest wait', 'We are verifying your identity: usually seconds, up to 24 hours'],
+  ['d-kyc-10-review-processing-notice', 'Verified', "You are verified: let's begin swift money transfers"],
+].map(([name, label, alt]) => ({ s: screen(name), label, alt }));
 
 export const Identity = () => (
   <section className="relative overflow-hidden py-24 lg:py-32" style={{ background: `linear-gradient(180deg, ${W.plumDeep}, ${W.night})`, color: W.nightText, fontFamily: BODY }}>
@@ -84,7 +96,7 @@ export const Identity = () => (
         {KYC.map((s, i) => (
           <li key={s.label} className="snap-start">
             <Rise delay={Math.min(i, 4) * 0.06} y={40}>
-              <Phone width="clamp(190px, 19vw, 240px)" tone="dark"><ShotView shot={s} /></Phone>
+              <Phone width="clamp(190px, 19vw, 240px)" tone="dark"><RealScreen screen={s.s} alt={s.alt} /></Phone>
               <p className="mt-4 flex items-baseline gap-2 text-sm">
                 <span className="font-semibold tabular-nums" style={{ color: W.mint, fontFamily: DISPLAY }}>{String(i + 1).padStart(2, '0')}</span>
                 <span style={{ color: W.nightMuted }}>{s.label}</span>

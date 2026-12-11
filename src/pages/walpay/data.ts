@@ -3,25 +3,6 @@
  * Colours, type and the two exchange rates come from the WalPay Figma file.
  * Every balance and amount on the page is sample data.
  */
-import onbPassword from '@/assets/walpay/x/onb-password.webp';
-import onbIntl from '@/assets/walpay/x/onb-intl.webp';
-import sendAmount from '@/assets/walpay/x/send-amount.webp';
-import sendPin from '@/assets/walpay/x/send-pin.webp';
-import sendProgress from '@/assets/walpay/x/send-progress.webp';
-import sendFunding from '@/assets/walpay/x/send-funding.webp';
-import wallet from '@/assets/walpay/x/wallet.webp';
-import accountGbp from '@/assets/walpay/x/account-gbp.webp';
-import transactions from '@/assets/walpay/x/transactions.webp';
-import security from '@/assets/walpay/x/security.webp';
-import language from '@/assets/walpay/x/language.webp';
-import kycSetup from '@/assets/walpay/x/kyc-setup.webp';
-import kycEmail from '@/assets/walpay/x/kyc-email.webp';
-import kycBvn from '@/assets/walpay/x/kyc-bvn.webp';
-import kycCamera from '@/assets/walpay/x/kyc-camera.webp';
-import kycUpload from '@/assets/walpay/x/kyc-upload.webp';
-import kycFace from '@/assets/walpay/x/kyc-face.webp';
-import kycReview from '@/assets/walpay/x/kyc-review.webp';
-import kycVerified from '@/assets/walpay/x/kyc-verified.webp';
 
 /** WalPay's palette, from the Figma variables (Purple and Mint scales, text colours). */
 export const W = {
@@ -82,30 +63,6 @@ export const money = (code: Code, n: number, dp?: number) => {
 };
 
 export const toNgn = (code: Code, n: number) => (code === 'NGN' ? n : n * RATE_TO_NGN[code]);
-
-export type Shot = { src: string; alt: string; label: string };
-
-export const SHOTS = {
-  onbPassword: { src: onbPassword, alt: 'Protect your account: a password with its rules ticked off as you type', label: 'Password rules, live' },
-  onbIntl: { src: onbIntl, alt: 'Set up your international account: get paid globally, swap currencies, hold several currencies, transfers in under 2 minutes', label: 'The international account' },
-  sendAmount: { src: sendAmount, alt: 'Send money: You send in pounds and Receiver gets in naira, with 1 GBP = 1915 NGN between them', label: 'You send, they get' },
-  sendPin: { src: sendPin, alt: 'Enter your PIN, with a Face ID option and Forgot your PIN', label: 'PIN or Face ID' },
-  sendProgress: { src: sendProgress, alt: 'Transfer in progress, with a promise to notify you once it is successful', label: 'In progress, said plainly' },
-  sendFunding: { src: sendFunding, alt: 'Select funding method: Apple Pay or a saved debit card', label: 'Pay from a card or Apple Pay' },
-  wallet: { src: wallet, alt: 'Wallet: a total balance across 3 currencies, quick actions, and a row for naira, pounds and dollars', label: 'One wallet, every currency' },
-  accountGbp: { src: accountGbp, alt: 'Pound account details: account name, sort code and number, with rules such as the sender name must match', label: 'Real UK account details' },
-  transactions: { src: transactions, alt: 'Transactions grouped by date, filterable by status and currency', label: 'History by date' },
-  security: { src: security, alt: 'Security and privacy: reset password, Face ID, privacy settings and hide balance', label: 'Security settings' },
-  language: { src: language, alt: 'Choose your language from seven options', label: 'Language' },
-  kycSetup: { src: kycSetup, alt: 'Complete your setup: verify your email next, with address, BVN and identity still pending', label: 'A checklist first' },
-  kycEmail: { src: kycEmail, alt: 'Check your email, with open my email and resend', label: 'Email' },
-  kycBvn: { src: kycBvn, alt: 'Enter your 11-digit BVN, with a tip for finding a forgotten one', label: 'BVN, with help' },
-  kycCamera: { src: kycCamera, alt: 'Allow camera access, and why it is needed', label: 'Why the camera' },
-  kycUpload: { src: kycUpload, alt: 'Uploading your ID, with retake photo', label: 'ID upload' },
-  kycFace: { src: kycFace, alt: 'Face check processing', label: 'Face check' },
-  kycReview: { src: kycReview, alt: 'We are verifying your identity: usually seconds, up to 24 hours', label: 'An honest wait' },
-  kycVerified: { src: kycVerified, alt: 'You are verified: let us begin swift money transfers', label: 'Verified' },
-} satisfies Record<string, Shot>;
 
 export const FACTS: [string, string][] = [
   ['Role', 'Product Designer, on contract'],

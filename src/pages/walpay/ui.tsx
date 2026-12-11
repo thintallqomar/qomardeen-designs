@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { animate, motion, useInView, useReducedMotion } from 'framer-motion';
-import { CURRENCIES, DISPLAY, W, type Code, type Shot } from './data';
+import { CURRENCIES, DISPLAY, W, type Code } from './data';
 
 export const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -26,11 +26,6 @@ export const Phone = ({ width = '300px', children, className = '', style, tone =
       </div>
     </div>
   </div>
-);
-
-/** One screen from the Figma file, inside the phone. */
-export const ShotView = ({ shot, eager = false }: { shot: Shot; eager?: boolean }) => (
-  <img src={shot.src} alt={shot.alt} draggable={false} loading={eager ? 'eager' : 'lazy'} decoding="async" className="absolute inset-0 h-full w-full select-none object-cover object-top" />
 );
 
 /** Phone sizing that never lets the phone outgrow the screen height. */

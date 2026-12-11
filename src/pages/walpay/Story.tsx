@@ -1,29 +1,47 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion';
-import { BODY, DISPLAY, SHOTS, W, type Shot } from './data';
-import { EASE, Eyebrow, H2, Phone, ShotView, fitPhone } from './ui';
+import { BODY, DISPLAY, W } from './data';
+import { screen, type Screen } from './edges';
+import RealScreen from './RealScreen';
+import { EASE, Eyebrow, H2, Phone, fitPhone } from './ui';
+
+/** A screen from the Figma file, unchanged, with a short label. */
+type Shot = { s: Screen; label: string; alt: string };
+const shot = (name: string, label: string, alt: string): Shot => ({ s: screen(name), label, alt });
 
 const CHAPTERS: { n: string; kicker: string; title: string; body: string; points: string[]; shots: Shot[] }[] = [
   {
     n: '01', kicker: 'Hold',
     title: 'One wallet. Every currency, kept as it came.',
-    body: 'Pounds, US and Canadian dollars, euros and naira sit side by side, with one total on top in the currency you pick. Each balance also shows what it is worth in naira, so the total never hides what is inside it.',
-    points: ['A pound balance comes with its own UK account details for receiving money', 'The account details say up front that the sender name must match'],
-    shots: [SHOTS.wallet, SHOTS.accountGbp, SHOTS.transactions],
+    body: 'Naira, pounds and dollars sit side by side, with one total on top in the currency you pick. Each foreign balance shows its rate to naira, so the total never hides what is inside it.',
+    points: ['Each balance opens to its own account details, with a copy button on every line', 'Transactions are grouped by date and filter by status and currency'],
+    shots: [
+      shot('a-core-01-wallet', 'One wallet, every currency', 'Wallet: a total balance across 3 currencies, quick actions, a row for naira, pounds and dollars, and recent activity'),
+      shot('a-core-06-wallet-naira-account-detals', 'Account details to copy', 'NGN balance: account holder, account number and bank name, each with a copy button'),
+      shot('a-core-04-transactions', 'History by date', 'Transactions grouped by date, with filters for status and currency'),
+    ],
   },
   {
     n: '02', kicker: 'Send',
     title: 'See what arrives before you pay.',
     body: 'You send and Receiver gets sit on one screen with the rate between them, so there is no separate converter step. A PIN or Face ID confirms it.',
     points: ['1 GBP = 1,915 NGN shows between the two amounts', 'The next screen says the transfer is in progress until it is done'],
-    shots: [SHOTS.sendAmount, SHOTS.sendPin, SHOTS.sendProgress],
+    shots: [
+      shot('f-send-03-send-money-2', 'You send, they get', 'Send money: You send in pounds and Receiver gets in naira, with 1 GBP = 1915 NGN between them'),
+      shot('f-send-05-send-money-5', 'PIN or Face ID', 'Enter your PIN, with a Face ID option and Forgot your PIN'),
+      shot('f-send-07-send-money-6', 'In progress, said plainly', 'Transfer in progress, with a promise to notify you once it is successful'),
+    ],
   },
   {
     n: '03', kicker: 'Verify',
     title: 'Get in first. Verify one step at a time.',
-    body: 'The account opens straight after sign-up. A setup checklist then shows what is done and what is still pending: email, address, BVN and a face check.',
-    points: ['Each step says why it is needed', 'The review screen admits it can take up to 24 hours'],
-    shots: [SHOTS.kycSetup, SHOTS.kycBvn, SHOTS.kycReview],
+    body: 'Sign-up comes first. Then a setup checklist shows what is next and what is still pending: your email, address, BVN and identity.',
+    points: ['The BVN screen says how to find a forgotten number', 'The review screen admits it can take up to 24 hours'],
+    shots: [
+      shot('d-kyc-01-email-verification-flow', 'A checklist first', 'Complete your setup: verify your email next, with address, BVN and identity still pending'),
+      shot('d-kyc-03-bvn-registration-input', 'BVN, with help', 'Enter your 11-digit BVN, with a tip for finding a forgotten one'),
+      shot('d-kyc-09-review-processing-notice', 'An honest wait', 'We are verifying your identity: usually seconds, up to 24 hours'),
+    ],
   },
 ];
 
@@ -37,14 +55,14 @@ const Fan = ({ shots, width, k }: { shots: Shot[]; width: string; k: string }) =
         <div key={side} className="absolute top-1/2" style={{ left: '50%', transform: `translate(${side === 1 ? '-102%' : '2%'}, -50%) rotate(${side === 1 ? -7 : 7}deg) scale(.84)`, transformOrigin: side === 1 ? 'right center' : 'left center' }}>
           <Phone width={width}>
             <AnimatePresence initial={false}>
-              <motion.div key={`${k}-${side}`} className="absolute inset-0" {...fade}><ShotView shot={shots[side]} /></motion.div>
+              <motion.div key={`${k}-${side}`} className="absolute inset-0" {...fade}><RealScreen screen={shots[side].s} alt={shots[side].alt} /></motion.div>
             </AnimatePresence>
           </Phone>
         </div>
       ))}
       <Phone width={width} className="relative z-10">
         <AnimatePresence initial={false}>
-          <motion.div key={`${k}-0`} className="absolute inset-0" {...fade}><ShotView shot={shots[0]} /></motion.div>
+          <motion.div key={`${k}-0`} className="absolute inset-0" {...fade}><RealScreen screen={shots[0].s} alt={shots[0].alt} /></motion.div>
         </AnimatePresence>
       </Phone>
     </div>

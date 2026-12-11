@@ -10,7 +10,7 @@ const SHORT = new Set(['e-kyc-edge-04-selfie-check-failed', 'h-addmoney-05-add-m
 
 export type Screen = { src: string; h: number; name: string };
 
-const screen = (name: string): Screen => {
+export const screen = (name: string): Screen => {
   const src = files[`../../assets/walpay/real/${name}.webp`];
   if (!src) throw new Error(`Missing WalPay screen ${name}`);
   return { src, name, h: TALL[name] ?? (SHORT.has(name) ? 1528 : 1688) };

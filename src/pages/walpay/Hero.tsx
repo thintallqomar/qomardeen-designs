@@ -1,6 +1,7 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown, ExternalLink } from 'lucide-react';
-import CodedWallet from './CodedWallet';
+import RealScreen from './RealScreen';
+import { screen } from './edges';
 import { BODY, DISPLAY, FACTS, W } from './data';
 import { Coin, EASE, Phone, fitPhone } from './ui';
 
@@ -47,6 +48,8 @@ const RouteMap = () => {
     </svg>
   );
 };
+
+const WALLET = screen('a-core-01-wallet');
 
 const Hero = ({ behanceUrl }: { behanceUrl?: string }) => {
   const reduce = useReducedMotion();
@@ -125,24 +128,24 @@ const Hero = ({ behanceUrl }: { behanceUrl?: string }) => {
 
           <div className="relative mx-auto h-[600px] w-full max-w-[600px] sm:h-[640px] lg:h-[min(720px,calc(100svh-8rem))] lg:min-h-[580px]"
             style={{ ['--hp' as string]: fitPhone(300, 64, 180, 230) }}
-            role="img" aria-label="Money leaves Toronto, New York and London as dollars and pounds and arrives in Lagos, while a WalPay wallet keeps each currency in its own balance. All amounts are samples.">
+            role="img" aria-label="Money leaves Toronto, New York and London as dollars and pounds and arrives in Lagos, while a WalPay wallet keeps each currency in its own balance.">
             <RouteMap />
             <div className="absolute left-1/2 top-1/2 -translate-x-[42%] -translate-y-1/2">
               <motion.div style={{ y: phoneY }}
                 initial={reduce ? false : { opacity: 0, scale: 0.94, rotate: -4 }} animate={{ opacity: 1, scale: 1, rotate: -3 }} transition={{ duration: 1.1, delay: 0.3, ease: EASE }}>
                 <Phone width="var(--hp)">
-                  <CodedWallet />
+                  <RealScreen screen={WALLET} alt="The WalPay Wallet screen from the Figma file: total balance, quick actions and a balance for each currency" />
                 </Phone>
               </motion.div>
             </div>
-            {(['EUR', 'NGN'] as const).map((code, i) => (
+            {(['GBP', 'NGN'] as const).map((code, i) => (
               <motion.div key={code} aria-hidden="true" className="absolute"
                 style={{ left: i ? '6%' : '84%', top: i ? '78%' : '20%' }}
                 animate={reduce ? undefined : { y: [0, -14, 0], rotate: [0, i ? -8 : 8, 0] }} transition={{ duration: 5 + i, repeat: Infinity, ease: 'easeInOut' }}>
                 <span className="block rounded-full p-1 shadow-xl" style={{ background: '#fff' }}><Coin code={code} size={i ? 46 : 54} /></span>
               </motion.div>
             ))}
-            <p className="absolute bottom-0 right-0 text-xs" style={{ color: W.muted }}>Sample balances, coded from the Figma screens</p>
+            <p className="absolute bottom-0 right-0 text-xs" style={{ color: W.muted }}>The Wallet screen from the Figma file, unchanged</p>
           </div>
         </div>
       </div>

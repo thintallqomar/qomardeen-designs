@@ -2,23 +2,9 @@ import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import ImageViewer from '@/components/ImageViewer';
 import { BODY, DISPLAY, W } from './data';
-import { EDGE_PICKS, EDGE_TOTAL, type Screen } from './edges';
+import { EDGE_PICKS, EDGE_TOTAL } from './edges';
+import RealScreen from './RealScreen';
 import { CountUp, EASE, Eyebrow, Phone, fitPhone } from './ui';
-
-/** One exported Figma screen inside the phone, shown whole: short screens sit centred, long ones scroll. */
-const RealScreen = ({ screen, alt }: { screen: Screen; alt: string }) => {
-  if (screen.h > 1700) {
-    return (
-      <div className="absolute inset-0 overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        <img src={screen.src} alt={alt} draggable={false} decoding="async" className="block h-auto w-full select-none" />
-      </div>
-    );
-  }
-  if (screen.h < 1680) {
-    return <img src={screen.src} alt={alt} draggable={false} decoding="async" className="absolute left-0 top-1/2 w-full -translate-y-1/2 select-none" />;
-  }
-  return <img src={screen.src} alt={alt} draggable={false} decoding="async" className="absolute inset-0 h-full w-full select-none object-cover object-top" />;
-};
 
 const Arrow = ({ dir }: { dir: 'left' | 'right' }) => (
   <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

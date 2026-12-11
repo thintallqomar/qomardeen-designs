@@ -18,7 +18,7 @@ const Pin = ({ src, h, at }: { src: string; h: number; at: 'top' | 'bottom' }) =
     style={{ aspectRatio: `780 / ${h}`, backgroundImage: `url(${src})`, backgroundSize: '100% auto', backgroundPosition: at, backgroundRepeat: 'no-repeat' }} />
 );
 
-/** One exported Figma screen inside the phone, shown whole: short screens sit centred, long ones scroll under a fixed status bar and tab bar. */
+/** One exported Figma screen inside the phone, shown whole: long ones scroll under a fixed status bar and tab bar. */
 const RealScreen = ({ screen, alt, eager = false }: { screen: Screen; alt: string; eager?: boolean }) => {
   const loading = eager ? 'eager' : 'lazy';
   if (screen.h > 1700) {
@@ -32,9 +32,6 @@ const RealScreen = ({ screen, alt, eager = false }: { screen: Screen; alt: strin
         {bottom && <Pin src={screen.src} h={bottom} at="bottom" />}
       </div>
     );
-  }
-  if (screen.h < 1680) {
-    return <img src={screen.src} alt={alt} draggable={false} loading={loading} decoding="async" className="absolute left-0 top-1/2 w-full -translate-y-1/2 select-none" />;
   }
   return <img src={screen.src} alt={alt} draggable={false} loading={loading} decoding="async" className="absolute inset-0 h-full w-full select-none object-cover object-top" />;
 };

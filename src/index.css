@@ -1248,21 +1248,49 @@ html { position: relative; }
     animation: atlas-call 1.4s ease-out infinite;
   }
 
-  /* Launcher: the site's dark pill, the orb set into it like a lens */
+  /* Launcher: the site's dark pill as a dock for the orb. A spectral rim is always faintly lit,
+     a slow beam of light travels round it, and on hover it all brightens and lifts. */
   .atlas-launcher {
     color: hsl(var(--background)); background: hsl(var(--foreground));
-    box-shadow: 0 18px 40px -16px rgb(2 8 23 / .55), 0 0 0 1px hsl(var(--foreground) / .1), inset 0 1px 0 rgb(255 255 255 / .14);
-    transition: transform .4s cubic-bezier(.34,1.56,.64,1), box-shadow .4s ease;
+    box-shadow:
+      0 22px 44px -18px rgb(2 8 23 / .6),
+      0 10px 34px -14px color-mix(in srgb, var(--a-violet) 45%, transparent),
+      inset 0 1px 0 rgb(255 255 255 / .16), inset 0 -1px 0 rgb(0 0 0 / .2);
+    transition: transform .5s cubic-bezier(.34,1.56,.64,1), box-shadow .5s ease;
+    isolation: isolate;
   }
+  /* the rim: a hairline of the spectrum, always there, brighter on hover */
   .atlas-launcher::before {
-    content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; opacity: 0;
+    content: ''; position: absolute; inset: -1.5px; border-radius: inherit; padding: 1.5px; opacity: .55; z-index: -1;
     background: conic-gradient(from var(--atlas-angle), var(--a-spectrum));
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor; mask-composite: exclude;
-    transition: opacity .4s ease; animation: atlas-angle 4s linear infinite;
+    transition: opacity .5s ease; animation: atlas-angle 6s linear infinite;
   }
-  .atlas-launcher:hover { transform: translateY(-2px); box-shadow: 0 24px 50px -18px color-mix(in srgb, var(--a-violet) 70%, transparent), 0 0 0 1px hsl(var(--foreground) / .1); }
+  /* a soft glow of the spectrum underneath, like light spilling onto the page */
+  .atlas-launcher::after {
+    content: ''; position: absolute; inset: 18% 8% -30% 8%; border-radius: 9999px; z-index: -2; pointer-events: none;
+    background: linear-gradient(90deg, var(--a-cyan), var(--a-violet), var(--a-pink));
+    filter: blur(22px); opacity: .28; transition: opacity .5s ease;
+  }
+  /* the beam: a thin band of light that crosses the pill now and then */
+  .atlas-launcher-sweep {
+    position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none;
+  }
+  .atlas-launcher-sweep::before {
+    content: ''; position: absolute; top: -50%; bottom: -50%; width: 38%; left: -45%;
+    background: linear-gradient(100deg, transparent, rgb(255 255 255 / .22) 45%, rgb(255 255 255 / .05) 55%, transparent);
+    animation: atlas-sweep 7s cubic-bezier(.65,0,.35,1) infinite 2s;
+  }
+  .light .atlas-launcher-sweep::before { background: linear-gradient(100deg, transparent, rgb(255 255 255 / .18) 45%, rgb(255 255 255 / .04) 55%, transparent); }
+  :root:not(.light) .atlas-launcher-sweep::before { background: linear-gradient(100deg, transparent, rgb(139 92 246 / .16) 45%, rgb(34 211 238 / .08) 55%, transparent); }
+  @keyframes atlas-sweep { 0%, 70% { translate: 0 0; } 100% { translate: 420% 0; } }
+  .atlas-launcher-orb { transition: scale .5s cubic-bezier(.34,1.56,.64,1); }
+  .atlas-launcher-hint { color: hsl(var(--background) / .62); }
+  .atlas-launcher:hover { transform: translateY(-3px); box-shadow: 0 28px 56px -20px rgb(2 8 23 / .6), 0 16px 44px -14px color-mix(in srgb, var(--a-violet) 70%, transparent), inset 0 1px 0 rgb(255 255 255 / .16); }
   .atlas-launcher:hover::before, .atlas-launcher:focus-visible::before { opacity: 1; }
+  .atlas-launcher:hover::after { opacity: .5; }
+  .atlas-launcher:hover .atlas-launcher-orb { scale: 1.08; }
   .atlas-call { box-shadow: 0 0 0 2px color-mix(in srgb, var(--a-violet) 70%, transparent); animation: atlas-call 1.8s ease-out infinite; }
   @keyframes atlas-call { from { opacity: 1; scale: 1; } to { opacity: 0; scale: 1.25 1.6; } }
   .atlas-nudge::after {
@@ -1276,9 +1304,9 @@ html { position: relative; }
   @keyframes atlas-countdown { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 
   @media (prefers-reduced-motion: reduce) {
-    .atlas-aurora span, .atlas-name, .atlas-composer-ring, .atlas-launcher::before, .atlas-pool, .atlas-beads,
+    .atlas-aurora span, .atlas-name, .atlas-composer-ring, .atlas-launcher::before, .atlas-launcher-sweep::before, .atlas-pool, .atlas-beads,
     .atlas-status-dot, .atlas-word, .atlas-call, .atlas-mic-on::after, .atlas-countdown { animation: none !important; }
-    .atlas-launcher, .atlas-send, .atlas-suggestion-arrow { transition: none; }
+    .atlas-launcher, .atlas-launcher-orb, .atlas-send, .atlas-suggestion-arrow { transition: none; }
   }
 }
 

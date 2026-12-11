@@ -793,6 +793,33 @@ const AIAssistantWidget = () => {
     return () => { window.clearTimeout(id); window.removeEventListener('resize', measureOrigin); };
   }, [isOpen]);
 
+  // Launcher: tucks into just the orb while the visitor scrolls down to read, opens again on the way back up
+  const [launcherTucked, setLauncherTucked] = useState(false);
+  useEffect(() => {
+    if (isOpen) return;
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y < 120) setLauncherTucked(false);
+      else if (y > lastY + 6) setLauncherTucked(true);
+      else if (y < lastY - 6) setLauncherTucked(false);
+      lastY = y;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [isOpen]);
+  // The small line under "Ask Atlas" slowly turns through things you can ask
+  const launcherHints = isAdmin
+    ? ['Your site assistant']
+    : ['AI guide to his work', 'What kind of designer is he?', 'Walk through WalPay', 'How was this site built?'];
+  const [hintIndex, setHintIndex] = useState(0);
+  useEffect(() => {
+    if (isOpen || reduceMotion || launcherHints.length < 2) return;
+    const id = window.setInterval(() => setHintIndex((i) => (i + 1) % launcherHints.length), 3600);
+    return () => window.clearInterval(id);
+  }, [isOpen, reduceMotion, launcherHints.length]);
+  const showLauncherLabel = !launcherTucked || nudge;
+
   if (hiddenForVisitors) return null;
 
   return (
@@ -802,23 +829,55 @@ const AIAssistantWidget = () => {
         {!isOpen && (
           <motion.button
             ref={launcherRef}
-            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.9, filter: 'blur(6px)' }}
+            animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
             exit={{ opacity: 0, transition: { duration: 0.15 } }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] as const }}
+            whileTap={reduceMotion ? undefined : { scale: 0.96 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] as const }}
             onClick={() => { measureOrigin(); setIsOpen(true); }}
-            onPointerEnter={() => pulseAtlasOrb(0.45)}
-            className="atlas-launcher group fixed bottom-5 right-5 z-50 flex h-[52px] items-center gap-2.5 rounded-full pl-2 pr-5 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            onPointerEnter={() => pulseAtlasOrb(0.5)}
+            data-tucked={showLauncherLabel ? undefined : ''}
+            className="atlas-launcher group fixed bottom-5 right-5 z-50 flex h-[60px] items-center rounded-full p-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             aria-label="Ask Atlas, the AI guide to Qomardeen's work"
             aria-haspopup="dialog"
           >
+            <span aria-hidden="true" className="atlas-launcher-sweep" />
             {nudge && !reduceMotion && (
               <span aria-hidden="true" className="atlas-call pointer-events-none absolute inset-0 rounded-full" />
             )}
-            <motion.span layoutId={orbLayout} transition={orbTravel} ref={launcherOrbRef} className="relative grid h-9 w-9 place-items-center">
-              <AtlasOrb size={36} state={nudge ? 'speaking' : 'idle'} follow startRes={112} />
+            <motion.span layoutId={orbLayout} transition={orbTravel} ref={launcherOrbRef} className="atlas-launcher-orb relative grid h-11 w-11 shrink-0 place-items-center">
+              <AtlasOrb size={44} state={nudge ? 'speaking' : 'idle'} follow startRes={112} />
             </motion.span>
-            <span className="relative text-[15px] font-medium tracking-tight">Ask Atlas</span>
+            <AnimatePresence initial={false}>
+              {showLauncherLabel && (
+                <motion.span
+                  key="label"
+                  initial={reduceMotion ? { opacity: 0 } : { width: 0, opacity: 0 }}
+                  animate={reduceMotion ? { opacity: 1 } : { width: 'auto', opacity: 1 }}
+                  exit={reduceMotion ? { opacity: 0 } : { width: 0, opacity: 0 }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] as const }}
+                  className="relative block overflow-hidden"
+                >
+                  <span className="block whitespace-nowrap pl-3 pr-4 text-left">
+                    <span className="block font-display text-[15px] font-semibold leading-tight tracking-[-0.01em]">Ask Atlas</span>
+                    <span className="relative block h-4 min-w-[10.5rem] overflow-hidden text-[12px] leading-4">
+                      <AnimatePresence mode="popLayout" initial={false}>
+                        <motion.span
+                          key={hintIndex}
+                          initial={reduceMotion ? false : { y: 10, opacity: 0, filter: 'blur(4px)' }}
+                          animate={{ y: 0, opacity: 1, filter: 'blur(0px)' }}
+                          exit={reduceMotion ? undefined : { y: -10, opacity: 0, filter: 'blur(4px)' }}
+                          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] as const }}
+                          className="atlas-launcher-hint block"
+                        >
+                          {launcherHints[hintIndex % launcherHints.length]}
+                        </motion.span>
+                      </AnimatePresence>
+                    </span>
+                  </span>
+                </motion.span>
+              )}
+            </AnimatePresence>
           </motion.button>
         )}
       </AnimatePresence>
@@ -833,7 +892,7 @@ const AIAssistantWidget = () => {
             animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
             exit={{ opacity: 0, y: 8 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] as const }}
-            className="atlas-glass atlas-nudge fixed bottom-[5.5rem] right-5 z-50 w-[min(348px,calc(100vw-2.5rem))] rounded-[26px] p-4"
+            className="atlas-glass atlas-nudge fixed bottom-[6rem] right-5 z-50 w-[min(348px,calc(100vw-2.5rem))] rounded-[26px] p-4"
           >
             <div className="flex items-start gap-3.5">
               <AtlasOrb size={40} state="speaking" />

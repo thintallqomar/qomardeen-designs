@@ -65,6 +65,10 @@
       "industry": "SaaS Empresarial",
       "problem": "Fluxos complexos de rastreamento de ativos careciam de clareza e escalabilidade"
     },
+    "trakam": {
+      "industry": "Finanças pessoais",
+      "problem": "Alertas bancários e gastos em dinheiro precisavam de um orçamento mensal claro"
+    },
     "walpay": {
       "industry": "Fintech",
       "problem": "Transferências internacionais precisavam de confiança e fluxos mobile-first"

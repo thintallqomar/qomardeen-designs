@@ -79,6 +79,10 @@
       "industry": "Enterprise SaaS",
       "problem": "Complex asset tracking workflows lacked clarity and scalability"
     },
+    "trakam": {
+      "industry": "Personal finance",
+      "problem": "Bank alerts and cash spending needed one clear monthly budget"
+    },
     "walpay": {
       "industry": "Fintech",
       "problem": "International transfers needed trust-building and mobile-first flows"

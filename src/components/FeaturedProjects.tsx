@@ -6,7 +6,7 @@ import { useHiddenProjects } from '@/hooks/useSiteSettings';
 import ScrollReveal from './ScrollReveal';
 import StaggeredReveal from './StaggeredReveal';
 import uptimeCover from '@/assets/uptime-cover.webp';
-import walpayCover from '@/assets/walpay/card-new.webp';
+import trakamCover from '@/assets/trakam/card.webp';
 
 const btnFocus =
   'focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background';
@@ -18,18 +18,18 @@ const FeaturedProjects = () => {
 
   const projects = [
     {
+      title: "Trakam Spending Tracker",
+      industry: t('featured.trakam.industry'),
+      problem: t('featured.trakam.problem'),
+      route: '/projects/trakam',
+      thumbnail: trakamCover,
+    },
+    {
       title: "UpTime CMMS",
       industry: t('featured.uptime.industry'),
       problem: t('featured.uptime.problem'),
       route: '/projects/uptime',
       thumbnail: uptimeCover,
-    },
-    {
-      title: "WalPay Digital Wallet",
-      industry: t('featured.walpay.industry'),
-      problem: t('featured.walpay.problem'),
-      route: '/projects/walpay-wallet',
-      thumbnail: walpayCover,
     },
   ].filter(p => !hidden.has(p.route.split('/').pop() ?? ''));
 

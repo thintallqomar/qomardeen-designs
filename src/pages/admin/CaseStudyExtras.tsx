@@ -138,8 +138,9 @@ const emptyBlock = (type: CaseStudyBlockType): CaseStudyBlock => {
   }
 };
 
-export const BlocksEditor = ({ blocks, onChange, pickImage }: {
+export const BlocksEditor = ({ blocks, onChange, pickImage, pickVideo }: {
   blocks: CaseStudyBlock[]; onChange: (b: CaseStudyBlock[]) => void; pickImage: (index: number, field: 'image' | 'zoomImage') => void;
+  pickVideo?: (index: number) => void;
 }) => {
   const upd = (i: number, patch: Partial<CaseStudyBlock>) => onChange(blocks.map((b, j) => (j === i ? ({ ...b, ...patch } as CaseStudyBlock) : b)));
   return (
@@ -249,6 +250,11 @@ export const BlocksEditor = ({ blocks, onChange, pickImage }: {
                   <Lbl label="Image alt text"><input value={b.imageAlt ?? ''} onChange={e => upd(i, { imageAlt: e.target.value } as never)} className={input} /></Lbl>
                   <Lbl label="Caption"><input value={b.caption ?? ''} onChange={e => upd(i, { caption: e.target.value } as never)} className={input} /></Lbl>
                   <Lbl label="Full-screen image (optional)" hint="Opens when the image is tapped."><SmallImage value={b.zoomImage} onPick={() => pickImage(i, 'zoomImage')} onChange={url => upd(i, { zoomImage: url } as never)} /></Lbl>
+                  {pickVideo && (
+                    <Lbl label="Video (optional)" hint="Plays instead of the image, which becomes its poster.">
+                      <VideoField value={b.video} onPick={() => pickVideo(i)} onChange={url => upd(i, { video: url || undefined } as never)} />
+                    </Lbl>
+                  )}
                 </div>
               )}
 

@@ -16,7 +16,7 @@ Qomardeen designs end to end: research, flows, UI and design systems in Figma, t
 - [WalPay](https://qomardeentijani.lovable.app/en/projects/walpay): Fintech wallet and currency exchange app for cross-border transfers.
 - [UpTime CMMS](https://qomardeentijani.lovable.app/en/projects/uptime): SaaS maintenance and equipment-tracking web app.
 - [This portfolio](https://qomardeentijani.lovable.app/en/projects/portfolio): How the site was designed and built.
-- [Trakam](https://qomardeentijani.lovable.app/en/projects/trakam): A spending tracker for card and cash, designed in Figma and built as a web app.
+- [Trakam](https://qomardeentijani.lovable.app/en/projects/trakam): A live spending tracker that turns bank alert emails and cash into one monthly budget. Designed by Qomardeen and shipped with AI tools.
 
 ## Writing
 

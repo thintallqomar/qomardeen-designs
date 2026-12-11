@@ -52,7 +52,7 @@ interface BlockBase { title: string; intro?: string; placement?: BlockPlacement;
 export type CaseStudyBlock =
   | (BlockBase & { type: 'stats'; items: { value: number; suffix?: string; label: string }[] })
   | (BlockBase & { type: 'list'; numbered?: boolean; asideLabel?: string; items: { title: string; body: string; aside?: string }[] })
-  | (BlockBase & { type: 'feature'; items: { title: string; body: string }[]; image?: string; imageAlt?: string; caption?: string; zoomImage?: string })
+  | (BlockBase & { type: 'feature'; items: { title: string; body: string }[]; image?: string; imageAlt?: string; caption?: string; zoomImage?: string; video?: string })
   | (BlockBase & { type: 'steps'; items: { title: string; body: string }[]; columns?: { title: string; items: string[] }[] })
   | (BlockBase & { type: 'bullets'; items: string[] });
 export type CaseStudyBlockType = CaseStudyBlock['type'];

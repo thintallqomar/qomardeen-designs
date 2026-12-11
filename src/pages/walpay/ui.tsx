@@ -5,8 +5,10 @@ import { CURRENCIES, DISPLAY, W, type Code, type Shot } from './data';
 export const EASE = [0.16, 1, 0.3, 1] as const;
 
 /** A phone body in WalPay's plum. `width` is any CSS length; corners scale with it. */
-export const Phone = ({ width = '300px', children, className = '', style, tone = 'light' }: {
+export const Phone = ({ width = '300px', children, className = '', style, tone = 'light', aspect = '393 / 851' }: {
   width?: string; children: ReactNode; className?: string; style?: CSSProperties; tone?: 'light' | 'dark';
+  /** Screen width / height. Pass a taller one to show a long Figma screen whole. */
+  aspect?: string;
 }) => (
   <div className={`relative shrink-0 ${className}`} style={{ width, ['--pw' as string]: width, ...style }}>
     <div
@@ -19,7 +21,7 @@ export const Phone = ({ width = '300px', children, className = '', style, tone =
           : '0 0 0 1px rgba(255,255,255,.14) inset, 0 60px 100px -40px rgba(0,0,0,.8), 0 0 120px -40px rgba(12,202,152,.35)',
       }}
     >
-      <div className="relative overflow-hidden" style={{ borderRadius: 'calc(var(--pw) * 0.13)', aspectRatio: '393 / 851', background: '#f5f5f5', isolation: 'isolate' }}>
+      <div className="relative overflow-hidden" style={{ borderRadius: 'calc(var(--pw) * 0.13)', aspectRatio: aspect, background: '#f5f5f5', isolation: 'isolate' }}>
         {children}
       </div>
     </div>

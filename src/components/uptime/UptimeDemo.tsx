@@ -5,6 +5,7 @@ import {
   LayoutGrid, MapPin, MessageCircle, MessageSquare, CalendarDays, RefreshCw, RotateCcw, Search,
   Settings as SettingsIcon, User, Users, Wifi, WifiOff, Wrench, Zap,
 } from 'lucide-react';
+import uptimeLogo from '@/assets/uptime/uptime-logo.svg';
 
 /*
  * A working slice of the UpTime screens (dashboard, equipment registry, task, settings),
@@ -101,10 +102,7 @@ const Pending = () => (
 );
 
 const Logo = () => (
-  <span className="inline-flex items-center gap-2 leading-none" aria-label="UpTime">
-    <span className="grid h-6 w-6 place-items-center rounded-md text-[13px] font-bold text-white" style={{ background: BLUE }} aria-hidden="true">U</span>
-    <span className="text-[17px] font-bold tracking-tight text-slate-900" aria-hidden="true">UpTime</span>
-  </span>
+  <img src={uptimeLogo} alt="UpTime" width={126} height={45} className="h-7 w-auto" />
 );
 
 const UptimeDemo = forwardRef<DemoHandle, { onTour?: (t: TourState) => void }>(({ onTour }, ref) => {

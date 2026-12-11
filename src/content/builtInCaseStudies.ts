@@ -1,5 +1,5 @@
 /*
- * The case studies that started as coded pages: this portfolio, Trakam, Leafie and Unwind.
+ * The case studies that started as coded pages: this portfolio, Trakam, WalPay, Leafie and Unwind.
  * Their content lives here once, in the same shape the admin uses, so:
  *  - the built-in pages render through the same CaseStudyView as admin-made case studies, and
  *  - "Import" in the admin can copy them (text, images and videos) without losing anything.
@@ -44,6 +44,19 @@ import wFlowVideo from '@/assets/wellness/flow.mp4';
 import wCheckinVideo from '@/assets/wellness/checkin.mp4';
 import wStepsVideo from '@/assets/wellness/steps.mp4';
 import wProtoVideo from '@/assets/wellness/prototype.mp4';
+
+import wpCover from '@/assets/walpay/frame-01.webp';
+import wpFlow from '@/assets/walpay/frame-07.webp';
+import wpWebsite from '@/assets/walpay/frame-08.webp';
+import wpStyle from '@/assets/walpay/frame-09.webp';
+import wpOnboarding from '@/assets/walpay/frame-10.webp';
+import wpSendWallet from '@/assets/walpay/frame-11.webp';
+import wpProfile from '@/assets/walpay/frame-12.webp';
+import wpKyc from '@/assets/walpay/frame-13.webp';
+import wpStoryWallet from '@/assets/walpay/story-wallet.webp';
+import wpStorySend from '@/assets/walpay/story-send.webp';
+import wpStoryVerify from '@/assets/walpay/story-verify.webp';
+import wpCard from '@/assets/walpay/card-new.webp';
 
 import tCover from '@/assets/trakam/cover.webp';
 import tCard from '@/assets/trakam/card.webp';
@@ -392,6 +405,148 @@ export const UNWIND_CASE_STUDY: BuiltInCaseStudy = {
 };
 
 
+/* ───────────────────────── WalPay ───────────────────────── */
+// Client work on contract, Dec 2025 – Sep 2026 (from Qomardeen's CV). Not involved after launch, so no usage figures.
+// The Figma file was first branded KaExchange; screens and counts come from that file (Dec 2026).
+// The 42 extra states were added to the file in Dec 2026, after the contract, with Claude; the page says so.
+// This entry backs the new page at /projects/walpay-wallet. The old page at /projects/walpay stays as it was.
+const WALPAY_BEHANCE = 'https://www.behance.net/gallery/242927925/WalPay-UI-UX-Case-Study';
+const walpayFrames = [
+  { src: wpCover, alt: 'WalPay case study cover', label: 'Cover' },
+  { src: wpFlow, alt: 'User flow: onboarding, login or sign up, then home, with send money running through choose recipient, the converter, a summary, biometric security, and failed or successful', label: 'User flow' },
+  { src: wpOnboarding, alt: 'Sign-up screens: phone number, basic information that must match your ID, a password with live rules, and the international account intro listing USD, CAD, GBP, EUR and naira', label: 'Sign up' },
+  { src: wpKyc, alt: 'Identity check screens: setup checklist, check your email, BVN, camera access, ID upload, face processing, review in progress and verified', label: 'Identity check' },
+  { src: wpSendWallet, alt: 'Send money: recipient, amount with the live rate, PIN and transfer in progress. Wallet: total balance across currencies, funding methods, pound account details and transactions', label: 'Send money and wallet' },
+  { src: wpProfile, alt: 'Profile and settings screens', label: 'Profile and settings' },
+  { src: wpStyle, alt: 'Style guide: colours and type', label: 'Style guide' },
+  { src: wpWebsite, alt: 'The WalPay marketing website', label: 'Website' },
+];
+
+export const WALPAY_CASE_STUDY: BuiltInCaseStudy = {
+  slug: 'walpay-wallet',
+  title: 'WalPay',
+  lead: 'People in the UK, US and Canada send money to family in Africa. WalPay keeps every currency they hold in one wallet, so they send it as it is or convert it when they choose. I designed the app and its website on contract.',
+  excerpt: 'A multi-currency wallet for people in the UK, US and Canada sending money to family in Africa.',
+  tags: ['Product Design', 'Fintech', 'Mobile App'],
+  seoTitle: 'WalPay: a multi-currency wallet for sending money home, by Qomardeen Tijani',
+  seoDescription: 'WalPay is a money transfer app for people in the UK, US and Canada sending money to family in Africa. Qomardeen Tijani designed its multi-currency wallet, sign-up, identity check and send money flows on contract.',
+  card: wpCard,
+  cardAlt: 'WalPay: Pounds stay pounds. The wallet, send money and identity review screens',
+  body: {
+    kind: 'full',
+    badge: 'Client work',
+    cardTitle: 'WalPay: a multi-currency wallet for sending money home',
+    cardNote: 'Money stays in the currency it arrived in, both amounts and the rate on one screen, pending always says pending',
+    role: 'Product Designer (contract)',
+    platform: 'iOS app and marketing website',
+    timeline: 'Dec 2025 – Sep 2026',
+    facts: [
+      { labelKey: 'role', label: 'Role', value: 'Product Designer (contract)' },
+      { labelKey: 'timeline', label: 'Timeline', value: 'Dec 2025 – Sep 2026' },
+      { labelKey: 'platform', label: 'Platform', value: 'iOS app and marketing website' },
+      { label: 'Tools', value: 'Figma' },
+    ],
+    behanceUrl: WALPAY_BEHANCE,
+    liveLabel: 'View on Behance',
+    sections: [
+      {
+        subtitle: 'The brief',
+        title: 'Keep the money in the currency it arrived in',
+        description:
+          'Many transfer apps turn every payment into naira or dollars. WalPay holds pounds, US and Canadian dollars, euros and naira side by side. You send from the balance you have, or convert only when you choose to. A pound balance even comes with its own UK account details for receiving money.',
+        image: wpStoryWallet,
+        imageAlt: 'Wallet screen with a total balance across 3 currencies, next to pound account details with rules for who can pay in',
+      },
+      {
+        subtitle: 'Sending',
+        title: 'See what arrives before you pay',
+        description:
+          'You send and Receiver gets sit on one screen with the rate between them, so there is no separate converter step. A PIN or Face ID confirms it, and the next screen says the transfer is in progress until it is done.',
+        image: wpStorySend,
+        imageAlt: 'Send money with pounds in and naira out and the rate between them, the PIN pad, and Transfer in progress',
+      },
+      {
+        subtitle: 'Identity check',
+        title: 'A checklist, not a wall of forms',
+        description:
+          'You get into the app first, then a checklist shows what is done and what is still pending: email, address, BVN and a face check. Each screen says why it is needed, and the BVN screen even says how to find a forgotten number.',
+        image: wpStoryVerify,
+        imageAlt: 'Complete your setup checklist, check your email, enter your BVN, and allow camera access',
+      },
+    ],
+    gallery: walpayFrames,
+    framesBlurb: 'Screens from the Figma file, first made for my Behance case study. Tap one to view it full screen.',
+    blocks: [
+      {
+        type: 'list', numbered: true, asideLabel: 'Trade-off',
+        title: 'Key decisions',
+        intro: 'What I chose, why, and what it costs.',
+        items: [
+          {
+            title: 'Hold each currency as it is',
+            body: 'Pounds stay pounds until you decide otherwise. You can send in the same currency or convert to another one the app lists.',
+            aside: 'Several balances on one screen, so a total in the currency you pick sits on top.',
+          },
+          {
+            title: 'Both amounts and the rate on one screen',
+            body: 'You send and Receiver gets sit together, so you see what the recipient will get before you press Continue.',
+            aside: 'Two inputs and a rate make the screen busier, so everything else on it stays plain.',
+          },
+          {
+            title: 'Pending says pending',
+            body: 'A transfer shows as in progress, with a promise to notify you. Identity review says it usually takes seconds but can take up to 24 hours.',
+            aside: 'People sometimes wait on a screen that admits the job is not done yet.',
+          },
+          {
+            title: 'Names must match the ID',
+            body: 'Sign-up asks for your full legal name exactly as it is on your ID, and pound account details say the sender name must match too.',
+            aside: 'More care asked of people at the start, to avoid rejected checks and returned payments later.',
+          },
+          {
+            title: 'Let people in, then verify',
+            body: 'The account opens straight after sign-up. A setup checklist then walks through each identity step one at a time.',
+            aside: 'The app has to show clearly what still needs doing before money can move.',
+          },
+        ],
+      },
+      {
+        type: 'steps', tone: 'muted',
+        title: 'My part',
+        intro: 'I worked on WalPay from December 2025 to September 2026, then handed the files to the client. I was not involved after launch, so I have no usage numbers to share.',
+        items: [
+          { title: 'Research', body: 'Who sends money home from the UK, US and Canada, and what gets in their way.' },
+          { title: 'Flows', body: 'Onboarding, the identity check, the wallet, and sending, adding and converting money.' },
+          { title: 'Design', body: 'High-fidelity app screens in Figma, a design system, and a marketing site for desktop, tablet and phone.' },
+          { title: 'Handoff', body: 'Interactive Figma prototypes and the final design files, handed to the client.' },
+        ],
+      },
+      {
+        type: 'stats', tone: 'muted',
+        title: 'The design system, by the numbers',
+        intro: 'Counted in the Figma file.',
+        items: [
+          { value: 5, suffix: '', label: 'currencies: pounds, dollars, Canadian dollars, euros and naira' },
+          { value: 82, suffix: '', label: 'colour variables, from purple and mint scales to semantic colours' },
+          { value: 19, suffix: '', label: 'text styles in Poppins and Inter' },
+          { value: 3, suffix: '', label: 'website sizes: desktop, tablet and phone' },
+        ],
+      },
+      {
+        type: 'feature',
+        title: 'Going back for the missing states',
+        intro: 'In December 2026, after the contract, I went back through the file for the moments when things go wrong. With Claude, I added 42 error, empty and edge screens, built from the same components.',
+        items: [
+          { title: 'Sending money', body: 'A failed transfer, a wrong or locked PIN, a recipient that cannot be found, amounts over the limit or under the minimum, and a rate that changed before you confirmed.' },
+          { title: 'Adding money', body: 'A declined card, an expired card and a failed Apple Pay payment.' },
+          { title: 'Signing in and up', body: 'A wrong password or code, a code that expired, a locked account and how to recover it, a number already in use, and a session that timed out.' },
+          { title: 'Identity and the rest', body: 'Failed identity checks, withdrawing to a bank, a filter with no results, an empty statement, no connection and a server error.' },
+        ],
+      },
+    ],
+    next: { title: 'This portfolio', route: '/projects/portfolio', blurb: 'How I designed and built the site you are on.' },
+  },
+};
+
 /* ───────────────────────── Trakam ───────────────────────── */
 // Screens and figures come from the Trakam Figma file (Light and Dark pages, design system frame).
 // What the app does, how it was built and what was learned are in Qomardeen's own words (Dec 2026).
@@ -583,4 +738,4 @@ export const TRAKAM_CASE_STUDY: BuiltInCaseStudy = {
   },
 };
 
-export const BUILT_IN_CASE_STUDIES = [PORTFOLIO_CASE_STUDY, TRAKAM_CASE_STUDY, LEAFIE_CASE_STUDY, UNWIND_CASE_STUDY];
+export const BUILT_IN_CASE_STUDIES = [PORTFOLIO_CASE_STUDY, TRAKAM_CASE_STUDY, WALPAY_CASE_STUDY, LEAFIE_CASE_STUDY, UNWIND_CASE_STUDY];

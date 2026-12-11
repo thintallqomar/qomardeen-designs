@@ -36,6 +36,7 @@ const PAGES: { path: string; seo?: string; title?: string; description?: string;
   { path: '/projects/uptime', title: 'UpTime CMMS — UI/UX Case Study by Qomardeen Tijani', description: 'How I designed UpTime, a maintenance and equipment tracking web app for asset-heavy teams.', changefreq: 'monthly', priority: '0.8' },
   { path: '/projects/portfolio', title: 'This Portfolio — Case Study by Qomardeen Tijani', description: 'How this portfolio was designed and built: decisions, trade-offs and measured results.', changefreq: 'monthly', priority: '0.7' },
   { path: '/projects/trakam', title: 'Trakam — Spending Tracker, Designed and Built by Qomardeen Tijani', description: 'Trakam: a spending tracker that turns bank alert emails into records you categorise, tracks a monthly budget and its pace, and counts the cash you take out.', changefreq: 'monthly', priority: '0.7' },
+  { path: '/projects/walpay-wallet', title: 'WalPay: a multi-currency wallet for sending money home, by Qomardeen Tijani', description: 'WalPay is a money transfer app for people in the UK, US and Canada sending money to family in Africa. Qomardeen Tijani designed its multi-currency wallet, sign-up, identity check and send money flows on contract.', changefreq: 'monthly', priority: '0.7' },
   { path: '/architecture', seo: 'architecture', changefreq: 'monthly', priority: '0.6' },
   { path: '/explore', seo: 'explore', changefreq: 'weekly', priority: '0.7' },
   { path: '/explore/articles', seo: 'articles', changefreq: 'weekly', priority: '0.7' },

@@ -20,6 +20,7 @@ import portfolioCover from '@/assets/portfolio/card.webp';
 import fragranceCover from '@/assets/fragrance/card.webp';
 import wellnessCover from '@/assets/wellness/card.webp';
 import trakamCover from '@/assets/trakam/card.webp';
+import walpayNewCover from '@/assets/walpay/card-new.webp';
 
 const ease = [0.25, 0.1, 0.25, 1] as const;
 
@@ -65,6 +66,24 @@ const Projects = () => {
       kind: 'full' as const,
       slug: 'walpay',
       route: '/projects/walpay'
+    },
+    {
+      id: 7,
+      title: "WalPay: a multi-currency wallet for sending money home",
+      context: "Pounds stay pounds until you choose to send them home. Try the send flow on the page.",
+      role: "Product Designer (contract)",
+      keyDecisions: "Each currency kept as it arrived, both amounts and the rate on one screen, pending always says pending",
+      thumbnail: walpayNewCover,
+      liveUrl: "https://www.behance.net/gallery/242927925/WalPay-UI-UX-Case-Study",
+      technologies: ["Product Design", "Fintech", "iOS App"],
+      category: "UI/UX Case Study",
+      status: "completed",
+      featured: true,
+      isLive: true,
+      hasPage: true,
+      kind: 'full' as const,
+      slug: 'walpay-wallet',
+      route: '/projects/walpay-wallet'
     },
     {
       id: 3,

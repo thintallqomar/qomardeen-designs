@@ -38,7 +38,8 @@ async function isAdminCaller(req: Request): Promise<boolean> {
 }
 
 export async function handler(req: Request): Promise<Response> {
-  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+  // The browser may reuse this permission check for a day instead of asking before every message.
+  if (req.method === "OPTIONS") return new Response(null, { headers: { ...corsHeaders, "Access-Control-Max-Age": "86400" } });
   if (req.method !== "POST") return json(405, { error: "Method not allowed" });
 
   try {

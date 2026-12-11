@@ -84,14 +84,23 @@ async function note(attempts: Attempt[], provider: string, model: string, res: R
 async function gemini(system: string, messages: Msg[], attempts: Attempt[]): Promise<ReadableStream<Uint8Array> | null> {
   const key = Deno.env.get("GEMINI_API_KEY");
   if (!key) return null;
-  const call = (model: string) => post(
+  // Atlas answers from the facts it is given, so it skips the model's long "thinking" step and starts
+  // writing straight away. A model that doesn't take that setting (400) is asked again without it.
+  const send = (model: string, quick: boolean) => post(
     `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`,
     { "x-goog-api-key": key },
     {
       systemInstruction: { parts: [{ text: system }] },
       contents: messages.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
+      ...(quick ? { generationConfig: { thinkingConfig: { thinkingLevel: "minimal" } } } : {}),
     },
   );
+  const call = async (model: string) => {
+    const res = await send(model, true);
+    if (res.status !== 400) return res;
+    await note(attempts, "gemini", `${model} (quick)`, res);
+    return send(model, false);
+  };
   const textOf = (e: any) => (e?.candidates?.[0]?.content?.parts ?? []).map((p: { text?: string }) => p.text ?? "").join("");
   let model = Deno.env.get("GEMINI_MODEL") || "gemini-3.8-flash";
   let res = await call(model);

@@ -166,6 +166,12 @@ export default function seoPrerender(): Plugin {
           const target = page.path ? file : path.join(outDir, `${lang}.html`);
           fs.mkdirSync(path.dirname(target), { recursive: true });
           fs.writeFileSync(target, html);
+          // The same page as a folder index too (en/about/index.html, en/index.html). On 11 Dec 2026 the live host
+          // served /en/projects/trakam.html but answered /en/projects/trakam with the plain index.html, so crawlers
+          // got the home title on every page; hosts that map clean URLs to folders pick this copy up instead.
+          const folderIndex = path.join(outDir, lang, page.path ? page.path.slice(1) : '', 'index.html');
+          fs.mkdirSync(path.dirname(folderIndex), { recursive: true });
+          fs.writeFileSync(folderIndex, html);
           written++;
         }
       }

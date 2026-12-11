@@ -9,6 +9,8 @@ interface ScrollRevealProps {
   direction?: 'up' | 'down' | 'left' | 'right' | 'none';
   distance?: number;
   once?: boolean;
+  /** false: slide in only, starting fully visible. For text at the top of a page, so it shows at the first paint. */
+  fade?: boolean;
 }
 
 const directionMap = {
@@ -27,6 +29,7 @@ const ScrollReveal = ({
   direction = 'up',
   distance = 30,
   once = true,
+  fade = true,
 }: ScrollRevealProps) => {
   const ref = useRef<HTMLDivElement>(null);
   // Start the reveal just before the block scrolls into view, so a fast scroll never shows an empty gap.
@@ -43,7 +46,7 @@ const ScrollReveal = ({
       ref={ref}
       className={className}
       initial={{
-        opacity: 0,
+        opacity: fade ? 0 : 1,
         x: x * distance,
         y: y * distance,
       }}
@@ -52,7 +55,7 @@ const ScrollReveal = ({
         x: 0,
         y: 0,
       } : {
-        opacity: 0,
+        opacity: fade ? 0 : 1,
         x: x * distance,
         y: y * distance,
       }}

@@ -2,7 +2,17 @@ import { useEffect, useState, type RefObject } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import designerImg from '@/assets/split-designer.webp';
+import designer720 from '@/assets/split-designer-720.webp';
+import designer480 from '@/assets/split-designer-480.webp';
 import builderImg from '@/assets/split-builder.webp';
+import builder720 from '@/assets/split-builder-720.webp';
+import builder480 from '@/assets/split-builder-480.webp';
+
+// The cut-outs are 960px squares shown at about 280-490px, so phones get a smaller file.
+const designerSet = `${designer480} 480w, ${designer720} 720w, ${designerImg} 960w`;
+const builderSet = `${builder480} 480w, ${builder720} 720w, ${builderImg} 960w`;
+// The square is as tall as the 59:44 frame: about 74% of the screen width on phones, fixed sizes beside text.
+const SIZES = '(min-width: 1280px) 488px, (min-width: 1024px) 382px, min(74vw, 488px)';
 import HeroPortrait from '@/components/HeroPortrait';
 import { useSiteSettingsState } from '@/hooks/useSiteSettings';
 
@@ -115,6 +125,10 @@ const SplitPortrait = ({
         >
           <img
             src={designerImg}
+            srcSet={designerSet}
+            sizes={SIZES}
+            width={960}
+            height={960}
             alt={t('hero.portraitAlt')}
             className="absolute inset-0 w-full h-full object-contain object-bottom"
             loading="eager"
@@ -125,6 +139,10 @@ const SplitPortrait = ({
           />
           {split && <motion.img
             src={builderImg}
+            srcSet={builderSet}
+            sizes={SIZES}
+            width={960}
+            height={960}
             alt=""
             aria-hidden="true"
             className="absolute inset-0 w-full h-full object-contain object-bottom"

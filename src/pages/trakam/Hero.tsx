@@ -68,16 +68,16 @@ const Hero = ({ liveUrl }: { liveUrl: string }) => {
             </motion.p>
             <h1 className="mt-6 text-[clamp(2.6rem,min(4.45vw,7.2svh),4.5rem)] font-extrabold leading-[0.98] tracking-[-0.05em]">
               {['Your bank emails', 'every debit.'].map((line, k) => (
-                <motion.span key={line} className="block [text-wrap:balance]" initial={reduce ? false : { opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1 + k * 0.12, ease: [0.16, 1, 0.3, 1] }}>
+                <motion.span key={line} className="block [text-wrap:balance]" initial={reduce ? false : { y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1 + k * 0.12, ease: [0.16, 1, 0.3, 1] }}>
                   {line}
                 </motion.span>
               ))}
-              <motion.span className="block [text-wrap:balance]" initial={reduce ? false : { opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.36, ease: [0.16, 1, 0.3, 1] }}
+              <motion.span className="block [text-wrap:balance]" initial={reduce ? false : { y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.36, ease: [0.16, 1, 0.3, 1] }}
                 style={{ background: 'linear-gradient(90deg,#8e97ff,#cf69c3 45%,#e98a2a)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }}>
                 Trakam adds it up.
               </motion.span>
             </h1>
-            <motion.p initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6, duration: 0.8 }}
+            <motion.p initial={reduce ? false : { y: 12 }} animate={{ y: 0 }} transition={{ delay: 0.15, duration: 0.6 }}
               className="mt-7 max-w-xl text-lg leading-relaxed md:text-xl" style={{ color: T.muted }}>
               Bank alerts pile up in your inbox, and cash leaves no record. Trakam turns both into one monthly budget. I designed it and directed AI tools to ship it as a live web app.
             </motion.p>

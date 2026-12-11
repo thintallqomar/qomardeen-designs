@@ -10,13 +10,8 @@
     <meta name="google-site-verification" content="PJcAZ0OSWhuMd4UCiatHLH7TmC_Rzo7PCFTmgAbnUb4" />
     <!-- Per-route canonical and og:url are set client-side via PageSEO / ArticleSEO. -->
 
-    <!-- Fonts — preconnect + swap -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Loaded without blocking the first paint: text shows straight away in the fallback font, then swaps. -->
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" data-font-css>
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
+    <!-- Fonts are self-hosted (see src/index.css). The Latin Inter file is used by every page, so it starts loading at once. -->
+    <link rel="preload" href="/fonts/inter-latin-300-700.woff2" as="font" type="font/woff2" crossorigin>
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Plugin } from 'vite';
-import { SITE_ORIGIN, SITE_LANGS } from './src/config/site';
+import { SITE_ORIGIN, SITE_LANGS, PAGE_SOCIAL_IMAGES } from './src/config/site';
 
 /**
  * Build step for search engines and link previews.
@@ -27,16 +27,17 @@ type Locale = {
 };
 
 /** Pages that get their own pre-built HTML. `seo` is the key in the locale files' "seo" block. */
-const PAGES: { path: string; seo?: string; title?: string; description?: string; changefreq: string; priority: string; extra?: (l: Locale) => string | undefined }[] = [
+const PAGES: { path: string; seo?: string; title?: string; description?: string; changefreq: string; priority: string; extra?: (l: Locale) => string | undefined; caseStudy?: { name: string; about: string[] } }[] = [
   { path: '', seo: 'home', changefreq: 'weekly', priority: '1.0' },
   { path: '/about', seo: 'about', changefreq: 'monthly', priority: '0.8', extra: l => l.aboutIntro?.lead },
   { path: '/projects', seo: 'projects', changefreq: 'monthly', priority: '0.9' },
   { path: '/hire', seo: 'hire', changefreq: 'monthly', priority: '0.9', extra: l => l.hire?.intro },
   { path: '/projects/walpay', title: 'WalPay — Fintech UI/UX Case Study by Qomardeen Tijani', description: 'How I designed WalPay, a digital wallet and currency exchange app for cross-border transfers.', changefreq: 'monthly', priority: '0.8' },
-  { path: '/projects/uptime', title: 'UpTime CMMS — UI/UX Case Study by Qomardeen Tijani', description: 'How I designed UpTime, a maintenance and equipment tracking web app for asset-heavy teams.', changefreq: 'monthly', priority: '0.8' },
+  // Titles and descriptions of the case studies match the pages' own PageSEO (UptimeCaseStudy.tsx, builtInCaseStudies.ts).
+  { path: '/projects/uptime', title: 'UpTime CMMS: offline-first maintenance app, a case study by Qomardeen Tijani', description: 'How I designed UpTime, a maintenance web app for oil and gas field teams that keeps working when the signal drops. With a live demo you can try.', changefreq: 'monthly', priority: '0.8', caseStudy: { name: 'UpTime CMMS', about: ['Product design', 'Offline-first', 'Maintenance management (CMMS)', 'Oil and gas'] } },
   { path: '/projects/portfolio', title: 'This Portfolio — Case Study by Qomardeen Tijani', description: 'How this portfolio was designed and built: decisions, trade-offs and measured results.', changefreq: 'monthly', priority: '0.7' },
-  { path: '/projects/trakam', title: 'Trakam — Spending Tracker, Designed and Built by Qomardeen Tijani', description: 'Trakam: a spending tracker that turns bank alert emails into records you categorise, tracks a monthly budget and its pace, and counts the cash you take out.', changefreq: 'monthly', priority: '0.7' },
-  { path: '/projects/walpay-wallet', title: 'WalPay: a multi-currency wallet for sending money home, by Qomardeen Tijani', description: 'WalPay is a money transfer app for people in the UK, US and Canada sending money to family in Africa. Qomardeen Tijani designed its multi-currency wallet, sign-up, identity check and send money flows on contract.', changefreq: 'monthly', priority: '0.7' },
+  { path: '/projects/trakam', title: 'Trakam: a spending tracker, designed and shipped by Qomardeen Tijani', description: 'Trakam reads debit alerts from your email, asks you to categorise each payment, projects where your monthly budget will end, and reminds you to log cash. Designed by Qomardeen Tijani and shipped as a live web app with AI tools.', changefreq: 'monthly', priority: '0.7', caseStudy: { name: 'Trakam', about: ['Product design', 'Personal finance', 'Budgeting', 'Web app'] } },
+  { path: '/projects/walpay-wallet', title: 'WalPay: a multi-currency wallet for sending money home, by Qomardeen Tijani', description: 'WalPay is a money transfer app for people in the UK, US and Canada sending money to family in Africa. Qomardeen Tijani designed its multi-currency wallet, sign-up, identity check and send money flows on contract.', changefreq: 'monthly', priority: '0.7', caseStudy: { name: 'WalPay', about: ['Product design', 'Fintech', 'Money transfer', 'Mobile app'] } },
   { path: '/architecture', seo: 'architecture', changefreq: 'monthly', priority: '0.6' },
   { path: '/explore', seo: 'explore', changefreq: 'weekly', priority: '0.7' },
   { path: '/explore/articles', seo: 'articles', changefreq: 'weekly', priority: '0.7' },
@@ -52,6 +53,9 @@ const ARTICLES = [
   '/explore/articles/running-a-design-project',
   '/explore/thinking/trust-is-a-design-material',
 ];
+
+/** Must match SIZES in src/components/SplitPortrait.tsx. */
+const PORTRAIT_SIZES = '(min-width: 1280px) 488px, (min-width: 1024px) 382px, min(74vw, 488px)';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -83,6 +87,16 @@ export default function seoPrerender(): Plugin {
       const en = locales.en;
       let written = 0;
 
+      // The home portrait's built file names (they carry a content hash), for the preload above.
+      const built = fs.readdirSync(path.join(outDir, 'assets'));
+      const find = (re: RegExp) => built.find(f => re.test(f));
+      const p480 = find(/^split-designer-480-[\w-]{8}\.webp$/);
+      const p720 = find(/^split-designer-720-[\w-]{8}\.webp$/);
+      const p960 = find(/^split-designer-[\w-]{8}\.webp$/);
+      const portrait = p480 && p720 && p960
+        ? { full: p960, set: `/assets/${p480} 480w, /assets/${p720} 720w, /assets/${p960} 960w` }
+        : undefined;
+
       for (const lang of SITE_LANGS) {
         const loc = locales[lang];
         const nav = { ...en.nav, ...loc.nav };
@@ -100,6 +114,41 @@ export default function seoPrerender(): Plugin {
           html = setMeta(html, 'name', 'twitter:title', seo.title);
           html = setMeta(html, 'name', 'twitter:description', seo.description);
           html = html.replace('</head>', `    <link rel="canonical" href="${url}" />\n    ${alternates(page.path)}\n  </head>`);
+
+          // The page's own social preview image, where it has one.
+          const social = PAGE_SOCIAL_IMAGES[page.path];
+          if (social) {
+            const img = `${SITE_ORIGIN}${social.src}`;
+            html = setMeta(html, 'property', 'og:image', img);
+            html = setMeta(html, 'name', 'twitter:image', img);
+            html = setMeta(html, 'property', 'og:image:alt', social.alt);
+          }
+
+          // Case studies: structured data saying what the page is and who made it.
+          if (page.caseStudy) {
+            const ld = {
+              '@context': 'https://schema.org',
+              '@type': 'CreativeWork',
+              '@id': `${url}#case-study`,
+              name: page.caseStudy.name,
+              headline: seo.title,
+              description: seo.description,
+              url,
+              inLanguage: lang,
+              genre: 'Case study',
+              about: page.caseStudy.about,
+              author: { '@id': `${SITE_ORIGIN}/#person` },
+              creator: { '@id': `${SITE_ORIGIN}/#person` },
+              isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+              ...(social ? { image: `${SITE_ORIGIN}${social.src}` } : {}),
+            };
+            html = html.replace('</head>', `    <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n  </head>`);
+          }
+
+          // Home: the portrait is the largest thing on screen, so start fetching it with the HTML, not after the scripts.
+          if (page.path === '' && portrait) {
+            html = html.replace('</head>', `    <link rel="preload" as="image" href="/assets/${portrait.full}" imagesrcset="${portrait.set}" imagesizes="${PORTRAIT_SIZES}" fetchpriority="high">\n  </head>`);
+          }
 
           // A short readable version of the page for crawlers that do not run scripts. Visually hidden so there is
           // no flash before the app starts; React replaces it with the full page (same content, nothing hidden from people).

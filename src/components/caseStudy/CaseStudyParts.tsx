@@ -30,7 +30,8 @@ export const CaseStudyHeader = ({
   return (
     <section className="pt-16 md:pt-24 pb-10 md:pb-14">
       <div className="container-custom">
-        <ScrollReveal>
+        {/* the title and lead are the first thing read: they slide in but never start invisible */}
+        <ScrollReveal fade={false} distance={16}>
           <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted-foreground">
             <Link to={localizedPath('/projects')} className="hover:text-primary transition-colors">{t('nav.projects')}</Link>
             {badge && <><span className="mx-2" aria-hidden="true">/</span><span>{badge}</span></>}

@@ -48,6 +48,9 @@ const ScrollLayer = ({ s, progress }: { s: NonNullable<Screen['scroll']>; progre
         alt=""
         aria-hidden="true"
         draggable={false}
+        loading="lazy"
+        width={600}
+        height={Math.round((s.contentH / 393) * 600)}
         decoding="async"
         className="block w-full h-auto select-none"
         style={{ y }}
@@ -59,7 +62,7 @@ const ScrollLayer = ({ s, progress }: { s: NonNullable<Screen['scroll']>; progre
 /** One Figma screen. When it has a scrolling area and `progress` is given (0 to 1), the content scrolls inside it. */
 export const ScreenView = ({ screen, progress, eager = false }: { screen: Screen; progress?: MotionValue<number> | number; eager?: boolean }) => (
   <div className="absolute inset-0">
-    <img src={screen.src} alt={screen.alt} draggable={false} loading={eager ? 'eager' : 'lazy'} decoding="async" className="absolute inset-0 h-full w-full object-cover select-none" />
+    <img src={screen.src} alt={screen.alt} width={600} height={1301} draggable={false} loading={eager ? 'eager' : 'lazy'} decoding="async" className="absolute inset-0 h-full w-full object-cover select-none" />
     {screen.scroll && progress !== undefined && <ScrollLayer s={screen.scroll} progress={progress} />}
   </div>
 );

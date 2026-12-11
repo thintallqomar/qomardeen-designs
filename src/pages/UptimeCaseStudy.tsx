@@ -218,7 +218,7 @@ const UptimeCaseStudy = () => {
                     >
                       <div className="flex items-center gap-1.5 border-b border-slate-200 bg-white px-4 py-2.5" aria-hidden="true">
                         <span className="h-2.5 w-2.5 rounded-full bg-slate-200" /><span className="h-2.5 w-2.5 rounded-full bg-slate-200" /><span className="h-2.5 w-2.5 rounded-full bg-slate-200" />
-                        <span className="mx-auto rounded-md bg-slate-100 px-10 py-0.5 text-[11px] text-slate-500">uptime.app</span>
+                        <span className="mx-auto rounded-md bg-slate-100 px-10 py-0.5 text-[11px] text-slate-600">uptime.app</span>
                       </div>
                       <div className="relative aspect-[4/3] sm:aspect-[16/9] overflow-hidden">
                         <img src={afterLanding} alt={pairs[0].after.alt} width={1101} height={4800} className="absolute inset-0 h-full w-full object-cover object-top" />
@@ -305,11 +305,10 @@ const UptimeCaseStudy = () => {
                 </ScrollReveal>
                 <dl className="grid sm:grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border">
                   {tunde.map((q, i) => (
-                    <ScrollReveal key={q.k} delay={i * 0.06} className="bg-background">
-                      <div className="h-full bg-background p-5 md:p-6">
-                        <dt className="text-xs font-semibold uppercase tracking-wider text-primary">{q.k}</dt>
-                        <dd className="mt-2 text-lg leading-snug">{q.v}</dd>
-                      </div>
+                    // one <div> per term and answer, straight inside the <dl>, so screen readers read them as pairs
+                    <ScrollReveal key={q.k} delay={i * 0.06} className="h-full bg-background p-5 md:p-6">
+                      <dt className="text-xs font-semibold uppercase tracking-wider text-primary">{q.k}</dt>
+                      <dd className="mt-2 text-lg leading-snug">{q.v}</dd>
                     </ScrollReveal>
                   ))}
                 </dl>

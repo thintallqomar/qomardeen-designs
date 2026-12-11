@@ -1,4 +1,3 @@
-import type { KeyboardEvent } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import RollingNumber from '@/components/RollingNumber';
@@ -291,13 +290,7 @@ const Projects = () => {
                               className="h-full"
                             >
                               <Card
-                                className={`group hover:shadow-elegant transition-all duration-300 overflow-hidden h-full flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${project.hasPage ? 'cursor-pointer' : ''}`}
-                                {...(project.hasPage ? {
-                                  role: 'link',
-                                  tabIndex: 0,
-                                  'aria-label': `${project.title}: ${t('projects.viewCaseStudy')}`,
-                                  onKeyDown: (e: KeyboardEvent) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); handleCardClick(project); } },
-                                } : {})}
+                                className={`group hover:shadow-elegant transition-all duration-300 overflow-hidden h-full flex flex-col ${project.hasPage ? 'cursor-pointer' : ''}`}
                                 onClick={() => handleCardClick(project)}
                               >
                                 <div className="aspect-[16/10] bg-muted relative overflow-hidden">

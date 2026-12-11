@@ -145,6 +145,15 @@ const ProjectRoute = ({ slug, Legacy }: { slug: string; Legacy: React.ComponentT
   return shown.current === 'cms' ? <CaseStudyPage slug={slug} /> : <Legacy />;
 };
 
+/**
+ * A page that has its own design and can't be edited in the admin (Trakam).
+ * It ignores any saved admin copy, so the design always shows; switching it off in the admin still hides it.
+ */
+const BuiltInRoute = ({ slug, Page }: { slug: string; Page: React.ComponentType }) => {
+  const hidden = useHiddenProjects();
+  return hidden.has(slug) ? <CaseStudyPage slug={slug} /> : <Page />;
+};
+
 const LocalizedRoutes = () => {
   return (
     <Suspense fallback={<PageLoader />}>
@@ -157,7 +166,7 @@ const LocalizedRoutes = () => {
           <Route path="projects/portfolio" element={<ProjectRoute slug="portfolio" Legacy={PortfolioProject} />} />
           <Route path="projects/fragrance" element={<ProjectRoute slug="fragrance" Legacy={FragranceProject} />} />
           <Route path="projects/wellness" element={<ProjectRoute slug="wellness" Legacy={WellnessProject} />} />
-            <Route path="projects/trakam" element={<ProjectRoute slug="trakam" Legacy={TrakamProject} />} />
+            <Route path="projects/trakam" element={<BuiltInRoute slug="trakam" Page={TrakamProject} />} />
           <Route path="projects/:slug" element={<CaseStudyPage />} />
           <Route path="about" element={<About />} />
           <Route path="contact" element={<ContactRedirect />} />

@@ -107,17 +107,6 @@ export const SHOTS = {
   kycVerified: { src: kycVerified, alt: 'You are verified: let us begin swift money transfers', label: 'Verified' },
 } satisfies Record<string, Shot>;
 
-/** The 42 states added to the Figma file in December 2026, after the contract, with Claude. Counts are per screen. */
-export const MISSING_STATES: { group: string; count: number; items: string[] }[] = [
-  { group: 'Sending money', count: 12, items: ['Transfer failed', 'Failure details', 'Wrong PIN', 'PIN locked', 'Reset PIN, two steps', 'Checking the recipient', 'Recipient found', 'Recipient not found', 'Over the limit', 'Under the minimum', 'Rate changed'] },
-  { group: 'Signing in and up', count: 10, items: ['Wrong password', 'Account locked', 'Recover by phone', 'New password', 'Wrong code', 'Code expired', 'Number already used', 'Under 18', "Passwords don't match", 'Session expired'] },
-  { group: 'Identity check', count: 8, items: ['A failure state for each step of the check'] },
-  { group: 'Wallet and history', count: 5, items: ['Withdraw amount', 'Choose a bank', 'Withdrawal in progress', 'No filter results', 'Account not created'] },
-  { group: 'Adding money', count: 3, items: ['Card declined', 'Card expired', 'Apple Pay failed'] },
-  { group: 'Profile', count: 2, items: ['No statement data', 'Wrong current password'] },
-  { group: 'Everywhere', count: 2, items: ['No connection', 'Server error'] },
-];
-
 export const FACTS: [string, string][] = [
   ['Role', 'Product Designer, on contract'],
   ['Timeline', 'Dec 2025 to Sep 2026'],

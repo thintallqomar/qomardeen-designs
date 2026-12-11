@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import ImageViewer from '@/components/ImageViewer';
 import { WALPAY_CASE_STUDY as cs } from '@/content/builtInCaseStudies';
 import websiteImg from '@/assets/walpay/frame-08.webp';
-import { BODY, DISPLAY, MINT, MISSING_STATES, PURPLE, SHOTS, W, type Code } from './data';
-import { Coin, CountUp, EASE, Eyebrow, H2, Phone, Rise, ShotView } from './ui';
+import { BODY, DISPLAY, MINT, PURPLE, SHOTS, W, type Code } from './data';
+import { Coin, CountUp, Eyebrow, H2, Phone, Rise, ShotView } from './ui';
 
 /* ───────── The brief ───────── */
 
@@ -131,55 +131,6 @@ export const Decisions = () => (
 );
 
 /* ───────── The missing states ───────── */
-
-export const MissingStates = () => {
-  const reduce = useReducedMotion();
-  const total = MISSING_STATES.reduce((s, g) => s + g.count, 0);
-  return (
-    <section className="relative overflow-hidden py-24 lg:py-36" style={{ background: W.night, color: W.nightText, fontFamily: BODY }}>
-      <div aria-hidden="true" className="pointer-events-none absolute -left-40 bottom-0 h-[44rem] w-[44rem]" style={{ background: 'radial-gradient(closest-side, rgba(12,202,152,.16), transparent)' }} />
-      <div className="container-custom relative">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-end">
-          <div>
-            <Eyebrow color={W.mint}>Going back for the missing states</Eyebrow>
-            <p className="mt-6 text-[clamp(7rem,16vw,14rem)] font-bold leading-[0.85] tracking-[-0.07em]" style={{ fontFamily: DISPLAY, color: W.mint }}>
-              <CountUp to={total} />
-            </p>
-            <p className="mt-2 text-xl font-semibold" style={{ fontFamily: DISPLAY }}>screens for when things go wrong</p>
-          </div>
-          <p className="max-w-xl text-lg leading-relaxed" style={{ color: W.nightMuted }}>
-            The original file covered the happy path well. In December 2026, after the contract, I went back through it for the moments when things go wrong. With Claude, I added {total} error, empty and edge screens, built from the same components. You played four of them above.
-          </p>
-        </div>
-
-        <div className="mt-14 flex h-3 overflow-hidden rounded-full" role="img" aria-label={MISSING_STATES.map(g => `${g.group}: ${g.count}`).join(', ')}>
-          {MISSING_STATES.map((g, i) => (
-            <motion.span key={g.group} className="h-full origin-left" style={{ width: `${(g.count / total) * 100}%`, background: i % 2 ? '#5ddcba' : W.mint, opacity: 1 - i * 0.1 }}
-              initial={reduce ? false : { scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: i * 0.08, ease: EASE }} />
-          ))}
-        </div>
-
-        <div className="mt-12 grid gap-px overflow-hidden rounded-3xl sm:grid-cols-2 lg:grid-cols-3" style={{ background: W.nightLine }}>
-          {MISSING_STATES.map((g, i) => (
-            <Rise key={g.group} delay={(i % 3) * 0.08} className={`h-full ${i === MISSING_STATES.length - 1 && MISSING_STATES.length % 3 === 1 ? 'lg:col-span-3' : ''} ${i === MISSING_STATES.length - 1 && MISSING_STATES.length % 2 === 1 ? 'sm:col-span-2' : ''}`}>
-              <div className="h-full p-7" style={{ background: W.night2 }}>
-                <p className="flex items-baseline justify-between gap-4">
-                  <span className="text-lg font-semibold" style={{ fontFamily: DISPLAY }}>{g.group}</span>
-                  <span className="text-3xl font-bold tabular-nums tracking-[-0.04em]" style={{ fontFamily: DISPLAY, color: W.mint }}>{g.count}</span>
-                </p>
-                <ul className="mt-5 flex flex-wrap gap-2">
-                  {g.items.map(it => (
-                    <li key={it} className="rounded-full border px-3 py-1 text-[13px]" style={{ borderColor: W.nightLine, color: W.nightMuted }}>{it}</li>
-                  ))}
-                </ul>
-              </div>
-            </Rise>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
 
 /* ───────── Design system ───────── */
 

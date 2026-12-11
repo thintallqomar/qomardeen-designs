@@ -10,7 +10,8 @@ import { WALPAY_CASE_STUDY as cs } from '@/content/builtInCaseStudies';
 import Hero from './walpay/Hero';
 import Story from './walpay/Story';
 import Playground from './walpay/Playground';
-import { Brief, Decisions, DesignSystem, Frames, Identity, MissingStates, MyPart, Website, useViewer } from './walpay/Sections';
+import { Brief, Decisions, DesignSystem, Frames, Identity, MyPart, Website, useViewer } from './walpay/Sections';
+import EdgeCases from './walpay/EdgeCases';
 import { BODY, FONT_HREF, W } from './walpay/data';
 import { Eyebrow, H2 } from './walpay/ui';
 
@@ -58,7 +59,7 @@ const WalPayWallet = () => {
 
             <Identity />
             <Decisions />
-            <MissingStates />
+            <EdgeCases />
             <DesignSystem />
             <Website onOpen={() => openAt(websiteIndex)} />
             <MyPart />

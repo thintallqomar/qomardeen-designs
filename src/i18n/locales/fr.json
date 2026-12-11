@@ -194,7 +194,7 @@
     "viewCaseStudy": "Voir l'étude de cas",
     "clickToView": "Cliquez pour voir l'étude de cas",
     "viewProject": "Voir le projet",
-    "liveLink": "Lien en ligne",
+    "liveLink": "Lien externe",
     "role": "Rôle :",
     "keyDecisions": "Décisions clés :",
     "ctaTitle": "Envie de travailler ensemble ?",
@@ -205,7 +205,7 @@
   },
   "caseStudy": {
     "back": "Retour aux projets",
-    "viewLive": "Voir le lien en ligne",
+    "viewLive": "Voir le lien externe",
     "role": "Rôle",
     "scope": "Périmètre",
     "platform": "Plateforme",

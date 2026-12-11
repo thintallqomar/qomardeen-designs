@@ -18,7 +18,7 @@ const FeaturedProjects = () => {
 
   const projects = [
     {
-      title: "UpTime Asset Management",
+      title: "UpTime CMMS",
       industry: t('featured.uptime.industry'),
       problem: t('featured.uptime.problem'),
       route: '/projects/uptime',

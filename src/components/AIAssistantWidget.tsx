@@ -10,7 +10,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAdminAuth } from '@/hooks/useAdminAuth';
 import { useAtlasHistory } from '@/hooks/useAtlasHistory';
 import IconTooltip from '@/components/IconTooltip';
-import AtlasOrb, { type OrbState, pulseAtlasOrb, setAtlasVoiceLevel } from '@/components/atlas/AtlasOrb';
+import AtlasOrb, { type OrbState, pulseAtlasOrb } from '@/components/atlas/AtlasOrb';
+import { createAtlasVoice, type AtlasVoice } from '@/components/atlas/atlasVoice';
 import AtlasIntroCard, { type IntroDetails } from '@/components/atlas/AtlasIntroCard';
 import * as store from '@/lib/atlasStore';
 import type { AtlasChatMessage } from '@/lib/atlasStore';
@@ -37,7 +38,6 @@ type BlogDraft = { title: string; excerpt: string; content: string; category: st
 const ReactMarkdown = lazy(() => import('react-markdown'));
 
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/ai-chat`;
-const TTS_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/elevenlabs-tts`;
 
 const VISITOR_PROMPTS = [
   'What kind of designer is Qomardeen?',
@@ -247,7 +247,12 @@ const AIAssistantWidget = () => {
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
-  const [voiceEnabled, setVoiceEnabled] = useState(false);
+  // Spoken answers are on unless the visitor turned them off on this device.
+  const [voiceEnabled, setVoiceEnabled] = useState(() => {
+    try { return localStorage.getItem('atlas-voice') !== 'off'; } catch { return true; }
+  });
+  const voiceOnRef = useRef(voiceEnabled);
+  voiceOnRef.current = voiceEnabled;
   const [isListening, setIsListening] = useState(false);
   const [pendingBlogDraft, setPendingBlogDraft] = useState<BlogDraft | null>(null);
   const [blogPublishing, setBlogPublishing] = useState(false);
@@ -263,7 +268,8 @@ const AIAssistantWidget = () => {
   const panelRef = useRef<HTMLDivElement>(null);
   const launcherRef = useRef<HTMLButtonElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const voiceRef = useRef<AtlasVoice | null>(null);
+  const voice = () => (voiceRef.current ??= createAtlasVoice(setIsSpeaking));
   const recognitionRef = useRef<any>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const requestRef = useRef<AbortController | null>(null);
@@ -281,7 +287,7 @@ const AIAssistantWidget = () => {
   // "Hi Ada, let's get into it": the first name from Atlas's memory, Qomardeen in the admin, else "there".
   const rememberedName = memory.map(m => /^Name is (.+)$/i.exec(m.text)?.[1]).find(Boolean)?.trim().split(/\s+/)[0];
   const greetName = isAdmin ? 'Qomardeen' : (memoryOn && rememberedName) || 'there';
-  const orbState: OrbState = isLoading ? 'thinking' : isSpeaking ? 'speaking' : isListening ? 'listening' : 'idle';
+  const orbState: OrbState = isSpeaking ? 'speaking' : isLoading ? 'thinking' : isListening ? 'listening' : 'idle';
 
   // Admins keep their conversations in the cloud (across devices); visitors keep theirs on this device.
   const history = useAtlasHistory(isAdmin);
@@ -446,45 +452,7 @@ const AIAssistantWidget = () => {
     }
   };
 
-  const stopSpeaking = useCallback(() => {
-    audioRef.current?.pause();
-    audioRef.current = null;
-    setIsSpeaking(false);
-    setAtlasVoiceLevel(0);
-  }, []);
-
-  /* The orb swells with Atlas's real voice: the loudness of the playing answer, read with Web Audio.
-     Only when the audio context is already running (it starts on the voice button's tap), so sound is never lost. */
-  const audioCtxRef = useRef<AudioContext | null>(null);
-  const wakeAudio = () => {
-    try {
-      const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-      if (!Ctx) return;
-      audioCtxRef.current ??= new Ctx();
-      void audioCtxRef.current.resume();
-    } catch { /* the orb breathes on its own instead */ }
-  };
-  const listenToVoice = (audio: HTMLAudioElement) => {
-    const ctx = audioCtxRef.current;
-    if (!ctx || ctx.state !== 'running') return;
-    try {
-      const source = ctx.createMediaElementSource(audio);
-      const analyser = ctx.createAnalyser();
-      analyser.fftSize = 512;
-      source.connect(analyser);
-      analyser.connect(ctx.destination);
-      const buf = new Uint8Array(analyser.fftSize);
-      const read = () => {
-        if (audioRef.current !== audio || audio.ended) { setAtlasVoiceLevel(0); return; }
-        analyser.getByteTimeDomainData(buf);
-        let sum = 0;
-        for (let i = 0; i < buf.length; i++) { const v = (buf[i] - 128) / 128; sum += v * v; }
-        setAtlasVoiceLevel(Math.min(1, Math.sqrt(sum / buf.length) * 3.2));
-        requestAnimationFrame(read);
-      };
-      requestAnimationFrame(read);
-    } catch { /* fine: synthetic breathing */ }
-  };
+  const stopSpeaking = useCallback(() => { voiceRef.current?.stop(); }, []);
 
   const close = useCallback(() => {
     setIsOpen(false);
@@ -546,9 +514,41 @@ const AIAssistantWidget = () => {
   // Phones: Atlas fills the screen, so the page behind shouldn't scroll.
   useEffect(() => {
     if (!isOpen || !window.matchMedia('(max-width: 639px)').matches) return;
-    const prev = document.body.style.overflow;
+    const html = document.documentElement;
+    const prev = [document.body.style.overflow, html.style.overflow];
     document.body.style.overflow = 'hidden';
-    return () => { document.body.style.overflow = prev; };
+    html.style.overflow = 'hidden';
+    return () => { [document.body.style.overflow, html.style.overflow] = prev; };
+  }, [isOpen]);
+
+  /* Phones: the panel covers exactly the part of the screen you can see. When the keyboard opens, iPhones slide
+     the page up under the browser's address bar; following the visible area keeps the header in view and the
+     message box just above the keyboard. */
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!isOpen || !vv) return;
+    const mq = window.matchMedia('(max-width: 639px)');
+    let raf = 0;
+    const fit = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const el = panelRef.current;
+        if (!el) return;
+        if (!mq.matches) { el.style.top = ''; el.style.height = ''; return; }
+        el.style.top = `${Math.max(0, vv.offsetTop)}px`;
+        el.style.height = `${vv.height}px`;
+      });
+    };
+    fit();
+    vv.addEventListener('resize', fit);
+    vv.addEventListener('scroll', fit);
+    mq.addEventListener('change', fit);
+    return () => {
+      cancelAnimationFrame(raf);
+      vv.removeEventListener('resize', fit);
+      vv.removeEventListener('scroll', fit);
+      mq.removeEventListener('change', fit);
+    };
   }, [isOpen]);
 
   // Focus the message box on open (not on touch screens, where it would pop the keyboard over the suggestions).
@@ -566,7 +566,7 @@ const AIAssistantWidget = () => {
   useEffect(() => () => {
     requestRef.current?.abort();
     recognitionRef.current?.stop();
-    audioRef.current?.pause();
+    voiceRef.current?.stop();
   }, []);
 
   useEffect(() => {
@@ -587,31 +587,6 @@ const AIAssistantWidget = () => {
     setMemory(store.loadMemory());
     setMessages(prev => prev.map(m => (m.remembered?.includes(fact) ? { ...m, remembered: m.remembered.filter(f => f !== fact) } : m)));
   };
-
-  const playTTS = useCallback(async (text: string) => {
-    if (!voiceEnabled) return;
-    try {
-      setIsSpeaking(true);
-      const clean = visibleText(text).replace(/[#*_`~[\]()>]/g, '').slice(0, 1000);
-      const response = await fetch(TTS_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}` },
-        body: JSON.stringify({ text: clean }),
-      });
-      if (!response.ok) throw new Error('TTS failed');
-      const data = await response.json();
-      const audio = new Audio(`data:audio/mpeg;base64,${data.audioContent}`);
-      audioRef.current = audio;
-      const done = () => { setIsSpeaking(false); setAtlasVoiceLevel(0); };
-      audio.onended = done;
-      audio.onerror = done;
-      listenToVoice(audio);
-      await audio.play();
-    } catch (e) {
-      console.error('TTS error:', e);
-      setIsSpeaking(false);
-    }
-  }, [voiceEnabled]);
 
   const speechSupported = typeof window !== 'undefined' && !!(window.SpeechRecognition || window.webkitSpeechRecognition);
   const toggleListening = () => {
@@ -639,7 +614,9 @@ const AIAssistantWidget = () => {
     setInput('');
     setIsLoading(true);
     setView('chat');
-    stopSpeaking();
+    // Still inside the tap: get the voice ready, so this answer can be spoken on phones too.
+    const speak = voiceOnRef.current;
+    if (speak) { voice().begin(); voice().unlock(); } else stopSpeaking();
 
     let soFar = '';
     let flushTimer: ReturnType<typeof setTimeout> | null = null;
@@ -656,19 +633,23 @@ const AIAssistantWidget = () => {
       });
     };
     // At most ~20 screen updates a second while the answer streams in.
+    // Each finished sentence is spoken as soon as it is on screen.
     const onDelta = (chunk: string) => {
       soFar += chunk;
       if (!flushTimer) flushTimer = setTimeout(() => flush(), 50);
+      if (speak && voiceOnRef.current) voice().update(visibleText(soFar));
     };
 
-    let threadId = activeThreadId;
-    if (isAdmin) {
-      if (!threadId) {
-        threadId = await history.createThread(userMsg.content.slice(0, 60));
-        if (threadId) { setActiveThreadId(threadId); history.rememberThread(threadId); }
+    // Admins' chats are saved to their account alongside the answer, never before it, so Atlas starts thinking at once.
+    const threadReady: Promise<string | null> = !isAdmin ? Promise.resolve(null) : (async () => {
+      let id = activeThreadId;
+      if (!id) {
+        id = await history.createThread(userMsg.content.slice(0, 60));
+        if (id) { setActiveThreadId(id); history.rememberThread(id); }
       }
-      if (threadId) void history.appendMessage(threadId, userMsg);
-    }
+      if (id) await history.appendMessage(id, userMsg);
+      return id;
+    })().catch(() => null);
 
     // Send the recent conversation (without memory commands) plus what the visitor let Atlas remember.
     const outgoing = [...before, userMsg].slice(-20).map(m => ({ role: m.role, content: m.content.replace(REMEMBER_RE, '').slice(0, 4000) }));
@@ -688,11 +669,11 @@ const AIAssistantWidget = () => {
           sendingRef.current = false;
           requestRef.current = null;
           setIsLoading(false);
-          if (isAdmin && threadId && soFar) void history.appendMessage(threadId, { role: 'assistant', content: soFar });
+          if (isAdmin && soFar) void threadReady.then(id => { if (id) void history.appendMessage(id, { role: 'assistant', content: soFar }); });
           const draft = parseBlogPost(soFar);
           if (draft) setPendingBlogDraft(draft);
           if (soFar.includes('[[PUBLISH_BLOG]]')) void handlePublishBlog();
-          if (voiceEnabled && soFar) void playTTS(soFar);
+          if (speak && voiceOnRef.current) voice().finish(visibleText(soFar));
         },
       });
     } catch (e) {
@@ -701,6 +682,7 @@ const AIAssistantWidget = () => {
       requestRef.current = null;
       if (controller.signal.aborted) { if (soFar) flush(); return; }
       console.error(e);
+      stopSpeaking();
       setIsLoading(false);
       // The server's own wording when it knows why (rate limit, AI busy, not set up); otherwise a connection hint.
       const msg = e instanceof Error && /quickly|rate|busy|set up|contact form/i.test(e.message)
@@ -834,7 +816,7 @@ const AIAssistantWidget = () => {
             exit={{ opacity: 0, transition: { duration: 0.15 } }}
             whileTap={reduceMotion ? undefined : { scale: 0.96 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] as const }}
-            onClick={() => { measureOrigin(); setIsOpen(true); }}
+            onClick={() => { measureOrigin(); if (voiceOnRef.current) voice().unlock(); setIsOpen(true); }}
             onPointerEnter={() => pulseAtlasOrb(0.5)}
             data-tucked={showLauncherLabel ? undefined : ''}
             className="atlas-launcher group fixed bottom-5 right-5 z-50 flex h-[60px] items-center rounded-full p-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -929,7 +911,7 @@ const AIAssistantWidget = () => {
             aria-modal="false"
             {...panelMotion}
             data-state={orbState}
-            className="atlas-glass atlas-panel fixed inset-0 z-[70] isolate flex flex-col overflow-hidden sm:inset-auto sm:bottom-4 sm:right-4 sm:top-[4.5rem] sm:w-[440px] sm:rounded-[32px]"
+            className="atlas-glass atlas-panel fixed inset-x-0 top-0 z-[70] isolate flex h-[100dvh] flex-col overflow-hidden sm:inset-auto sm:h-auto sm:bottom-4 sm:right-4 sm:top-[4.5rem] sm:w-[440px] sm:rounded-[32px]"
             style={{ paddingTop: 'env(safe-area-inset-top)', paddingBottom: 'env(safe-area-inset-bottom)' }}
           >
             {/* Light inside the glass: a glow that answers the orb's state, a horizon behind the composer, and fine grain. */}
@@ -971,7 +953,7 @@ const AIAssistantWidget = () => {
                     ? isAdmin ? 'In your account' : 'On this device'
                     : view === 'memory'
                       ? 'About you'
-                      : isLoading ? 'Thinking' : isSpeaking ? 'Speaking' : isListening ? 'Listening' : 'AI guide to Qomardeen'}
+                      : isSpeaking ? 'Speaking' : isLoading ? 'Thinking' : isListening ? 'Listening' : 'AI guide to Qomardeen'}
                 </p>
               </div>
               <div className="flex items-center">
@@ -989,7 +971,12 @@ const AIAssistantWidget = () => {
                 <HeaderButton
                   label={voiceEnabled ? 'Turn off spoken answers' : 'Read answers aloud'}
                   active={voiceEnabled}
-                  onClick={() => { if (!voiceEnabled) wakeAudio(); setVoiceEnabled(v => !v); stopSpeaking(); }}
+                  onClick={() => {
+                    const next = !voiceEnabled;
+                    if (next) voice().unlock(); else stopSpeaking();
+                    setVoiceEnabled(next);
+                    try { localStorage.setItem('atlas-voice', next ? 'on' : 'off'); } catch { /* private mode */ }
+                  }}
                 >
                   {voiceEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
                 </HeaderButton>
@@ -1241,7 +1228,7 @@ const AIAssistantWidget = () => {
                       onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void send(input); } }}
                       placeholder={isListening ? 'Listening…' : 'Ask Atlas anything'}
                       rows={1}
-                      className="max-h-40 min-h-[40px] flex-1 resize-none bg-transparent px-2 py-2.5 text-[15px] leading-snug outline-none placeholder:text-muted-foreground/70"
+                      className="max-h-40 min-h-[40px] flex-1 resize-none bg-transparent px-2 py-2.5 text-base leading-snug outline-none placeholder:text-muted-foreground/70 sm:text-[15px]"
                     />
                     {isLoading ? (
                       <IconTooltip label="Stop" side="top">

@@ -12,7 +12,8 @@ const SPLIT_PAGES = new Set(['', 'hire', 'about', 'projects']);
 const lang = /^\/[a-z]{2,3}(?=\/|$)/;
 const pageKey = (path: string) => path.replace(lang, '').replace(/^\/|\/$/g, '');
 
-// The first page a visitor lands on just fades in: no curtain in front of the first impression.
+// The first page a visitor lands on shows straight away: no curtain and no fade in front of the first impression
+// (a fade from invisible holds back the first paint of the page's text, which search engines measure).
 let firstPageShown = false;
 
 const CURTAIN = { duration: 0.8, times: [0, 0.4, 0.55, 1], ease: [0.76, 0, 0.24, 1] as const };
@@ -41,6 +42,7 @@ const PageTransition = ({ children }: PageTransitionProps) => {
   const { pathname } = useLocation();
   const reduce = useReducedMotion();
   const split = SPLIT_PAGES.has(pageKey(pathname));
+  const [landing] = useState(() => !firstPageShown);
   const [curtains, setCurtains] = useState(() => split && firstPageShown && !reduce);
 
   useEffect(() => {
@@ -54,7 +56,7 @@ const PageTransition = ({ children }: PageTransitionProps) => {
   return (
     <>
       {curtains && <Curtains onDone={() => setCurtains(false)} />}
-      <motion.div {...(reduce ? {} : curtains ? underCurtain : evaporate)}>{children}</motion.div>
+      <motion.div {...(reduce || landing ? {} : curtains ? underCurtain : evaporate)}>{children}</motion.div>
     </>
   );
 };

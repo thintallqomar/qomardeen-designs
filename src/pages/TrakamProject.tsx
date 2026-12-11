@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import PageSEO from '@/components/PageSEO';
 import ReadingProgress from '@/components/ReadingProgress';
@@ -17,24 +16,14 @@ import { FONT, T } from './trakam/data';
 import walkVideo from '@/assets/trakam/walkthrough.mp4';
 import walkPoster from '@/assets/trakam/walkthrough-poster.webp';
 
-const FONT_HREF = 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap';
-
 /**
  * Trakam has its own page, in the app's own look (dark navy, periwinkle, a colour per category,
- * Plus Jakarta Sans). The text for the card, search and the admin import still lives in
+ * Plus Jakarta Sans, served from this site: see src/index.css). The text for the card, search and the admin import still lives in
  * builtInCaseStudies.ts. Every naira amount on the page is sample data.
  */
 const TrakamProject = () => {
   const reduce = useReducedMotion();
   const live = cs.body.behanceUrl || 'https://spending-tracker-web.onrender.com/';
-
-  useEffect(() => {
-    if (document.querySelector(`link[href="${FONT_HREF}"]`)) return;
-    const l = document.createElement('link');
-    l.rel = 'stylesheet';
-    l.href = FONT_HREF;
-    document.head.appendChild(l);
-  }, []);
 
   return (
     <>

@@ -91,7 +91,7 @@ export const MonthInColour = () => {
           </div>
           <div className="mt-5 min-h-[3.5rem] rounded-2xl p-4 text-sm" style={{ background: 'rgba(243,244,250,.05)' }} aria-live="polite">
             {a ? (
-              <p><strong>{dow(a.day)} {a.day} December:</strong> <span className="tabular-nums">{naira(a.amount)}</span>, mostly <span style={{ color: cat(a.cat).dark }}>{cat(a.cat).name}</span>.{a.day === TODAY && ' Ringed: today.'}</p>
+              <p><strong>{dow(a.day)} {a.day} December:</strong> <span className="tabular-nums">{naira(a.amount)}</span>, mostly <span className="whitespace-nowrap font-semibold"><span aria-hidden="true" className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full align-middle" style={{ background: cat(a.cat).dark }} />{cat(a.cat).name}</span>.{a.day === TODAY && ' Ringed: today.'}</p>
             ) : <p style={{ color: T.muted }}>Tap a coloured day to see what it cost.</p>}
           </div>
         </div>
@@ -178,17 +178,17 @@ export const DesignSystem = () => {
               <motion.div className="h-24 md:h-28" animate={{ backgroundColor: dark ? k.dark : k.light }} transition={{ duration: reduce ? 0 : 0.4, delay: reduce ? 0 : i * 0.03 }} />
               <div className="p-3" style={{ background: dark ? T.card : '#fff' }}>
                 <p className="text-sm font-bold">{k.name}</p>
-                <p className="mt-0.5 font-mono text-[11px] uppercase" style={{ opacity: 0.6 }}>{dark ? k.dark : k.light}</p>
+                <p className="mt-0.5 font-mono text-[11px] uppercase" style={{ opacity: 0.75 }}>{dark ? k.dark : k.light}</p>
               </div>
             </motion.li>
           ))}
         </ul>
         <div className="mt-16 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
           <div className="rounded-3xl p-8" style={{ background: dark ? T.card : '#fff' }}>
-            <p className="text-xs font-bold uppercase tracking-widest" style={{ opacity: 0.6 }}>Type · Plus Jakarta Sans</p>
+            <p className="text-xs font-bold uppercase tracking-widest" style={{ opacity: 0.75 }}>Type · Plus Jakarta Sans</p>
             <p className="mt-4 text-6xl font-extrabold tracking-[-0.05em] tabular-nums">₦118,260</p>
             <p className="mt-2 text-xl font-bold">Left to spend</p>
-            <p className="mt-1" style={{ opacity: 0.65 }}>₦181,740 spent of ₦300,000 · 20 days to go</p>
+            <p className="mt-1" style={{ opacity: 0.75 }}>₦181,740 spent of ₦300,000 · 20 days to go</p>
           </div>
           <dl className="grid grid-cols-2 gap-x-8">
             {stats.map(s => (
@@ -196,13 +196,13 @@ export const DesignSystem = () => {
                 <dt className="sr-only">{s.label}</dt>
                 <dd>
                   <span className="block text-[clamp(2.75rem,6vw,4.5rem)] font-extrabold leading-none tracking-[-0.05em]"><RollingNumber value={s.v} /></span>
-                  <span className="mt-2 block text-sm" style={{ opacity: 0.65 }} aria-hidden="true">{s.label}</span>
+                  <span className="mt-2 block text-sm" style={{ opacity: 0.75 }} aria-hidden="true">{s.label}</span>
                 </dd>
               </div>
             ))}
           </dl>
         </div>
-        <p className="mt-8 text-xs" style={{ opacity: 0.55 }}>Counted in the Figma file.</p>
+        <p className="mt-8 text-xs" style={{ opacity: 0.75 }}>Counted in the Figma file.</p>
       </div>
     </motion.section>
   );

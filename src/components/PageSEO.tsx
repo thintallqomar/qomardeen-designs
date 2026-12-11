@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import ogDefault from '@/assets/og-default.jpg';
-import { SITE_ORIGIN, SITE_LANGS } from '@/config/site';
+import { SITE_ORIGIN, SITE_LANGS, PAGE_SOCIAL_IMAGES } from '@/config/site';
 
 const SITE_NAME = 'Qomardeen Tijani';
 
@@ -68,7 +68,8 @@ const PageSEO = ({ title, description, path, canonical, image, type = 'website' 
     xDefault.setAttribute('data-page-hreflang', 'true');
     document.head.appendChild(xDefault);
 
-    const rawImage = image || ogDefault;
+    const pageImage = PAGE_SOCIAL_IMAGES[cleanPath];
+    const rawImage = image || pageImage?.src || ogDefault;
     const absoluteImage = typeof rawImage === 'string' && rawImage.startsWith('http')
       ? rawImage
       : `${SITE_ORIGIN}${rawImage}`;
@@ -81,6 +82,12 @@ const PageSEO = ({ title, description, path, canonical, image, type = 'website' 
     setMeta('og:site_name', SITE_NAME, true);
     setMeta('og:locale', currentLang.replace('-', '_'), true);
     setMeta('og:image', absoluteImage, true);
+    // the site-wide size and alt in index.html describe the default card; keep them true for this image
+    setMeta('og:image:alt', pageImage && !image ? pageImage.alt : title, true);
+    if (pageImage && !image) {
+      setMeta('og:image:width', '1200', true);
+      setMeta('og:image:height', '630', true);
+    }
     setMeta('twitter:card', 'summary_large_image');
     setMeta('twitter:title', title);
     setMeta('twitter:description', description);

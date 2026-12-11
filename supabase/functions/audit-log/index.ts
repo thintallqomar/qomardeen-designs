@@ -1,20 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
-import { z } from "npm:zod@4";
 import { mfaSatisfied } from "../_shared/admin-guard.ts";
-
-const AuditSchema = z.object({
-  event_type: z.enum([
-    "auth.login.success", "auth.logout", "auth.password_reset_requested",
-    "content.created", "content.updated", "content.published",
-    "content.unpublished", "content.deleted", "content.publish_denied",
-    "media.uploaded", "media.deleted", "role.changed",
-  ]),
-  target_table: z.string().trim().max(64).optional(),
-  target_id: z.string().trim().max(128).optional(),
-  outcome: z.enum(["success", "denied", "error"]).default("success"),
-  details: z.record(z.string(), z.unknown()).default({}),
-});
+import { parseAuditEvent } from "../_shared/audit-log-input.ts";
 
 async function hash(value: string) {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
@@ -52,12 +39,12 @@ Deno.serve(async (req) => {
       .limit(1);
     if (roleError || !roles?.length) return json({ error: "Staff access required" }, 403);
 
-    const parsed = AuditSchema.safeParse(await req.json().catch(() => null));
-    if (!parsed.success) return json({ error: "Invalid audit event" }, 400);
+    const parsed = parseAuditEvent(await req.json().catch(() => null));
+    if (!parsed) return json({ error: "Invalid audit event" }, 400);
 
     const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
     const { error } = await admin.from("audit_log").insert({
-      ...parsed.data,
+      ...parsed,
       actor_id: user.id,
       actor_email: user.email ?? null,
       ip_hash: await hash(ip),

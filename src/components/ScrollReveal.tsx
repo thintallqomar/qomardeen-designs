@@ -1,4 +1,4 @@
-import { motion, useInView } from 'framer-motion';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { useRef, ReactNode } from 'react';
 
 interface ScrollRevealProps {
@@ -29,9 +29,14 @@ const ScrollReveal = ({
   once = true,
 }: ScrollRevealProps) => {
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once, margin: '-60px' });
+  // Start the reveal just before the block scrolls into view, so a fast scroll never shows an empty gap.
+  const isInView = useInView(ref, { once, margin: '0px 0px 80px 0px' });
+  const reduce = useReducedMotion();
 
   const { x, y } = directionMap[direction];
+
+  // Visitors who ask for less motion get the content straight away, with no slide-in.
+  if (reduce) return <div ref={ref} className={className}>{children}</div>;
 
   return (
     <motion.div

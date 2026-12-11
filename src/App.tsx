@@ -48,11 +48,20 @@ const ContentDetail = lazy(() => import("./pages/explore/ContentDetail"));
 
 const queryClient = new QueryClient();
 
-const PageLoader = () => (
-  <div className="min-h-screen flex items-center justify-center">
-    <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-  </div>
-);
+// Most pages load in well under half a second, so the spinner only appears if loading takes longer.
+// That way a quick load shows a calm empty background instead of a spinner that flashes and vanishes.
+const PageLoader = () => {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const id = setTimeout(() => setShow(true), 400);
+    return () => clearTimeout(id);
+  }, []);
+  return (
+    <div className="min-h-screen flex items-center justify-center" role="status" aria-label="Loading">
+      {show && <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />}
+    </div>
+  );
+};
 
 // Syncs i18n language with the :lang param
 const LanguageSync = ({ children }: { children: React.ReactNode }) => {
@@ -119,18 +128,21 @@ const ProjectRoute = ({ slug, Legacy }: { slug: string; Legacy: React.ComponentT
     retry: false,
     staleTime: 5 * 60 * 1000,
   });
-  // If the database is slow or unreachable, show the built-in page after 2.5s instead of a spinner.
+  // If the database is slow or unreachable, show the built-in page after 1.2s instead of a spinner.
   const [waitedTooLong, setWaitedTooLong] = useState(false);
   useEffect(() => {
-    const id = setTimeout(() => setWaitedTooLong(true), 2500);
+    const id = setTimeout(() => setWaitedTooLong(true), 1200);
     return () => clearTimeout(id);
   }, []);
   const hidden = useHiddenProjects();
+  // Once a version is on screen it stays, so a late database answer never swaps the page while someone reads it.
+  const shown = useRef<'cms' | 'legacy' | null>(null);
   if (isLoading && !waitedTooLong) return <PageLoader />;
   // Switched off in the admin: show the friendly "not available" page instead of the built-in one.
   if (hidden.has(slug)) return <CaseStudyPage slug={slug} />;
   const live = !!data && data.status === 'published' && data.visibility === 'public';
-  return live ? <CaseStudyPage slug={slug} /> : <Legacy />;
+  if (!shown.current) shown.current = live ? 'cms' : 'legacy';
+  return shown.current === 'cms' ? <CaseStudyPage slug={slug} /> : <Legacy />;
 };
 
 const LocalizedRoutes = () => {

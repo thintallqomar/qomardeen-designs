@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import ImageViewer from '@/components/ImageViewer';
 import { BODY, DISPLAY, W } from './data';
-import { EDGE_GROUPS, type Screen } from './edges';
+import { EDGE_PICKS, EDGE_TOTAL, type Screen } from './edges';
 import { CountUp, EASE, Eyebrow, Phone, fitPhone } from './ui';
 
 /** One exported Figma screen inside the phone, shown whole: short screens sit centred, long ones scroll. */
@@ -26,16 +26,15 @@ const Arrow = ({ dir }: { dir: 'left' | 'right' }) => (
   </svg>
 );
 
-/** The 42 states added to the Figma file, each shown next to the original screen it grew from. */
+/** Six of the 42 states added to the Figma file, each shown next to the original screen it grew from. */
 const EdgeCases = () => {
   const reduce = useReducedMotion();
-  const [g, setG] = useState(0);
   const [i, setI] = useState(0);
   const [viewerOpen, setViewerOpen] = useState(false);
-  const group = EDGE_GROUPS[g];
-  const cur = group.cases[i];
-  const total = EDGE_GROUPS.reduce((s, x) => s + x.cases.length, 0);
-  const pick = (n: number) => setI((n + group.cases.length) % group.cases.length);
+  const cases = EDGE_PICKS;
+  const cur = cases[i];
+  const total = EDGE_TOTAL;
+  const pick = (n: number) => setI((n + cases.length) % cases.length);
 
   const edgeW = fitPhone(330, 48, 300);
   const origW = fitPhone(236, 34, 470);
@@ -54,40 +53,23 @@ const EdgeCases = () => {
             <p className="mt-2 text-xl font-semibold" style={{ fontFamily: DISPLAY }}>screens for when things go wrong</p>
           </div>
           <p className="max-w-xl text-lg leading-relaxed" style={{ color: W.nightMuted }}>
-            The original file covered the happy path well. In December 2026, after the contract, I went back through it for the moments when things go wrong. With Claude, I added {total} error, empty and edge screens, built from the same components. Pick a moment below: on the left is the screen from the original file, on the right is what the app shows when that moment goes wrong.
+            The original file covered the happy path well. In December 2026, after the contract, I went back through it for the moments when things go wrong. With Claude, I added {total} error, empty and edge screens, built from the same components. Here are six of them. On the left is the screen from the original file, on the right is what the app shows when that moment goes wrong.
           </p>
         </div>
 
-        <div role="tablist" aria-label="Groups of edge cases" className="-mx-4 mt-16 flex gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:px-0">
-          {EDGE_GROUPS.map((x, n) => {
-            const on = n === g;
-            return (
-              <button key={x.group} type="button" role="tab" aria-selected={on} onClick={() => { setG(n); setI(0); }}
-                className="flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2"
-                style={{ borderColor: on ? W.mint : W.nightLine, background: on ? W.mint : 'transparent', color: on ? W.night : W.nightText, ['--tw-ring-color' as string]: W.mint }}>
-                {x.group}
-                <span className="tabular-nums" style={{ color: on ? W.night : W.mint, opacity: on ? 0.7 : 1 }}>{x.cases.length}</span>
-              </button>
-            );
-          })}
-        </div>
-        <p className="mt-5 max-w-2xl text-base" style={{ color: W.nightMuted }}>{group.blurb}</p>
-
-        <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+        <div className="mt-16 grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
           {/* The two phones */}
           <div className="lg:order-2">
             <div className="lg:sticky lg:top-24">
               <div className="flex items-end justify-center gap-[5%]">
-                {cur.original && (
-                  <div className="flex flex-col items-center gap-3">
+                <div className="flex flex-col items-center gap-3">
                     <span className="text-[11px] font-semibold uppercase tracking-[0.2em]" style={{ color: W.nightMuted }}>Original screen</span>
                     <AnimatePresence mode="wait" initial={false}>
                       <motion.div key={cur.original.name} initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 0.6 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
                         <Phone width={origW} tone="dark"><RealScreen screen={cur.original} alt={`The original screen before ${cur.title.toLowerCase()}`} /></Phone>
                       </motion.div>
                     </AnimatePresence>
-                  </div>
-                )}
+                </div>
                 <div className="flex flex-col items-center gap-3">
                   <span className="text-[11px] font-semibold uppercase tracking-[0.2em]" style={{ color: W.mint }}>When it goes wrong</span>
                   <AnimatePresence mode="wait" initial={false}>
@@ -102,12 +84,12 @@ const EdgeCases = () => {
               </div>
 
               <div className="mt-8 flex items-center justify-center gap-4">
-                <button type="button" onClick={() => pick(i - 1)} aria-label="Previous edge case"
+                <button type="button" onClick={() => pick(i - 1)} aria-label="Previous moment"
                   className="flex h-11 w-11 items-center justify-center rounded-full border transition-colors hover:bg-white/5 focus:outline-none focus-visible:ring-2" style={{ borderColor: W.nightLine, ['--tw-ring-color' as string]: W.mint }}>
                   <Arrow dir="left" />
                 </button>
-                <span className="min-w-[4.5rem] text-center text-sm tabular-nums" style={{ color: W.nightMuted }} aria-live="polite">{i + 1} of {group.cases.length}</span>
-                <button type="button" onClick={() => pick(i + 1)} aria-label="Next edge case"
+                <span className="min-w-[4.5rem] text-center text-sm tabular-nums" style={{ color: W.nightMuted }} aria-live="polite">{i + 1} of {cases.length}</span>
+                <button type="button" onClick={() => pick(i + 1)} aria-label="Next moment"
                   className="flex h-11 w-11 items-center justify-center rounded-full border transition-colors hover:bg-white/5 focus:outline-none focus-visible:ring-2" style={{ borderColor: W.nightLine, ['--tw-ring-color' as string]: W.mint }}>
                   <Arrow dir="right" />
                 </button>
@@ -115,7 +97,8 @@ const EdgeCases = () => {
 
               {/* On phones the note sits under the screens */}
               <div className="mx-auto mt-6 max-w-md text-center lg:hidden">
-                <p className="text-lg font-semibold" style={{ fontFamily: DISPLAY }}>{cur.title}</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em]" style={{ color: W.mint }}>{cur.group}</p>
+                <p className="mt-1 text-lg font-semibold" style={{ fontFamily: DISPLAY }}>{cur.title}</p>
                 <p className="mt-2 leading-relaxed" style={{ color: W.nightMuted }}>{cur.note}</p>
               </div>
             </div>
@@ -123,7 +106,7 @@ const EdgeCases = () => {
 
           {/* The list of moments */}
           <ol className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:order-1 lg:mx-0 lg:block lg:space-y-1 lg:overflow-visible lg:px-0">
-            {group.cases.map((x, n) => {
+            {cases.map((x, n) => {
               const on = n === i;
               return (
                 <li key={x.edge.name} className="shrink-0">
@@ -132,7 +115,8 @@ const EdgeCases = () => {
                     style={{ background: on ? W.night2 : 'transparent', boxShadow: on ? `inset 3px 0 0 ${W.mint}` : undefined, ['--tw-ring-color' as string]: W.mint }}>
                     <span className="hidden pt-0.5 text-sm font-semibold tabular-nums lg:block" style={{ fontFamily: DISPLAY, color: on ? W.mint : W.nightMuted }}>{String(n + 1).padStart(2, '0')}</span>
                     <span className="min-w-0">
-                      <span className="block whitespace-nowrap text-sm font-semibold lg:whitespace-normal lg:text-base" style={{ fontFamily: DISPLAY, color: on ? W.nightText : W.nightMuted }}>{x.title}</span>
+                      <span className="hidden text-[11px] font-semibold uppercase tracking-[0.18em] lg:block" style={{ color: on ? W.mint : W.nightMuted }}>{x.group}</span>
+                      <span className="block whitespace-nowrap text-sm font-semibold lg:mt-1 lg:whitespace-normal lg:text-lg" style={{ fontFamily: DISPLAY, color: on ? W.nightText : W.nightMuted }}>{x.title}</span>
                       <AnimatePresence initial={false}>
                         {on && (
                           <motion.span key="note" className="hidden overflow-hidden lg:block" initial={reduce ? false : { height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: EASE }}>
@@ -150,7 +134,7 @@ const EdgeCases = () => {
       </div>
 
       <ImageViewer
-        images={group.cases.map(x => ({ src: x.edge.src, alt: `${x.title}: ${x.note}` }))}
+        images={cases.map(x => ({ src: x.edge.src, alt: `${x.title}: ${x.note}` }))}
         currentIndex={i} isOpen={viewerOpen} onClose={() => setViewerOpen(false)} onNavigate={setI}
       />
     </section>

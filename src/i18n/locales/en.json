@@ -220,7 +220,7 @@
     "viewCaseStudy": "View Case Study",
     "clickToView": "Click to view case study",
     "viewProject": "View project",
-    "liveLink": "Live link",
+    "liveLink": "External link",
     "role": "Role:",
     "keyDecisions": "Key Decisions:",
     "ctaTitle": "Interested in Working Together?",
@@ -231,7 +231,7 @@
   },
   "caseStudy": {
     "back": "Back to Projects",
-    "viewLive": "View live link",
+    "viewLive": "View external link",
     "role": "Role",
     "scope": "Scope",
     "platform": "Platform",

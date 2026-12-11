@@ -194,7 +194,7 @@
     "viewCaseStudy": "See Case Study",
     "clickToView": "Click make you see di case study",
     "viewProject": "See project",
-    "liveLink": "Live link",
+    "liveLink": "External link",
     "role": "Role:",
     "keyDecisions": "Main decisions:",
     "ctaTitle": "You wan work together?",
@@ -205,7 +205,7 @@
   },
   "caseStudy": {
     "back": "Go back to Projects",
-    "viewLive": "See live link",
+    "viewLive": "See external link",
     "role": "Role",
     "scope": "Scope",
     "platform": "Platform",

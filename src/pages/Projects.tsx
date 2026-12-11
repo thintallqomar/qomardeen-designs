@@ -32,7 +32,7 @@ const Projects = () => {
   const staticProjects = [
     {
       id: 1,
-      title: "UpTime Asset Management — CMMS Web App",
+      title: "UpTime CMMS",
       context: "CMMS platform for asset tracking & maintenance workflows",
       role: "Product Designer (UI/UX)",
       keyDecisions: "Structured dashboards, clear information hierarchy, scalable SaaS patterns",

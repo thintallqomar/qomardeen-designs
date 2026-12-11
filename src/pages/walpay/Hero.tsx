@@ -134,7 +134,7 @@ const Hero = ({ behanceUrl }: { behanceUrl?: string }) => {
               <motion.div style={{ y: phoneY }}
                 initial={reduce ? false : { opacity: 0, scale: 0.94, rotate: -4 }} animate={{ opacity: 1, scale: 1, rotate: -3 }} transition={{ duration: 1.1, delay: 0.3, ease: EASE }}>
                 <Phone width="var(--hp)" aspect={`780 / ${WALLET.h}`}>
-                  <RealScreen screen={WALLET} alt="The WalPay Wallet screen from the Figma file: total balance, quick actions and a balance for each currency" />
+                  <RealScreen eager screen={WALLET} alt="The WalPay Wallet screen from the Figma file: total balance, quick actions and a balance for each currency" />
                 </Phone>
               </motion.div>
             </div>

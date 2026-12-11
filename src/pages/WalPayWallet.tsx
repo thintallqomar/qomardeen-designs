@@ -10,7 +10,8 @@ import { WALPAY_CASE_STUDY as cs } from '@/content/builtInCaseStudies';
 import Hero from './walpay/Hero';
 import Story from './walpay/Story';
 import Playground from './walpay/Playground';
-import { Brief, Decisions, DesignSystem, Frames, Identity, MyPart, Website, useViewer } from './walpay/Sections';
+import { Brief, Decisions, DesignSystem, Identity, MyPart, Website } from './walpay/Sections';
+import AppMap from './walpay/AppMap';
 import EdgeCases from './walpay/EdgeCases';
 import { BODY, FONT_HREF, W } from './walpay/data';
 import { Eyebrow, H2 } from './walpay/ui';
@@ -21,8 +22,6 @@ import { Eyebrow, H2 } from './walpay/ui';
  * The text for the card, search and the admin import lives in builtInCaseStudies.ts. Every amount on the page is sample data.
  */
 const WalPayWallet = () => {
-  const { viewer, openAt, websiteIndex } = useViewer();
-
   useEffect(() => {
     if (document.querySelector(`link[href="${FONT_HREF}"]`)) return;
     const l = document.createElement('link');
@@ -61,9 +60,9 @@ const WalPayWallet = () => {
             <Decisions />
             <EdgeCases />
             <DesignSystem />
-            <Website onOpen={() => openAt(websiteIndex)} />
+            <Website />
             <MyPart />
-            <Frames onOpen={openAt} />
+            <AppMap />
             <div className="bg-background text-foreground">
               <CaseStudyEnd next={cs.body.next} />
             </div>
@@ -71,7 +70,6 @@ const WalPayWallet = () => {
           <div className="bg-background text-foreground"><Footer /></div>
         </div>
       </PageTransition>
-      {viewer}
     </>
   );
 };

@@ -7,8 +7,9 @@ const files = import.meta.glob('../../assets/walpay/real/*.webp', { eager: true,
 /** Screens are 780 px wide. Most are 1688 tall; full-screen states are 1528 and long screens scroll. */
 const TALL: Record<string, number> = {
   'a-core-01-wallet': 1918, 'f-send-04-send-money-4': 1854, 'f-send-09-send-money-8': 1904, 'g-send-edge-06-send-money-4-rate-changed': 1902,
+  'a-core-02-active-dasboard': 2150,
 };
-const SHORT = new Set(['e-kyc-edge-04-selfie-check-failed', 'g-send-edge-08-send-money-5-pin-locked', 'h-addmoney-05-add-money-card-declined', 'k-everywhere-01-no-internet-connection']);
+const SHORT = new Set(['e-kyc-edge-04-selfie-check-failed', 'g-send-edge-08-send-money-5-pin-locked', 'h-addmoney-05-add-money-card-declined', 'k-everywhere-01-no-internet-connection', 'a-core-08-successful-conversion-modal']);
 
 export type Screen = { src: string; h: number; name: string };
 

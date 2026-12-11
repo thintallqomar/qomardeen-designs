@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import ImageViewer from '@/components/ImageViewer';
 import { WALPAY_CASE_STUDY as cs } from '@/content/builtInCaseStudies';
-import websiteImg from '@/assets/walpay/frame-08.webp';
+import websiteImg from '@/assets/walpay/website-landing.webp';
 import { BODY, DISPLAY, MINT, PURPLE, W, type Code } from './data';
 import { screen } from './edges';
 import RealScreen from './RealScreen';
@@ -208,29 +208,47 @@ export const DesignSystem = () => (
 
 /* ───────── Website ───────── */
 
-export const Website = ({ onOpen }: { onOpen: () => void }) => (
-  <section className="py-24 lg:py-32" style={{ background: W.paper, color: W.title, fontFamily: BODY }}>
-    <div className="container-custom">
-      <div className="grid gap-12 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:items-center">
-        <div>
-          <Eyebrow>The website</Eyebrow>
-          <H2>A calculator up front, the app one tap away.</H2>
-          <p className="mt-6 max-w-md text-lg leading-relaxed" style={{ color: W.body }}>
-            The landing page leads with a live rate calculator, so people see what their family would get before anything else. Its main button sends them to download the app. About and Support pages back it up, in desktop, tablet and phone sizes.
-          </p>
+export const Website = () => {
+  const [open, setOpen] = useState(false);
+  const alt = 'The WalPay landing page: a headline about instant transfers to family and friends, trust badges, and a Calculate your transfer card showing 1 GBP = 1,974 NGN';
+  return (
+    <section aria-labelledby="walpay-website" className="py-24 lg:py-32" style={{ background: W.paper, color: W.title, fontFamily: BODY }}>
+      <div className="container-custom">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:items-center">
+          <div>
+            <Eyebrow>The website</Eyebrow>
+            <H2><span id="walpay-website">A calculator up front, the app one tap away.</span></H2>
+            <p className="mt-6 max-w-md text-lg leading-relaxed" style={{ color: W.body }}>
+              The landing page leads with a live rate calculator, so people see what their family would get before anything else. Its main button sends them to download the app. About and Support pages back it up, in desktop, tablet and phone sizes.
+            </p>
+            <ul className="mt-8 grid max-w-md gap-3 text-sm" style={{ color: W.body }}>
+              {['You send, the rate, and what they get, in one card', 'The fee and the total shown before anyone signs up', 'One main button: download the app'].map(t => (
+                <li key={t} className="flex gap-3"><span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 rounded-full" style={{ background: W.mint }} />{t}</li>
+              ))}
+            </ul>
+          </div>
+          <Rise>
+            <figure>
+              <div className="overflow-hidden rounded-2xl" style={{ background: W.card, boxShadow: `0 0 0 1px ${W.line}, 0 50px 90px -60px rgba(47,27,53,.6)` }}>
+                <div className="flex items-center gap-3 border-b px-4 py-3" style={{ borderColor: W.line }} aria-hidden="true">
+                  <span className="flex gap-1.5">{['#f04438', '#f79009', '#0cca98'].map(c => <span key={c} className="h-2.5 w-2.5 rounded-full" style={{ background: c, opacity: 0.8 }} />)}</span>
+                  <span className="mx-auto rounded-full px-4 py-1 text-xs" style={{ background: W.bg, color: W.muted }}>WalPay landing page</span>
+                  <span className="w-10" />
+                </div>
+                <button type="button" onClick={() => setOpen(true)} className="block w-full cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-inset"
+                  style={{ ['--tw-ring-color' as string]: W.plum }} aria-label="Open the WalPay landing page full screen">
+                  <img src={websiteImg} alt={alt} width={1213} height={1071} loading="lazy" decoding="async" className="block h-auto w-full" />
+                </button>
+              </div>
+              <figcaption className="mt-3 text-sm" style={{ color: W.muted }}>The badges and figures on it are part of the design, not results I measured.</figcaption>
+            </figure>
+          </Rise>
         </div>
-        <Rise>
-          <button type="button" onClick={onOpen} className="block w-full overflow-hidden rounded-3xl text-left cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-4"
-            style={{ boxShadow: `0 0 0 1px ${W.line}, 0 50px 90px -60px rgba(47,27,53,.6)`, ['--tw-ring-color' as string]: W.plum }}
-            aria-label="The WalPay website frame from the case study: open full screen">
-            <img src={websiteImg} alt="The WalPay landing page with a transfer calculator in the hero" loading="lazy" decoding="async" className="block h-auto w-full" />
-          </button>
-          <p className="mt-3 text-sm" style={{ color: W.muted }}>The badges and figures on it are part of the design, not results I measured.</p>
-        </Rise>
       </div>
-    </div>
-  </section>
-);
+      <ImageViewer images={[{ src: websiteImg, alt }]} currentIndex={0} isOpen={open} onClose={() => setOpen(false)} onNavigate={() => {}} />
+    </section>
+  );
+};
 
 /* ───────── My part ───────── */
 
@@ -257,46 +275,3 @@ export const MyPart = () => (
     </div>
   </section>
 );
-
-/* ───────── Original frames ───────── */
-
-export const Frames = ({ onOpen }: { onOpen: (i: number) => void }) => {
-  const frames = cs.body.gallery ?? [];
-  return (
-    <section className="py-24 lg:py-32" style={{ background: W.paper, color: W.title, fontFamily: BODY }}>
-      <div className="container-custom">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div className="max-w-2xl">
-            <Eyebrow>The full file</Eyebrow>
-            <H2>Every frame from the case study.</H2>
-          </div>
-          <p className="max-w-sm" style={{ color: W.muted }}>Tap one to see it full screen. A few still carry the app's first name, KaExchange, in small print.</p>
-        </div>
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {frames.map((f, i) => (
-            <Rise key={f.src} delay={(i % 4) * 0.06}>
-              <button type="button" onClick={() => onOpen(i)} className="group block w-full text-left focus:outline-none" aria-label={`${f.alt}: open full screen`}>
-                <span className="block aspect-[4/3] overflow-hidden rounded-2xl transition-shadow group-focus-visible:ring-2 group-focus-visible:ring-offset-2" style={{ background: '#efeaf0', ['--tw-ring-color' as string]: W.plum }}>
-                  <img src={f.src} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]" />
-                </span>
-                <span className="mt-3 flex items-baseline gap-2 text-sm">
-                  <span className="font-semibold tabular-nums" style={{ color: W.mintText, fontFamily: DISPLAY }}>{String(i + 1).padStart(2, '0')}</span>
-                  <span className="font-medium">{f.label || f.alt}</span>
-                </span>
-              </button>
-            </Rise>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
-
-/** Full-screen viewer for the frames and the website image. */
-export const useViewer = () => {
-  const images = (cs.body.gallery ?? []).map(f => ({ src: f.src, alt: f.alt }));
-  const [open, setOpen] = useState(false);
-  const [index, setIndex] = useState(0);
-  const viewer = <ImageViewer images={images} currentIndex={index} isOpen={open} onClose={() => setOpen(false)} onNavigate={setIndex} />;
-  return { viewer, openAt: (i: number) => { setIndex(i); setOpen(true); }, websiteIndex: Math.max(0, images.findIndex(f => f.src === websiteImg)) };
-};

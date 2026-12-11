@@ -161,7 +161,7 @@ export const MissingStates = () => {
 
         <div className="mt-12 grid gap-px overflow-hidden rounded-3xl sm:grid-cols-2 lg:grid-cols-3" style={{ background: W.nightLine }}>
           {MISSING_STATES.map((g, i) => (
-            <Rise key={g.group} delay={(i % 3) * 0.08} className="h-full">
+            <Rise key={g.group} delay={(i % 3) * 0.08} className={`h-full ${i === MISSING_STATES.length - 1 && MISSING_STATES.length % 3 === 1 ? 'lg:col-span-3' : ''} ${i === MISSING_STATES.length - 1 && MISSING_STATES.length % 2 === 1 ? 'sm:col-span-2' : ''}`}>
               <div className="h-full p-7" style={{ background: W.night2 }}>
                 <p className="flex items-baseline justify-between gap-4">
                   <span className="text-lg font-semibold" style={{ fontFamily: DISPLAY }}>{g.group}</span>

@@ -20,7 +20,7 @@ import { fetchBySlug } from "./lib/cms";
 // Lazy-load non-critical routes
 const Projects = lazy(() => import("./pages/Projects"));
 const About = lazy(() => import("./pages/About"));
-const UptimeProject = lazy(() => import("./pages/UptimeProject"));
+const UptimeProject = lazy(() => import("./pages/UptimeCaseStudy"));
 const WalPayProject = lazy(() => import("./pages/WalPayProject"));
 const FragranceProject = lazy(() => import("./pages/FragranceProject"));
 const WellnessProject = lazy(() => import("./pages/WellnessProject"));
@@ -121,10 +121,11 @@ const PathRewrite = ({ from, to }: { from: string; to: string }) => {
  * (and published) the editable version is shown; until then the original page is used,
  * so nothing breaks.
  */
-const ProjectRoute = ({ slug, Legacy }: { slug: string; Legacy: React.ComponentType }) => {
+const ProjectRoute = ({ slug, Legacy, builtIn = false }: { slug: string; Legacy: React.ComponentType; builtIn?: boolean }) => {
   const { data, isLoading } = useQuery({
     queryKey: ['case-study', slug],
     queryFn: () => fetchBySlug('case_study', slug),
+    enabled: !builtIn,
     retry: false,
     staleTime: 5 * 60 * 1000,
   });
@@ -137,9 +138,11 @@ const ProjectRoute = ({ slug, Legacy }: { slug: string; Legacy: React.ComponentT
   const hidden = useHiddenProjects();
   // Once a version is on screen it stays, so a late database answer never swaps the page while someone reads it.
   const shown = useRef<'cms' | 'legacy' | null>(null);
-  if (isLoading && !waitedTooLong) return <PageLoader />;
+  if (!builtIn && isLoading && !waitedTooLong) return <PageLoader />;
   // Switched off in the admin: show the friendly "not available" page instead of the built-in one.
   if (hidden.has(slug)) return <CaseStudyPage slug={slug} />;
+  // Pages built in code with their own layout (like UpTime's live demo) always show, whatever the admin copy says.
+  if (builtIn) return <Legacy />;
   const live = !!data && data.status === 'published' && data.visibility === 'public';
   if (!shown.current) shown.current = live ? 'cms' : 'legacy';
   return shown.current === 'cms' ? <CaseStudyPage slug={slug} /> : <Legacy />;
@@ -161,7 +164,7 @@ const LocalizedRoutes = () => {
         <Routes>
           <Route index element={<Home />} />
           <Route path="projects" element={<Projects />} />
-          <Route path="projects/uptime" element={<ProjectRoute slug="uptime" Legacy={UptimeProject} />} />
+          <Route path="projects/uptime" element={<ProjectRoute slug="uptime" Legacy={UptimeProject} builtIn />} />
           <Route path="projects/walpay" element={<ProjectRoute slug="walpay" Legacy={WalPayProject} />} />
           <Route path="projects/portfolio" element={<ProjectRoute slug="portfolio" Legacy={PortfolioProject} />} />
           <Route path="projects/fragrance" element={<ProjectRoute slug="fragrance" Legacy={FragranceProject} />} />

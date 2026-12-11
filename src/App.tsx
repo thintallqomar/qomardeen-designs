@@ -24,6 +24,7 @@ const UptimeProject = lazy(() => import("./pages/UptimeProject"));
 const WalPayProject = lazy(() => import("./pages/WalPayProject"));
 const FragranceProject = lazy(() => import("./pages/FragranceProject"));
 const WellnessProject = lazy(() => import("./pages/WellnessProject"));
+const TrakamProject = lazy(() => import("./pages/TrakamProject"));
 const PortfolioProject = lazy(() => import("./pages/PortfolioProject"));
 const CaseStudyPage = lazy(() => import("./pages/CaseStudyPage"));
 const Architecture = lazy(() => import("./pages/Architecture"));
@@ -144,6 +145,7 @@ const LocalizedRoutes = () => {
           <Route path="projects/portfolio" element={<ProjectRoute slug="portfolio" Legacy={PortfolioProject} />} />
           <Route path="projects/fragrance" element={<ProjectRoute slug="fragrance" Legacy={FragranceProject} />} />
           <Route path="projects/wellness" element={<ProjectRoute slug="wellness" Legacy={WellnessProject} />} />
+            <Route path="projects/trakam" element={<ProjectRoute slug="trakam" Legacy={TrakamProject} />} />
           <Route path="projects/:slug" element={<CaseStudyPage />} />
           <Route path="about" element={<About />} />
           <Route path="contact" element={<ContactRedirect />} />

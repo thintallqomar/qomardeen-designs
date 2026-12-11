@@ -35,6 +35,7 @@ const PAGES: { path: string; seo?: string; title?: string; description?: string;
   { path: '/projects/walpay', title: 'WalPay — Fintech UI/UX Case Study by Qomardeen Tijani', description: 'How I designed WalPay, a digital wallet and currency exchange app for cross-border transfers.', changefreq: 'monthly', priority: '0.8' },
   { path: '/projects/uptime', title: 'UpTime CMMS — UI/UX Case Study by Qomardeen Tijani', description: 'How I designed UpTime, a maintenance and equipment tracking web app for asset-heavy teams.', changefreq: 'monthly', priority: '0.8' },
   { path: '/projects/portfolio', title: 'This Portfolio — Case Study by Qomardeen Tijani', description: 'How this portfolio was designed and built: decisions, trade-offs and measured results.', changefreq: 'monthly', priority: '0.7' },
+  { path: '/projects/trakam', title: 'Trakam — Spending Tracker, Designed and Built by Qomardeen Tijani', description: 'Trakam: a spending tracker that turns bank alert emails into records you categorise, tracks a monthly budget and its pace, and counts the cash you take out.', changefreq: 'monthly', priority: '0.7' },
   { path: '/architecture', seo: 'architecture', changefreq: 'monthly', priority: '0.6' },
   { path: '/explore', seo: 'explore', changefreq: 'weekly', priority: '0.7' },
   { path: '/explore/articles', seo: 'articles', changefreq: 'weekly', priority: '0.7' },

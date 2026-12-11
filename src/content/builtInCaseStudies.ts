@@ -1,5 +1,5 @@
 /*
- * The three case studies that started as coded pages: this portfolio, Leafie and Unwind.
+ * The case studies that started as coded pages: this portfolio, Trakam, Leafie and Unwind.
  * Their content lives here once, in the same shape the admin uses, so:
  *  - the built-in pages render through the same CaseStudyView as admin-made case studies, and
  *  - "Import" in the admin can copy them (text, images and videos) without losing anything.
@@ -44,6 +44,15 @@ import wFlowVideo from '@/assets/wellness/flow.mp4';
 import wCheckinVideo from '@/assets/wellness/checkin.mp4';
 import wStepsVideo from '@/assets/wellness/steps.mp4';
 import wProtoVideo from '@/assets/wellness/prototype.mp4';
+
+import tCover from '@/assets/trakam/cover.webp';
+import tCard from '@/assets/trakam/card.webp';
+import tFlow from '@/assets/trakam/flow.webp';
+import tCategorise from '@/assets/trakam/categorise.webp';
+import tBudget from '@/assets/trakam/budget.webp';
+import tCash from '@/assets/trakam/cash.webp';
+import tThemes from '@/assets/trakam/themes.webp';
+import tSystem from '@/assets/trakam/system.webp';
 
 export interface BuiltInCaseStudy {
   slug: string;
@@ -374,4 +383,182 @@ export const UNWIND_CASE_STUDY: BuiltInCaseStudy = {
   },
 };
 
-export const BUILT_IN_CASE_STUDIES = [PORTFOLIO_CASE_STUDY, LEAFIE_CASE_STUDY, UNWIND_CASE_STUDY];
+
+/* ───────────────────────── Trakam ───────────────────────── */
+// Screens and figures come from the Trakam Figma file (Light and Dark pages, design system frame).
+// What the app does, how it was built and what was learned are in Qomardeen's own words (Dec 2026).
+// Everything works in the live app except choosing the cash reminder interval. Counts in "By the numbers" come from the file.
+const TRAKAM_LIVE = 'https://spending-tracker-web.onrender.com/';
+const trakamFrames = [
+  { src: tCover, alt: 'Trakam, a spending tracker: the Home screen in dark mode showing ₦118,260 left to spend, next to the Budgets screen in light mode', label: 'Cover' },
+  { src: tFlow, alt: 'Four screens in order: a notification that 2 payments need a category, choosing a category, the budget pace bar, and setting up cash tracking', label: 'From alert to answer' },
+  { src: tCategorise, alt: 'The Activity list with a payment marked Needs a category, the category picker, and the payment detail that says changing the category never changes your total', label: 'Needs a category?' },
+  { src: tBudget, alt: 'Home with the amount left and the daily average, Budgets with a 20-cell pace bar and a ringed cell, and Insights with a day-by-day colour strip', label: 'Where will the month end?' },
+  { src: tCash, alt: 'The cash intro, cash setup showing ₦30,000 taken out, ₦7,500 counted later and ₦22,500 worked out as spent, and the cash screen asking how much is left now', label: 'Your cash counts too' },
+  { src: tThemes, alt: 'Home and Budgets screens side by side in light mode and dark mode', label: 'Light and dark' },
+  { src: tSystem, alt: 'The design system: ten category colours in light and dark, status colours, Plus Jakarta Sans type, and counts of tokens and screens', label: 'A colour for every category' },
+];
+
+export const TRAKAM_CASE_STUDY: BuiltInCaseStudy = {
+  slug: 'trakam',
+  title: 'Trakam',
+  lead: 'A spending tracker for card and cash: what is left this month, how fast it is going, and where every naira went.',
+  excerpt: 'Card and cash spending in one record, with a monthly pace you can read at a glance',
+  tags: ['Product Design', 'Fintech', 'Design System'],
+  seoTitle: 'Trakam — Spending Tracker, Designed and Built by Qomardeen Tijani',
+  seoDescription: 'Trakam: a spending tracker that turns bank alert emails into records you categorise, tracks a monthly budget and its pace, and counts the cash you take out.',
+  card: tCard,
+  cardAlt: 'Trakam, a spending tracker: the Home screen in dark mode and the Budgets screen in light mode',
+  body: {
+    kind: 'full',
+    badge: 'Designed & built',
+    cardTitle: 'Trakam — Spending Tracker',
+    cardNote: 'Payments wait for a category, a 20-cell pace bar, cash counted when reminded',
+    role: 'Designer & builder (solo)',
+    platform: 'Web app for phones, light and dark',
+    facts: [
+      { labelKey: 'role', label: 'Role', value: 'Designer & builder (solo)' },
+      { labelKey: 'platform', label: 'Platform', value: 'Web app for phones, light and dark' },
+      { label: 'Designed in', value: 'Figma and Claude Design' },
+      { label: 'Built with', value: 'Claude Code · Supabase, Render, Resend' },
+    ],
+    behanceUrl: TRAKAM_LIVE,
+    liveLabel: 'Open the live app',
+    sections: [
+      {
+        subtitle: 'The problem',
+        title: 'Card spending lands in your inbox. Cash leaves no trace.',
+        description:
+          'It started with my own spending and what friends told me about theirs. Debit alerts arrive as emails, one at a time, and cash leaves no record at all. Trakam puts both in one place, with one colour for each category.',
+        image: tFlow,
+        imageAlt: trakamFrames[1].alt,
+      },
+      {
+        subtitle: 'Sorting',
+        title: 'A payment comes in, the app asks once',
+        description:
+          'Trakam reads debit alerts from your connected email and prompts you to categorise each payment. Until you do, it shows as "Needs a category". Changing the category never changes your total.',
+        image: tCategorise,
+        imageAlt: trakamFrames[2].alt,
+      },
+      {
+        subtitle: 'Pace',
+        title: 'Where will the month end?',
+        description:
+          'Set a monthly budget and Trakam adds up toward it, shows your daily average, and projects what you will have spent by the end of the month at your current rate. A 20-cell bar, 5% each, rings where a steady month would be today.',
+        image: tBudget,
+        imageAlt: trakamFrames[3].alt,
+      },
+    ],
+    gallery: trakamFrames,
+    framesBlurb: 'Every image is made from screens in the Figma file. Tap one to view it full screen.',
+    blocks: [
+      {
+        type: 'feature',
+        title: 'Your cash counts too',
+        intro: 'Log a cash withdrawal, and Trakam sends a reminder to your phone asking how much is left and what you spent it on. Choosing how often it asks is designed, and not built yet.',
+        items: [
+          { title: 'You count, it does the maths', body: 'Take out ₦30,000, count ₦7,500 later, and ₦22,500 is recorded as spent.' },
+          { title: 'A withdrawal is not spending', body: 'Only the cash that is gone counts toward your budget.' },
+          { title: 'Nothing is assumed', body: 'Miss a count and your balance stays as it was. Cash is marked as reported by you.' },
+        ],
+        image: tCash,
+        imageAlt: trakamFrames[4].alt,
+        zoomImage: tCash,
+        caption: 'Cash setup and the cash screen. Tap to see it full size.',
+      },
+      {
+        type: 'steps', tone: 'muted',
+        title: 'How I built it: design first, then a working app',
+        intro: 'Everything in this case study works in the live app, except choosing the cash reminder interval.',
+        items: [
+          { title: 'Research', body: 'ChatGPT helped me understand the market and the people Trakam is for.' },
+          { title: 'Design', body: 'Frames, logo and onboarding, made in Claude Design and Figma side by side.' },
+          { title: 'Build', body: 'Claude Code built the frontend and backend, hosted on Render and Supabase.' },
+          { title: 'Email and testing', body: 'Resend sends the email. Testing every change kept the build moving.' },
+        ],
+        columns: [
+          {
+            title: 'What I did',
+            items: [
+              'Started from my own spending and talks with friends',
+              'Designed the screens, logo and onboarding',
+              'Directed the build and tested it as it grew',
+            ],
+          },
+          {
+            title: 'What the tools did',
+            items: [
+              'ChatGPT: market and user research',
+              'Claude Design and Figma: frames, logo and onboarding',
+              'Claude Code: frontend and backend; Render, Supabase and Resend run them',
+            ],
+          },
+        ],
+      },
+      {
+        type: 'list', numbered: true, asideLabel: 'Trade-off',
+        title: 'Key decisions',
+        intro: 'What the design does, and what it costs.',
+        items: [
+          {
+            title: 'Ask, never guess, the category',
+            body: 'A new payment waits as "Needs a category" until you pick one, so every total is one you agreed with.',
+            aside: 'One tap of work for every payment.',
+          },
+          {
+            title: 'No bank login',
+            body: 'Card spending comes from the alert emails your bank already sends, and anything read from a receipt waits for you to check it.',
+            aside: 'It only sees banks that send email alerts.',
+          },
+          {
+            title: 'Cash spending is worked out, not typed in',
+            body: 'You report what is left; the app subtracts. A withdrawal on its own is never counted as spending.',
+            aside: 'Cash figures are only as good as your counts, so the app labels them "reported by you".',
+          },
+          {
+            title: 'A pace bar instead of a chart',
+            body: 'Twenty cells of 5% each, with a ring where a steady month would be today. Ahead of the ring means slow down.',
+            aside: 'It reads in 5% steps, not exact amounts. The figures sit right under it.',
+          },
+          {
+            title: 'Category colours are for data only',
+            body: 'Each category has its own colour in charts and lists, but never on a button, so colour always means a category.',
+            aside: 'Ten category colours to keep distinct in both light and dark.',
+          },
+        ],
+      },
+      {
+        type: 'stats', tone: 'muted',
+        title: 'By the numbers',
+        intro: 'Counted in the Figma file.',
+        items: [
+          { value: 41, suffix: '', label: 'screens, each in light and dark' },
+          { value: 44, suffix: '', label: 'colour tokens per theme, with the same names in both' },
+          { value: 12, suffix: '', label: 'category colours, used for data only' },
+          { value: 2, suffix: '', label: 'themes, switched without redesigning a screen' },
+        ],
+      },
+      {
+        type: 'bullets', placement: 'afterFrames',
+        title: 'What I learned',
+        items: [
+          'Shipping a working product is a different game from design alone: there are many moving parts.',
+          'I now understand how a backend works: email forwarding, API hosting on Render, and webhooks.',
+          'Testing is what lets you keep building without breaking what already works.',
+          'Past a working version, full production needs a team.',
+        ],
+      },
+      {
+        type: 'bullets', placement: 'afterFrames',
+        title: "What's next",
+        items: [
+          'Build the setting that lets you choose how often the cash reminder asks.',
+        ],
+      },
+    ],
+    next: { title: 'UpTime CMMS', route: '/projects/uptime', blurb: 'Asset management with complex maintenance workflows and dashboards.' },
+  },
+};
+
+export const BUILT_IN_CASE_STUDIES = [PORTFOLIO_CASE_STUDY, TRAKAM_CASE_STUDY, LEAFIE_CASE_STUDY, UNWIND_CASE_STUDY];

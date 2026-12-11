@@ -1,3 +1,4 @@
+import type { KeyboardEvent } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import RollingNumber from '@/components/RollingNumber';
@@ -19,6 +20,7 @@ import walpayCover from '@/assets/walpay/frame-01.webp';
 import portfolioCover from '@/assets/portfolio/card.webp';
 import fragranceCover from '@/assets/fragrance/card.webp';
 import wellnessCover from '@/assets/wellness/card.webp';
+import trakamCover from '@/assets/trakam/card.webp';
 
 const ease = [0.25, 0.1, 0.25, 1] as const;
 
@@ -82,6 +84,24 @@ const Projects = () => {
       kind: 'full' as const,
       slug: 'portfolio',
       route: '/projects/portfolio'
+    },
+    {
+      id: 6,
+      title: "Trakam — Spending Tracker",
+      context: "Card and cash spending in one record, with a monthly pace you can read at a glance",
+      role: "Designer & builder (solo)",
+      keyDecisions: "Payments wait for a category, a 20-cell pace bar, cash counted when reminded",
+      thumbnail: trakamCover,
+      liveUrl: "https://spending-tracker-web.onrender.com/",
+      technologies: ["Product Design", "Fintech", "Design System"],
+      category: "Designed & Built",
+      status: "completed",
+      featured: true,
+      isLive: true,
+      hasPage: true,
+      kind: 'full' as const,
+      slug: 'trakam',
+      route: '/projects/trakam'
     },
     {
       id: 4,
@@ -271,7 +291,13 @@ const Projects = () => {
                               className="h-full"
                             >
                               <Card
-                                className={`group hover:shadow-elegant transition-all duration-300 overflow-hidden h-full flex flex-col ${project.hasPage ? 'cursor-pointer' : ''}`}
+                                className={`group hover:shadow-elegant transition-all duration-300 overflow-hidden h-full flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${project.hasPage ? 'cursor-pointer' : ''}`}
+                                {...(project.hasPage ? {
+                                  role: 'link',
+                                  tabIndex: 0,
+                                  'aria-label': `${project.title}: ${t('projects.viewCaseStudy')}`,
+                                  onKeyDown: (e: KeyboardEvent) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); handleCardClick(project); } },
+                                } : {})}
                                 onClick={() => handleCardClick(project)}
                               >
                                 <div className="aspect-[16/10] bg-muted relative overflow-hidden">

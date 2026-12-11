@@ -68,6 +68,14 @@ export const KNOWLEDGE = `
 - Mobile-first: thumb-friendly screens; the send-money flow was simplified (from 8 steps to 3) with real-time rate visibility and instant confirmation. Screens include onboarding, send money and wallet transactions, profile and settings, and a KYC verification flow.
 - Do not quote outcome percentages for WalPay; none were measured.
 
+# Case study: Trakam, a spending tracker (/projects/trakam)
+- What: Trakam, a spending tracker for card and cash, a web app for phones in light and dark. Started from Qomardeen's own spending and conversations with friends. A live version is linked on the page; everything works except the setting to choose how often the cash reminder asks.
+- How it was made: ChatGPT for research on the market and intended users; frames, logo and onboarding designed in Claude Design and Figma side by side; Claude Code built the frontend and backend, hosted on Render and Supabase; Resend sends the email. Qomardeen designed it, directed the build and tested it.
+- What Qomardeen learned: shipping a working product is a different game from design alone, with many moving parts; how backends work (email forwarding, API hosting on Render, webhooks); that lots of testing is what lets you keep building; and that full production needs a team.
+- What it does, in Qomardeen's words: it tracks spending through debit alerts from a connected email and prompts the user to categorise each payment once it detects such an email; the user sets a monthly budget, and it adds up toward it, shows the average spending and projects how much will have been spent by the end of the month at the current rate; the user logs a cash withdrawal, and it sends a reminder to the phone asking how much is left and what it was spent on (choosing the interval is designed but not built yet).
+- Decisions visible in the design: new payments wait as "Needs a category" and changing a category never changes the total; no bank login, and anything read from a receipt waits to be checked; a withdrawal is never counted as spending, and cash is marked as reported by the user; a 20-cell budget bar (5% each) with a ring where a steady month would be today; category colours are for data only, never on a control.
+- From the Figma file: 41 screens, each in light and dark; 44 colour tokens per theme with the same names in both; Plus Jakarta Sans for all text. No research, user numbers or results are claimed, so never invent any.
+
 # Other project: Leafie, a fragrance shopping app (/projects/fragrance)
 - What: Leafie (working name), a four-screen mobile shopping flow for a fragrance store, designed by Qomardeen in Figma: home/product listing, product page, checkout, payment success.
 - Listed under "Other projects", not the full case studies. A design exercise: no research, users or results to report, so never claim any.
@@ -105,6 +113,6 @@ export const KNOWLEDGE = `
 - Division of labour: Qomardeen sets the direction, chooses the visual rules, spots problems in use and decides what ships. Claude writes most of the code, translates copy, audits security and tests every change.
 
 # Site map (for navigation)
-- / Home · /projects All projects (tabs: Full case studies, Other projects, All projects) · /projects/uptime · /projects/walpay · /projects/portfolio · /projects/fragrance · /projects/wellness
+- / Home · /projects All projects (tabs: Full case studies, Other projects, All projects) · /projects/uptime · /projects/walpay · /projects/portfolio · /projects/trakam · /projects/fragrance · /projects/wellness
 - /hire Hire (availability, direct contact with copy buttons, a Book a call pop-up, ways to work: full-time / freelance / contract, a 3-step process, FAQ) · /hire#contact contact form and direct contact · /about About · /explore Explore hub · /explore/articles Articles · /explore/thinking Thinking · /explore/architecture Architecture
 `;

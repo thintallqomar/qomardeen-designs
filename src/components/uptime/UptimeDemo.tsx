@@ -12,8 +12,8 @@ import {
  * core idea: work never waits for signal. Turn the signal off, keep working, and every
  * change waits on the device until the signal comes back.
  *
- * The demo is always drawn in UpTime's own light brand (indigo, orange, Roboto),
- * like a product screenshot, whatever theme the portfolio is in.
+ * The demo is drawn in the 2026 UpTime redesign (brand blue, Inter, signal colours),
+ * always light like a product screenshot, whatever theme the portfolio is in.
  */
 
 export type DemoScreen = 'dashboard' | 'equipment' | 'task' | 'settings';
@@ -22,8 +22,9 @@ export type DemoGo = { screen?: DemoScreen; role?: DemoRole; offline?: boolean }
 export type DemoHandle = { go: (cmd: DemoGo) => void };
 export type TourState = { wentOffline: boolean; workedOffline: boolean; synced: boolean };
 
-const INDIGO = '#4F46E5';
-const ORANGE = '#FF6900';
+const BLUE = '#0653C9';
+const GREEN = '#12B76A';
+const AMBER = '#F79009';
 
 type Level = 'critical' | 'high' | 'medium';
 type Issue = { id: string; title: string; owner: string; place: string; due: string; level: Level; resolved: boolean; notify?: string };
@@ -89,19 +90,6 @@ const OTHER_NAV = ['Employee register', 'Inventory', 'Reports', 'Requisitions', 
 
 const clock = () => new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 
-/** Load Roboto (UpTime's typeface) once, only on this page. */
-const useRoboto = () => {
-  useEffect(() => {
-    const id = 'uptime-roboto';
-    if (document.getElementById(id)) return;
-    const link = document.createElement('link');
-    link.id = id;
-    link.rel = 'stylesheet';
-    link.href = 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap';
-    document.head.appendChild(link);
-  }, []);
-};
-
 const Chip = ({ label, color, bg }: { label: string; color: string; bg: string }) => (
   <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium whitespace-nowrap" style={{ color, background: bg }}>{label}</span>
 );
@@ -113,14 +101,13 @@ const Pending = () => (
 );
 
 const Logo = () => (
-  <span className="inline-flex flex-col leading-none" aria-label="UpTime">
-    <span className="text-[19px] font-bold tracking-tight text-slate-900" aria-hidden="true">Up<span style={{ color: INDIGO }}>Time</span></span>
-    <svg viewBox="0 0 60 8" className="-mt-0.5 ml-2 h-2 w-9" aria-hidden="true"><path d="M2 2 Q30 10 58 2" fill="none" stroke={ORANGE} strokeWidth="2.5" strokeLinecap="round" /></svg>
+  <span className="inline-flex items-center gap-2 leading-none" aria-label="UpTime">
+    <span className="grid h-6 w-6 place-items-center rounded-md text-[13px] font-bold text-white" style={{ background: BLUE }} aria-hidden="true">U</span>
+    <span className="text-[17px] font-bold tracking-tight text-slate-900" aria-hidden="true">UpTime</span>
   </span>
 );
 
 const UptimeDemo = forwardRef<DemoHandle, { onTour?: (t: TourState) => void }>(({ onTour }, ref) => {
-  useRoboto();
   const reduce = useReducedMotion();
   const [screen, setScreen] = useState<DemoScreen>('dashboard');
   const [role, setRole] = useState<DemoRole>('manager');
@@ -244,7 +231,7 @@ const UptimeDemo = forwardRef<DemoHandle, { onTour?: (t: TourState) => void }>((
   const countOf = (s: EquipStatus) => EQUIPMENT.filter(e => e.status === s).length;
 
   const btn = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5] focus-visible:ring-offset-1';
-  const card = 'rounded-xl border border-slate-200 bg-white';
+  const card = 'rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)]';
 
   // ---------- screens ----------
   const Dashboard = (
@@ -254,7 +241,7 @@ const UptimeDemo = forwardRef<DemoHandle, { onTour?: (t: TourState) => void }>((
           <h3 className="text-[22px] font-bold text-slate-900 leading-tight">{role === 'manager' ? 'Team dashboard' : 'Good morning, Mike'}</h3>
           <p className="text-sm text-slate-500">{role === 'manager' ? 'Team performance, assignments and critical issues' : 'Your jobs for today, even with no signal'}</p>
         </div>
-        <div role="group" aria-label="View the dashboard as" className="inline-flex rounded-lg bg-[#F9E9E9] p-1 text-[13px]">
+        <div role="group" aria-label="View the dashboard as" className="inline-flex rounded-lg bg-slate-100 p-1 text-[13px]">
           {(['manager', 'technician'] as DemoRole[]).map(r => (
             <button
               key={r}
@@ -273,19 +260,19 @@ const UptimeDemo = forwardRef<DemoHandle, { onTour?: (t: TourState) => void }>((
         <>
           <div className="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3">
             <div className={`${card} p-3.5`}>
-              <div className="flex items-start justify-between"><span className="text-[13px] font-medium text-slate-700">Team members</span><span className="text-2xl font-bold" style={{ color: '#65A30D' }}>20</span></div>
+              <div className="flex items-start justify-between"><span className="text-[13px] font-medium text-slate-700">Team members</span><span className="text-2xl font-bold tracking-tight">20</span></div>
               <p className="mt-2 text-xs text-slate-500">18 active, 2 on leave</p>
-              <Users className="mt-2 h-4 w-4 ml-auto" style={{ color: INDIGO }} aria-hidden="true" />
+              <Users className="mt-2 h-4 w-4 ml-auto" style={{ color: BLUE }} aria-hidden="true" />
             </div>
             <div className={`${card} p-3.5`}>
-              <div className="flex items-start justify-between"><span className="text-[13px] font-medium text-slate-700">Efficiency</span><span className="text-2xl font-bold" style={{ color: ORANGE }}>67%</span></div>
-              <div className="mt-3 h-1.5 rounded-full bg-slate-100"><div className="h-full rounded-full" style={{ width: '67%', background: ORANGE }} /></div>
+              <div className="flex items-start justify-between"><span className="text-[13px] font-medium text-slate-700">Efficiency</span><span className="text-2xl font-bold tracking-tight">67%</span></div>
+              <div className="mt-3 h-1.5 rounded-full bg-slate-100"><div className="h-full rounded-full" style={{ width: '67%', background: BLUE }} /></div>
               <Zap className="mt-2.5 h-4 w-4 ml-auto text-amber-500" aria-hidden="true" />
             </div>
             <div className={`${card} p-3.5`}>
-              <div className="flex items-start justify-between"><span className="text-[13px] font-medium text-slate-700">Tasks today</span><span className="text-2xl font-bold" style={{ color: ORANGE }}>27</span></div>
+              <div className="flex items-start justify-between"><span className="text-[13px] font-medium text-slate-700">Tasks today</span><span className="text-2xl font-bold tracking-tight">27</span></div>
               <p className="mt-2 text-xs text-slate-500">20 done, 7 overdue</p>
-              <CalendarDays className="mt-2 h-4 w-4 ml-auto" style={{ color: INDIGO }} aria-hidden="true" />
+              <CalendarDays className="mt-2 h-4 w-4 ml-auto" style={{ color: BLUE }} aria-hidden="true" />
             </div>
             <div className={`${card} p-3.5`}>
               <div className="flex items-start justify-between"><span className="text-[13px] font-medium text-slate-700">Critical issues</span><span className="text-2xl font-bold text-red-600">{open}</span></div>
@@ -313,7 +300,7 @@ const UptimeDemo = forwardRef<DemoHandle, { onTour?: (t: TourState) => void }>((
                     {i.resolved ? <Chip label="Resolved" color="#15803D" bg="#DCFCE7" /> : (
                       <>
                         <Chip {...LEVEL[i.level]} />
-                        <button type="button" onClick={() => resolveIssue(i)} className={`rounded-md px-3 py-1 text-xs font-medium text-white hover:opacity-90 ${btn}`} style={{ background: INDIGO }}>
+                        <button type="button" onClick={() => resolveIssue(i)} className={`rounded-md px-3 py-1 text-xs font-medium text-white hover:opacity-90 ${btn}`} style={{ background: BLUE }}>
                           Resolve<span className="sr-only">: {i.title}</span>
                         </button>
                       </>
@@ -328,7 +315,7 @@ const UptimeDemo = forwardRef<DemoHandle, { onTour?: (t: TourState) => void }>((
         <div className="mt-5 space-y-3">
           <button type="button" onClick={() => { setScreen('task'); setTab('checklist'); }} className={`${card} w-full p-4 text-left hover:border-[#4F46E5] transition-colors ${btn}`}>
             <div className="flex items-center gap-3">
-              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg" style={{ background: '#EEF0FF', color: INDIGO }}><Wrench className="h-5 w-5" aria-hidden="true" /></div>
+              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg" style={{ background: '#EEF4FF', color: BLUE }}><Wrench className="h-5 w-5" aria-hidden="true" /></div>
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium text-slate-900">Oil change and filter replacement</p>
                 <p className="text-xs text-slate-500">Gas Compressor Unit #1, Field Station Alpha</p>
@@ -336,7 +323,7 @@ const UptimeDemo = forwardRef<DemoHandle, { onTour?: (t: TourState) => void }>((
               <ChevronRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
             </div>
             <div className="mt-3 flex items-center gap-3">
-              <div className="h-1.5 flex-1 rounded-full bg-slate-100"><div className="h-full rounded-full transition-all" style={{ width: `${progress}%`, background: ORANGE }} /></div>
+              <div className="h-1.5 flex-1 rounded-full bg-slate-100"><div className="h-full rounded-full transition-all" style={{ width: `${progress}%`, background: GREEN }} /></div>
               <span className="text-xs text-slate-600">{taskDone ? 'Completed' : `${progress}% done`}</span>
             </div>
           </button>
@@ -350,7 +337,7 @@ const UptimeDemo = forwardRef<DemoHandle, { onTour?: (t: TourState) => void }>((
               <span className="text-xs text-slate-500">{j.d}</span>
             </div>
           ))}
-          <p className="flex items-start gap-2 rounded-xl bg-[#F2F7FF] p-3 text-xs text-slate-600"><CloudOff className="mt-0.5 h-4 w-4 shrink-0" style={{ color: INDIGO }} aria-hidden="true" /> Everything you do here is saved on this device first, so a dead signal never loses a job.</p>
+          <p className="flex items-start gap-2 rounded-xl bg-[#EEF4FF] p-3 text-xs text-slate-600"><CloudOff className="mt-0.5 h-4 w-4 shrink-0" style={{ color: BLUE }} aria-hidden="true" /> Everything you do here is saved on this device first, so a dead signal never loses a job.</p>
         </div>
       )}
     </div>
@@ -386,10 +373,10 @@ const UptimeDemo = forwardRef<DemoHandle, { onTour?: (t: TourState) => void }>((
                 </div>
               </div>
               <div className="mt-3 flex items-center justify-between text-xs text-slate-500"><span>Condition</span><span className="font-medium text-slate-700">{e.condition}%</span></div>
-              <div className="mt-1 h-1.5 rounded-full bg-slate-100"><div className="h-full rounded-full" style={{ width: `${e.condition}%`, background: e.condition > 80 ? '#65A30D' : e.condition > 60 ? ORANGE : '#DC2626' }} /></div>
+              <div className="mt-1 h-1.5 rounded-full bg-slate-100"><div className="h-full rounded-full" style={{ width: `${e.condition}%`, background: e.condition > 80 ? GREEN : e.condition > 60 ? AMBER : '#F04438' }} /></div>
               <div className="mt-3 flex items-center justify-between gap-2">
                 <Chip {...STATUS[e.status]} />
-                {e.task && <span className="inline-flex items-center gap-1 text-xs font-medium" style={{ color: INDIGO }}>1 open task <ChevronRight className="h-3 w-3" aria-hidden="true" /></span>}
+                {e.task && <span className="inline-flex items-center gap-1 text-xs font-medium" style={{ color: BLUE }}>1 open task <ChevronRight className="h-3 w-3" aria-hidden="true" /></span>}
               </div>
             </>
           );
@@ -426,7 +413,7 @@ const UptimeDemo = forwardRef<DemoHandle, { onTour?: (t: TourState) => void }>((
           onClick={completeTask}
           disabled={taskDone || doneSteps < steps.length}
           className={`rounded-lg px-3.5 py-2 text-sm font-medium text-white transition-opacity disabled:opacity-40 disabled:cursor-not-allowed ${btn}`}
-          style={{ background: INDIGO }}
+          style={{ background: BLUE }}
         >
           {taskDone ? 'Task completed' : 'Complete task'}
         </button>
@@ -444,7 +431,7 @@ const UptimeDemo = forwardRef<DemoHandle, { onTour?: (t: TourState) => void }>((
         ))}
       </dl>
 
-      <div role="tablist" aria-label="Task sections" className="mt-4 grid grid-cols-3 rounded-lg bg-[#F9E9E9] p-1 text-[13px]">
+      <div role="tablist" aria-label="Task sections" className="mt-4 grid grid-cols-3 rounded-lg bg-slate-100 p-1 text-[13px]">
         {(['checklist', 'photos', 'history'] as const).map(k => (
           <button
             key={k}
@@ -474,7 +461,7 @@ const UptimeDemo = forwardRef<DemoHandle, { onTour?: (t: TourState) => void }>((
                   onClick={() => toggleStep(s)}
                   className={`flex w-full items-center gap-3 rounded-md px-2 py-2.5 text-left text-sm hover:bg-slate-50 disabled:hover:bg-transparent ${btn}`}
                 >
-                  <span className={`grid h-5 w-5 shrink-0 place-items-center rounded border transition-colors ${s.done ? 'border-transparent text-white' : 'border-slate-300 bg-white'}`} style={s.done ? { background: INDIGO } : undefined} aria-hidden="true">
+                  <span className={`grid h-5 w-5 shrink-0 place-items-center rounded border transition-colors ${s.done ? 'border-transparent text-white' : 'border-slate-300 bg-white'}`} style={s.done ? { background: BLUE } : undefined} aria-hidden="true">
                     {s.done && <Check className="h-3.5 w-3.5" />}
                   </span>
                   <span className={`flex-1 ${s.done ? 'text-slate-500' : 'text-slate-900'}`}>{s.label}</span>
@@ -495,7 +482,7 @@ const UptimeDemo = forwardRef<DemoHandle, { onTour?: (t: TourState) => void }>((
                   {pendingIds.has(`photo-${n}`) && <CloudOff className="absolute right-1 top-1 h-3.5 w-3.5 text-amber-300" aria-label="Waiting to sync" />}
                 </div>
               ))}
-              <button type="button" onClick={addPhoto} className={`grid aspect-square place-items-center rounded-lg border-2 border-dashed border-slate-300 text-slate-500 hover:border-[#4F46E5] hover:text-[#4F46E5] ${btn}`}>
+              <button type="button" onClick={addPhoto} className={`grid aspect-square place-items-center rounded-lg border-2 border-dashed border-slate-300 text-slate-500 hover:border-[#0653C9] hover:text-[#0653C9] ${btn}`}>
                 <span className="flex flex-col items-center gap-1 text-xs"><Camera className="h-5 w-5" aria-hidden="true" />Add photo</span>
               </button>
             </div>
@@ -526,7 +513,7 @@ const UptimeDemo = forwardRef<DemoHandle, { onTour?: (t: TourState) => void }>((
         {INTEGRATIONS.map(({ key, name, text, Icon }) => (
           <li key={key} className={`${card} p-4`}>
             <div className="flex items-start gap-3">
-              <div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg" style={{ background: '#EEF0FF', color: INDIGO }}><Icon className="h-[18px] w-[18px]" aria-hidden="true" /></div>
+              <div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg" style={{ background: '#EEF4FF', color: BLUE }}><Icon className="h-[18px] w-[18px]" aria-hidden="true" /></div>
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium text-slate-900">{name}</p>
                 <p className="mt-0.5 text-xs text-slate-500">{text}</p>
@@ -537,7 +524,7 @@ const UptimeDemo = forwardRef<DemoHandle, { onTour?: (t: TourState) => void }>((
                 {links[key] ? <Chip label="Connected" color="#15803D" bg="#DCFCE7" /> : <Chip label="Not connected" color="#B91C1C" bg="#FEE2E2" />}
                 {pendingIds.has(`link-${key}`) && <Pending />}
               </span>
-              <button type="button" onClick={() => toggleLink(key)} className={`rounded-md border px-3 py-1 text-xs font-medium transition-colors ${btn} ${links[key] ? 'border-slate-200 text-slate-700 hover:border-slate-300' : 'border-transparent text-white'}`} style={links[key] ? undefined : { background: INDIGO }}>
+              <button type="button" onClick={() => toggleLink(key)} className={`rounded-md border px-3 py-1 text-xs font-medium transition-colors ${btn} ${links[key] ? 'border-slate-200 text-slate-700 hover:border-slate-300' : 'border-transparent text-white'}`} style={links[key] ? undefined : { background: BLUE }}>
                 {links[key] ? 'Disconnect' : 'Connect'}<span className="sr-only"> {name}</span>
               </button>
             </div>
@@ -552,8 +539,8 @@ const UptimeDemo = forwardRef<DemoHandle, { onTour?: (t: TourState) => void }>((
 
   return (
     <div
-      className="relative overflow-hidden rounded-[22px] border border-border bg-[#FBF9F9] text-slate-900 shadow-[0_30px_80px_-30px_rgba(15,23,42,0.45)]"
-      style={{ fontFamily: "Roboto, 'Inter', system-ui, sans-serif" }}
+      className="relative overflow-hidden rounded-[22px] border border-border bg-[#F7F9FC] text-slate-900 shadow-[0_30px_80px_-30px_rgba(15,23,42,0.45)]"
+      style={{ fontFamily: "'Inter', system-ui, sans-serif" }}
     >
       {/* Window bar */}
       <div className="hidden md:flex items-center gap-2 border-b border-slate-200 bg-slate-100 px-4 py-2.5">
@@ -607,7 +594,7 @@ const UptimeDemo = forwardRef<DemoHandle, { onTour?: (t: TourState) => void }>((
               aria-current={screen === key ? 'page' : undefined}
               onClick={() => { setScreen(key); if (key === 'task') setTab('checklist'); }}
               className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors ${btn} ${screen === key ? 'text-white' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'}`}
-              style={screen === key ? { background: INDIGO } : undefined}
+              style={screen === key ? { background: BLUE } : undefined}
             >
               <Icon className="h-4 w-4" aria-hidden="true" /> {label}
               {key === 'dashboard' && open > 0 && screen !== key && <span className="ml-auto rounded-full bg-red-100 px-1.5 text-[10px] text-red-700">{open}</span>}
@@ -633,7 +620,7 @@ const UptimeDemo = forwardRef<DemoHandle, { onTour?: (t: TourState) => void }>((
             aria-current={screen === key ? 'page' : undefined}
             onClick={() => { setScreen(key); if (key === 'task') setTab('checklist'); }}
             className={`flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-medium ${btn} ${screen === key ? '' : 'text-slate-500'}`}
-            style={screen === key ? { color: INDIGO } : undefined}
+            style={screen === key ? { color: BLUE } : undefined}
           >
             <Icon className="h-5 w-5" aria-hidden="true" />{label}
           </button>
@@ -645,7 +632,7 @@ const UptimeDemo = forwardRef<DemoHandle, { onTour?: (t: TourState) => void }>((
         {toasts.map(t => (
           <div
             key={t.id}
-            className={`max-w-xs rounded-lg px-3 py-2 text-xs shadow-lg ${t.tone === 'offline' ? 'bg-amber-900 text-amber-50' : t.tone === 'info' ? 'bg-slate-800 text-white' : 'bg-[#312E81] text-white'} ${reduce ? '' : 'animate-in fade-in slide-in-from-bottom-2'}`}
+            className={`max-w-xs rounded-lg px-3 py-2 text-xs shadow-lg ${t.tone === 'offline' ? 'bg-amber-900 text-amber-50' : t.tone === 'info' ? 'bg-slate-800 text-white' : 'bg-[#0B1220] text-white'} ${reduce ? '' : 'animate-in fade-in slide-in-from-bottom-2'}`}
           >
             {t.text}
           </div>

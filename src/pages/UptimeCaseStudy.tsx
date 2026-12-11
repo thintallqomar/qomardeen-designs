@@ -11,6 +11,7 @@ import PageTransition from '@/components/PageTransition';
 import ImageViewer from '@/components/ImageViewer';
 import ScrollReveal from '@/components/ScrollReveal';
 import UptimeDemo, { type DemoGo, type DemoHandle, type TourState } from '@/components/uptime/UptimeDemo';
+import BeforeAfter, { type Shot } from '@/components/uptime/BeforeAfter';
 
 import frame01 from '@/assets/uptime/frame-01.webp';
 import frame02 from '@/assets/uptime/frame-02.webp';
@@ -22,6 +23,13 @@ import frame07 from '@/assets/uptime/frame-07.webp';
 import frame08 from '@/assets/uptime/frame-08.webp';
 import frame09 from '@/assets/uptime/frame-09.webp';
 import frame10 from '@/assets/uptime/frame-10.webp';
+import beforeLanding from '@/assets/uptime/redesign/before-landing.webp';
+import afterLanding from '@/assets/uptime/redesign/after-landing.webp';
+import afterLandingMobile from '@/assets/uptime/redesign/after-landing-mobile.webp';
+import beforeSignup from '@/assets/uptime/redesign/before-signup.webp';
+import afterSignup from '@/assets/uptime/redesign/after-signup.webp';
+import beforeOnboarding from '@/assets/uptime/redesign/before-onboarding.webp';
+import afterOnboarding from '@/assets/uptime/redesign/after-onboarding.webp';
 
 /*
  * UpTime CMMS case study, built as its own page (not the admin template): the story told
@@ -99,10 +107,46 @@ const phases = [
 ];
 
 const palette = [
-  { hex: '#4F46E5', name: 'Indigo', use: 'Actions and focus', dark: false },
-  { hex: '#FF6900', name: 'Orange', use: 'Progress and energy', dark: false },
-  { hex: '#F2F7FF', name: 'Mist', use: 'Calm surfaces', dark: true },
-  { hex: '#F9E9E9', name: 'Blush', use: 'Tabs and groups', dark: true },
+  { hex: '#0653C9', name: 'Brand blue', use: 'Anything you can act on' },
+  { hex: '#0B1220', name: 'Ink', use: 'Text and the dark band' },
+  { hex: '#12B76A', name: 'Online', use: 'Saved and synced' },
+  { hex: '#F79009', name: 'Offline', use: 'Kept on this device' },
+];
+
+type Pair = { title: string; before: Shot; after: Shot; changes: string[]; crop?: string };
+const pairs: Pair[] = [
+  {
+    title: 'Landing page',
+    before: { src: beforeLanding, alt: 'Original UpTime landing page: a blue hero card with the headline Keep Your Equipments Running Anytime, Anywhere, a technician photo, six feature cards and an About Us section', width: 1206, height: 2195 },
+    after: { src: afterLanding, alt: 'Redesigned UpTime landing page: the headline Keep every machine running, even offline, a manager dashboard and a technician phone working offline, a features grid, a dark band on offline sync and a closing call to action', width: 1101, height: 4800 },
+    changes: [
+      'The old hero described the product. The new one shows it: a manager dashboard and a technician’s phone, offline, in the first screen.',
+      'One promise up front, works offline, instead of a list of benefits.',
+      'Six equal cards became a grid where each feature shows a small piece of the real product.',
+      'The page now ends on one call to action, not a long contact block.',
+    ],
+    crop: 'aspect-[16/11]',
+  },
+  {
+    title: 'Sign up',
+    before: { src: beforeSignup, alt: 'Original sign-up screen: a blue panel with a placeholder testimonial and a form for email, company name, phone number and password', width: 1512, height: 890 },
+    after: { src: afterSignup, alt: 'Redesigned sign-up screen: a form with a work email error, focus state and password strength, next to a dark panel showing an offline checklist that is saved on the device', width: 1440, height: 900 },
+    changes: [
+      'The side panel used a placeholder testimonial. It now shows the product doing its one job: a checklist that keeps saving with no signal.',
+      'Real field states are designed in: an inline error, focus and password strength.',
+      'Work email, company and phone stay, because teams join by company.',
+    ],
+  },
+  {
+    title: 'Onboarding',
+    before: { src: beforeOnboarding, alt: 'Original onboarding: a pop-up over a blurred sign-up form asking How did you hear about us? with a row of chips and a Next button', width: 1512, height: 890 },
+    after: { src: afterOnboarding, alt: 'Redesigned onboarding: a full page with a five-step list on the left, the question What would you like to manage? with selected chips, and Back and Continue at the bottom', width: 1440, height: 900 },
+    changes: [
+      'Seven pop-ups over a blurred form became five full steps, with a step list so people always know how far they are.',
+      'Every original question is kept, grouped as about you, goals, priorities, team and workspace.',
+      'The last step previews the workspace’s web address as you type its name.',
+    ],
+  },
 ];
 
 const tourSteps: { key: keyof TourState; text: string }[] = [
@@ -118,6 +162,8 @@ const UptimeCaseStudy = () => {
   const [tour, setTour] = useState<TourState>({ wentOffline: false, workedOffline: false, synced: false });
   const [viewerOpen, setViewerOpen] = useState(false);
   const [viewerIndex, setViewerIndex] = useState(0);
+  const [viewerImages, setViewerImages] = useState<{ src: string; alt: string }[]>(slides);
+  const openViewer = (images: { src: string; alt: string }[], i: number) => { setViewerImages(images); setViewerIndex(i); setViewerOpen(true); };
   const onTour = useCallback((s: TourState) => setTour(s), []);
 
   const showInDemo = (go: DemoGo) => {
@@ -144,7 +190,7 @@ const UptimeCaseStudy = () => {
             <CaseStudyHeader
               badge="Product design case study"
               title="UpTime CMMS"
-              lead="A maintenance app for oil and gas field teams that keeps working when the signal drops. You can try it below."
+              lead="A maintenance app for oil and gas field teams that keeps working when the signal drops. You can try it below, and see how I redesigned its landing page and onboarding a year on."
               facts={[
                 { label: t('caseStudy.role'), value: 'Product Designer (contract), UpTime HQ' },
                 { label: t('caseStudy.timeline'), value: 'Aug 2025 – Jan 2026' },
@@ -158,6 +204,39 @@ const UptimeCaseStudy = () => {
                 </a>
               }
             />
+
+            {/* Cover: the redesigned landing page, desktop and phone */}
+            <section aria-label="The redesigned UpTime landing page" className="pb-12 md:pb-16">
+              <div className="container-custom">
+                <ScrollReveal>
+                  <div className="relative">
+                    <button
+                      type="button"
+                      onClick={() => openViewer([pairs[0].after], 0)}
+                      className="block w-full overflow-hidden rounded-2xl md:rounded-3xl border border-border bg-[#F7F9FC] shadow-[0_30px_80px_-30px_rgba(6,83,201,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      aria-label="Open the redesigned landing page full screen"
+                    >
+                      <div className="flex items-center gap-1.5 border-b border-slate-200 bg-white px-4 py-2.5" aria-hidden="true">
+                        <span className="h-2.5 w-2.5 rounded-full bg-slate-200" /><span className="h-2.5 w-2.5 rounded-full bg-slate-200" /><span className="h-2.5 w-2.5 rounded-full bg-slate-200" />
+                        <span className="mx-auto rounded-md bg-slate-100 px-10 py-0.5 text-[11px] text-slate-500">uptime.app</span>
+                      </div>
+                      <div className="relative aspect-[4/3] sm:aspect-[16/9] overflow-hidden">
+                        <img src={afterLanding} alt={pairs[0].after.alt} width={1101} height={4800} className="absolute inset-0 h-full w-full object-cover object-top" />
+                      </div>
+                    </button>
+                    <img
+                      src={afterLandingMobile}
+                      alt="The redesigned landing page on a phone"
+                      width={390}
+                      height={1195}
+                      loading="lazy"
+                      className="pointer-events-none absolute -bottom-8 right-4 md:right-10 hidden sm:block w-[22%] max-w-[220px] rounded-[28px] border-[6px] border-[#0B1220] bg-white shadow-2xl"
+                      style={{ aspectRatio: '390 / 800', objectFit: 'cover', objectPosition: 'top' }}
+                    />
+                  </div>
+                </ScrollReveal>
+              </div>
+            </section>
 
             {/* In one minute */}
             <section aria-labelledby="ut-summary" className="pb-12 md:pb-16">
@@ -269,6 +348,36 @@ const UptimeCaseStudy = () => {
               </div>
             </section>
 
+            {/* The 2026 redesign */}
+            <section aria-labelledby="ut-redesign" className="section-padding">
+              <div className="container-custom">
+                <ScrollReveal>
+                  <div className="max-w-2xl mb-10 md:mb-14">
+                    <p className="text-sm font-medium text-primary">A year on</p>
+                    <h2 id="ut-redesign" className="t-h2 mt-2 !text-2xl md:!text-3xl">Redesigning the front door</h2>
+                    <p className="mt-3 text-muted-foreground leading-relaxed">
+                      The app’s core held up. The landing page and onboarding I designed in 2025 did not: they told people about UpTime instead of showing it,
+                      and sign-up asked seven questions in pop-ups. So I redesigned both, as my own follow-up after the contract ended. Switch between before and after.
+                    </p>
+                  </div>
+                </ScrollReveal>
+                <div className="grid gap-16 md:gap-20">
+                  {pairs.map(p => (
+                    <ScrollReveal key={p.title}>
+                      <BeforeAfter
+                        title={p.title}
+                        before={p.before}
+                        after={p.after}
+                        changes={p.changes}
+                        crop={p.crop}
+                        onOpen={which => openViewer([p.before, p.after].map(x => ({ src: x.src, alt: x.alt })), which === 'before' ? 0 : 1)}
+                      />
+                    </ScrollReveal>
+                  ))}
+                </div>
+              </div>
+            </section>
+
             {/* My role and the process */}
             <section aria-labelledby="ut-process" className="section-padding">
               <div className="container-custom">
@@ -305,7 +414,7 @@ const UptimeCaseStudy = () => {
                   <p className="text-sm font-medium text-primary">Brand and system</p>
                   <h2 id="ut-brand" className="t-h2 mt-2 !text-2xl md:!text-3xl">Calm by default, loud only when it matters</h2>
                   <p className="mt-3 text-muted-foreground leading-relaxed">
-                    Indigo for anything you can act on, orange for progress, and soft surfaces everywhere else, so the red of a critical issue stands out. Roboto keeps the type plain and easy to read.
+                    In the redesign I kept UpTime’s blue for anything you can act on and let everything else go quiet. The only loud colours left are the signal states, green for synced and amber for saved on the device, so a technician can read the state of their work at a glance. Inter replaced Roboto for a tighter, more modern product feel.
                   </p>
                 </ScrollReveal>
                 <ScrollReveal delay={0.08}>
@@ -321,16 +430,16 @@ const UptimeCaseStudy = () => {
                       </div>
                     ))}
                   </div>
-                  <div className="mt-3 flex items-end justify-between gap-4 rounded-xl border border-border bg-card p-4" style={{ fontFamily: "Roboto, 'Inter', system-ui, sans-serif" }}>
+                  <div className="mt-3 flex items-end justify-between gap-4 rounded-xl border border-border bg-card p-4" style={{ fontFamily: "'Inter', system-ui, sans-serif" }}>
                     <div>
                       <p className="text-5xl font-bold leading-none">Aa</p>
-                      <p className="mt-2 text-sm text-muted-foreground">Roboto, 400 · 500 · 700</p>
+                      <p className="mt-2 text-sm text-muted-foreground">Inter, 400 · 500 · 600 · 700</p>
                     </div>
                     <div className="flex flex-wrap justify-end gap-2" aria-hidden="true">
-                      <span className="rounded-full px-2.5 py-1 text-xs font-medium" style={{ color: '#B91C1C', background: '#FEE2E2' }}>Critical</span>
-                      <span className="rounded-full px-2.5 py-1 text-xs font-medium" style={{ color: '#B45309', background: '#FFEDD5' }}>High</span>
-                      <span className="rounded-full px-2.5 py-1 text-xs font-medium" style={{ color: '#15803D', background: '#DCFCE7' }}>Synced</span>
-                      <span className="rounded-md px-3 py-1 text-xs font-medium text-white" style={{ background: '#4F46E5' }}>Resolve</span>
+                      <span className="rounded-full px-2.5 py-1 text-xs font-medium" style={{ color: '#B42318', background: '#FEE4E2' }}>Critical</span>
+                      <span className="rounded-full px-2.5 py-1 text-xs font-medium" style={{ color: '#B54708', background: '#FEF0C7' }}>Offline</span>
+                      <span className="rounded-full px-2.5 py-1 text-xs font-medium" style={{ color: '#067647', background: '#DCFAE6' }}>Synced</span>
+                      <span className="rounded-lg px-3 py-1 text-xs font-medium text-white" style={{ background: '#0653C9' }}>Resolve</span>
                     </div>
                   </div>
                 </ScrollReveal>
@@ -356,7 +465,7 @@ const UptimeCaseStudy = () => {
               title="The original slides"
               blurb="The full case study as I first presented it. Tap any slide to see it full screen."
               frames={slides}
-              onOpen={i => { setViewerIndex(i); setViewerOpen(true); }}
+              onOpen={i => openViewer(slides, i)}
             />
 
             <CaseStudyEnd next={{ title: 'WalPay', route: '/projects/walpay', blurb: 'Digital wallet and currency exchange, with trust-building mobile flows.' }} />
@@ -364,7 +473,7 @@ const UptimeCaseStudy = () => {
 
           <Footer />
 
-          <ImageViewer images={slides} currentIndex={viewerIndex} isOpen={viewerOpen} onClose={() => setViewerOpen(false)} onNavigate={setViewerIndex} />
+          <ImageViewer images={viewerImages} currentIndex={viewerIndex} isOpen={viewerOpen} onClose={() => setViewerOpen(false)} onNavigate={setViewerIndex} />
         </div>
       </PageTransition>
     </>

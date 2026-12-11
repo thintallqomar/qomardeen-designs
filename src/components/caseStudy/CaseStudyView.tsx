@@ -109,7 +109,13 @@ const Block = ({ block, onOpenImage }: { block: CaseStudyBlock; onOpenImage: (sr
                 ))}
               </ul>
             </ScrollReveal>
-            {block.image && (
+            {block.image && block.video && (
+              <ScrollReveal delay={0.1}>
+                <CaseVideo src={block.video} poster={block.image} label={block.imageAlt || block.title} />
+                {block.caption && <p className="mt-3 text-sm text-muted-foreground">{block.caption}</p>}
+              </ScrollReveal>
+            )}
+            {block.image && !block.video && (
               <ScrollReveal delay={0.1}>
                 <button
                   type="button"

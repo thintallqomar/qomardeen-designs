@@ -69,8 +69,9 @@ type PickerTarget =
   | { kind: 'frameVideo'; index: number }
   | { kind: 'protoVideo' }
   | { kind: 'protoPoster' }
-  | { kind: 'blockImage'; index: number; field: 'image' | 'zoomImage' };
-const isVideoTarget = (p: PickerTarget | null) => !!p && (p.kind === 'sectionVideo' || p.kind === 'frameVideo' || p.kind === 'protoVideo');
+  | { kind: 'blockImage'; index: number; field: 'image' | 'zoomImage' }
+  | { kind: 'blockVideo'; index: number };
+const isVideoTarget = (p: PickerTarget | null) => !!p && (p.kind === 'sectionVideo' || p.kind === 'frameVideo' || p.kind === 'protoVideo' || p.kind === 'blockVideo');
 
 const CaseStudyEditor = () => {
   const { id } = useParams();
@@ -186,6 +187,9 @@ const CaseStudyEditor = () => {
       setCs(prev => ({ ...prev, prototype: { ...(prev.prototype ?? {}), video: url } }));
     } else if (picker.kind === 'protoPoster') {
       setCs(prev => ({ ...prev, prototype: { ...(prev.prototype ?? {}), poster: url } }));
+    } else if (picker.kind === 'blockVideo') {
+      const { index } = picker;
+      setCs(prev => ({ ...prev, blocks: (prev.blocks ?? []).map((b, j) => (j === index ? ({ ...b, video: url } as typeof b) : b)) }));
     } else if (picker.kind === 'blockImage') {
       const { index, field } = picker;
       setCs(prev => ({ ...prev, blocks: (prev.blocks ?? []).map((b, j) => (j === index ? ({ ...b, [field]: url } as typeof b) : b)) }));
@@ -481,6 +485,7 @@ const CaseStudyEditor = () => {
             blocks={cs.blocks ?? []}
             onChange={b => setCsField('blocks', b)}
             pickImage={(index, field) => setPicker({ kind: 'blockImage', index, field })}
+            pickVideo={index => setPicker({ kind: 'blockVideo', index })}
           />
 
           <NextEditor next={cs.next} onChange={n => setCsField('next', n)} />

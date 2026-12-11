@@ -519,5 +519,10 @@
       "title": "Recursos — Plantillas y descargas para diseñadores",
       "description": "Plantillas y recursos gratuitos para product designers."
     }
+  },
+  "runtimeError": {
+    "title": "No se pudo cargar esta página",
+    "description": "Un problema temporal interrumpió la página. Recárgala para volver a intentarlo.",
+    "reload": "Recargar página"
   }
 }

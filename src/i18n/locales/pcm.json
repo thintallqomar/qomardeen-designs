@@ -519,5 +519,10 @@
       "title": "Resources — Templates & Downloads for Designers",
       "description": "Free templates and downloads for product designers."
     }
+  },
+  "runtimeError": {
+    "title": "We no fit load this page",
+    "description": "Small temporary problem interrupt the page. Reload am to try again.",
+    "reload": "Reload page"
   }
 }

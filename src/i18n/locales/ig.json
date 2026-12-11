@@ -519,5 +519,10 @@
       "title": "Akụrụngwa — Ndebiri na ihe nbudata",
       "description": "Ndebiri na akụrụngwa n'efu maka ndị na-emepụta ngwaahịa."
     }
+  },
+  "runtimeError": {
+    "title": "Enweghị ike ibunye ibe a",
+    "description": "Nsogbu nwa oge kwụsịrị ibe a. Bugharịa ya ọzọ ka ị nwaa ọzọ.",
+    "reload": "Bugharịa ibe a ọzọ"
   }
 }

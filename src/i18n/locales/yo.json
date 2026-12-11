@@ -519,5 +519,10 @@
       "title": "Ohun èlò — Àwòṣe àti ohun ìgbàsílẹ̀ fún olùṣàpẹẹrẹ",
       "description": "Àwòṣe àti ohun èlò ọ̀fẹ́ fún àwọn olùṣàpẹẹrẹ ọjà."
     }
+  },
+  "runtimeError": {
+    "title": "A kò lè ṣí ojúewé yìí",
+    "description": "Ìṣòro fún ìgbà díẹ̀ dá ojúewé dúró. Tun un gbé kalẹ̀ láti tún gbìyànjú.",
+    "reload": "Tun ojúewé gbé kalẹ̀"
   }
 }

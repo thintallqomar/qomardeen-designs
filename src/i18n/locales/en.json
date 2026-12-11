@@ -545,5 +545,10 @@
       "title": "Resources — Templates & Downloads for Designers",
       "description": "Free templates and downloads for product designers."
     }
+  },
+  "runtimeError": {
+    "title": "This page couldn't load",
+    "description": "A temporary issue interrupted the page. Reload to try again.",
+    "reload": "Reload page"
   }
 }

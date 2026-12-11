@@ -10,6 +10,7 @@ import { useHiddenProjects } from "@/hooks/useSiteSettings";
 import { useTranslation } from "react-i18next";
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
+import RuntimeErrorBoundary from "./components/RuntimeErrorBoundary";
 import AIAssistantWidget from "./components/AIAssistantWidget";
 import BookingDialog from "./components/BookingDialog";
 import { useVisitorTracking } from "./hooks/useVisitorTracking";
@@ -61,6 +62,31 @@ const PageLoader = () => {
     <div className="min-h-screen flex items-center justify-center" role="status" aria-label="Loading">
       {show && <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />}
     </div>
+  );
+};
+
+const RuntimeErrorFallback = () => {
+  const { t } = useTranslation();
+
+  return (
+    <main className="flex min-h-screen items-center justify-center bg-background px-6 py-10 text-foreground">
+      <section role="alert" className="w-full max-w-md text-center">
+        <div aria-hidden="true" className="mx-auto mb-6 grid size-14 place-items-center rounded-2xl bg-primary/10 text-2xl font-semibold text-primary">
+          !
+        </div>
+        <h1 className="text-3xl font-semibold tracking-tight">{t("runtimeError.title")}</h1>
+        <p className="mx-auto mt-3 max-w-sm leading-relaxed text-muted-foreground">
+          {t("runtimeError.description")}
+        </p>
+        <button
+          type="button"
+          onClick={() => window.location.reload()}
+          className="mt-8 inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        >
+          {t("runtimeError.reload")}
+        </button>
+      </section>
+    </main>
   );
 };
 
@@ -300,13 +326,15 @@ const AnimatedRoutes = () => {
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BookingDialog />
-      <BrowserRouter>
-        <AnimatedRoutes />
-        <AIAssistantWidget />
-      </BrowserRouter>
+      <RuntimeErrorBoundary fallback={<RuntimeErrorFallback />}>
+        <Toaster />
+        <Sonner />
+        <BookingDialog />
+        <BrowserRouter>
+          <AnimatedRoutes />
+          <AIAssistantWidget />
+        </BrowserRouter>
+      </RuntimeErrorBoundary>
     </TooltipProvider>
   </QueryClientProvider>
 );

@@ -519,5 +519,10 @@
       "title": "Ressources — Modèles et téléchargements pour designers",
       "description": "Modèles et ressources gratuits à télécharger pour les product designers."
     }
+  },
+  "runtimeError": {
+    "title": "Cette page n’a pas pu être chargée",
+    "description": "Un problème temporaire a interrompu le chargement. Rechargez la page pour réessayer.",
+    "reload": "Recharger la page"
   }
 }

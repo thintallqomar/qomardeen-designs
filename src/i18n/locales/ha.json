@@ -519,5 +519,10 @@
       "title": "Kayan aiki — Samfura da abubuwan zazzagewa",
       "description": "Samfura da kayan aiki kyauta ga masu zanen kayayyaki."
     }
+  },
+  "runtimeError": {
+    "title": "Ba a iya loda wannan shafin ba",
+    "description": "Wata matsala ta ɗan lokaci ta katse shafin. Sake loda shi don sake gwadawa.",
+    "reload": "Sake loda shafi"
   }
 }

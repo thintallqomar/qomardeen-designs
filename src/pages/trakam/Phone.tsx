@@ -37,7 +37,7 @@ export const PhoneShell = ({ width = '300px', children, className = '', style, g
 );
 
 const ScrollLayer = ({ s, progress }: { s: NonNullable<Screen['scroll']>; progress: MotionValue<number> | number }) => {
-  const travel = ((s.contentH - s.height) / s.contentH) * 100;
+  const travel = ((s.contentH - s.height) / s.contentH) * 100 * (s.stop ?? 1);
   const own = useMotionValue(typeof progress === 'number' ? progress : 0);
   useEffect(() => { if (typeof progress === 'number') own.set(progress); }, [progress, own]);
   const y = useTransform(typeof progress === 'number' ? own : progress, v => `${-Math.min(1, Math.max(0, v)) * travel}%`);

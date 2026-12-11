@@ -13,16 +13,16 @@ import ScrollReveal from '@/components/ScrollReveal';
 import UptimeDemo, { type DemoGo, type DemoHandle, type TourState } from '@/components/uptime/UptimeDemo';
 import BeforeAfter, { type Shot } from '@/components/uptime/BeforeAfter';
 
-import frame01 from '@/assets/uptime/frame-01.webp';
-import frame02 from '@/assets/uptime/frame-02.webp';
-import frame03 from '@/assets/uptime/frame-03.webp';
-import frame04 from '@/assets/uptime/frame-04.webp';
-import frame05 from '@/assets/uptime/frame-05.webp';
-import frame06 from '@/assets/uptime/frame-06.webp';
-import frame07 from '@/assets/uptime/frame-07.webp';
-import frame08 from '@/assets/uptime/frame-08.webp';
-import frame09 from '@/assets/uptime/frame-09.webp';
-import frame10 from '@/assets/uptime/frame-10.webp';
+import slide01 from '@/assets/uptime/redesign/slide-01.webp';
+import slide02 from '@/assets/uptime/redesign/slide-02.webp';
+import slide03 from '@/assets/uptime/redesign/slide-03.webp';
+import slide04 from '@/assets/uptime/redesign/slide-04.webp';
+import slide05 from '@/assets/uptime/redesign/slide-05.webp';
+import slide06 from '@/assets/uptime/redesign/slide-06.webp';
+import slide07 from '@/assets/uptime/redesign/slide-07.webp';
+import slide08 from '@/assets/uptime/redesign/slide-08.webp';
+import slide09 from '@/assets/uptime/redesign/slide-09.webp';
+import slide10 from '@/assets/uptime/redesign/slide-10.webp';
 import beforeLanding from '@/assets/uptime/redesign/before-landing.webp';
 import afterLanding from '@/assets/uptime/redesign/after-landing.webp';
 import afterLandingMobile from '@/assets/uptime/redesign/after-landing-mobile.webp';
@@ -38,16 +38,16 @@ import afterOnboarding from '@/assets/uptime/redesign/after-onboarding.webp';
  */
 
 const slides = [
-  { src: frame01, alt: 'UpTime CMMS case study cover', label: 'Cover' },
-  { src: frame02, alt: 'Product overview: four user frustrations (high software costs, logging work offline, missed tasks, cumbersome audits) matched to four solutions (offline sync, SMS and WhatsApp reminders, simple pricing, a reports dashboard)', label: 'Product overview' },
-  { src: frame03, alt: 'Design approach: an offline-first, human-centred plan built on four features, an equipment registry, a maintenance scheduler, task alerts that work without data, and a digital logbook with reports', label: 'Design approach' },
-  { src: frame04, alt: 'Timeline: research and interviews, then wireframes and user flows, then high-fidelity screens and handoff, then usability testing', label: 'Project timeline' },
-  { src: frame05, alt: 'User persona: Tunde Balogun, 38, who maintains pumps and compressors at remote oilfield sites with poor internet', label: 'User persona' },
-  { src: frame06, alt: 'Empathy map for Tunde: he wants something simple that works offline, writes tasks in a notebook, photographs finished jobs and feels stressed when reports are delayed by bad network', label: 'Empathy map' },
-  { src: frame07, alt: 'UpTime brand identity: indigo and orange palette, Roboto type and the logo on signage, a laptop and merchandise', label: 'Brand identity' },
-  { src: frame08, alt: 'Team manager dashboard showing team size, efficiency, tasks due today and a list of critical issues to resolve', label: 'Dashboard' },
-  { src: frame09, alt: 'Equipment registry with asset status counts and equipment cards, and a task detail screen for an oil and filter change', label: 'Equipment registry and tasks' },
-  { src: frame10, alt: 'Settings screen with WhatsApp, SMS, calendar sync and cloud backup integrations', label: 'Settings and integrations' },
+  { src: slide01, alt: 'UpTime case study cover: a web app for maintenance scheduling, asset tracking and compliance that works offline, built over four months in Figma', label: 'Cover' },
+  { src: slide02, alt: 'Product overview: the vision, the project scope, and four problems that slowed teams down, each paired with what UpTime does instead: simple pricing, offline sync, instant reminders and a reports dashboard', label: 'Product overview' },
+  { src: slide03, alt: 'Design approach: offline-first and human-centred, built on four features, an equipment registry, a maintenance scheduler, task assignment and alerts, and a service logbook with reports', label: 'Design approach' },
+  { src: slide04, alt: 'Project timeline over four months: research and ideation, wireframes and user flow, high-fidelity design and developer handoff, then testing and iteration', label: 'Project timeline' },
+  { src: slide05, alt: 'User persona: Tunde Balogun, 38, a field technician in Delta State who maintains equipment at remote oilfield sites with poor internet, with his background, goals and challenges', label: 'User persona' },
+  { src: slide06, alt: 'Empathy map for Tunde: what he says, thinks, does and feels, from wanting something simple that works offline to feeling stressed when reports are delayed by bad network', label: 'Empathy map' },
+  { src: slide07, alt: 'UpTime brand identity: the logo on light, blue and dark backgrounds, the colour palette with brand blue and status colours, and the Inter typeface', label: 'Brand identity' },
+  { src: slide08, alt: 'Team dashboard showing team members, efficiency, tasks due today and critical issues to resolve, next to the key features', label: 'Dashboard' },
+  { src: slide09, alt: 'Equipment registry with asset status counts and equipment cards, and a task detail screen for an oil change and filter replacement', label: 'Equipment registry and tasks' },
+  { src: slide10, alt: 'Settings screen with WhatsApp Business, SMS gateway, calendar sync and backup storage integrations, three of four connected', label: 'Settings and integrations' },
 ];
 
 const summary = [
@@ -462,8 +462,8 @@ const UptimeCaseStudy = () => {
             </section>
 
             <CaseStudyFrames
-              title="The original slides"
-              blurb="The full case study as I first presented it. Tap any slide to see it full screen."
+              title="The case study slides"
+              blurb="The full case study, redesigned in the same style as the product. Tap any slide to see it full screen."
               frames={slides}
               onOpen={i => openViewer(slides, i)}
             />

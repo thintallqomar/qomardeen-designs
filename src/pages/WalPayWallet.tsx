@@ -48,9 +48,9 @@ const WalPayWallet = () => {
               <div className="container-custom">
                 <div className="max-w-4xl">
                   <Eyebrow>Try it</Eyebrow>
-                  <H2>Send Mum some money. Then break it.</H2>
+                  <H2>Send some money. Then break it.</H2>
                   <p className="mt-6 max-w-2xl text-lg leading-relaxed" style={{ color: W.body }}>
-                    This is the send flow, rebuilt in code from the Figma screens. Pick a currency, choose whether it converts, confirm with a PIN, and watch it land. Then switch on a problem and see how the app handles it.
+                    This is the send flow, screen by screen, straight from the Figma file. Step through it with the arrows, from picking a recipient to the receipt. Then switch on a problem and see the screens I designed for it.
                   </p>
                 </div>
                 <div className="mt-16"><Playground /></div>

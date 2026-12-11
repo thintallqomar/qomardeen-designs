@@ -1,8 +1,8 @@
 import { useState, useRef, useEffect, useCallback, memo, lazy, Suspense } from 'react';
 import {
   X, Volume2, VolumeX, Mic, MicOff, Loader2, ArrowUp, Square, FileText, Check, XCircle,
-  MessagesSquare, Plus, Trash2, ArrowLeft, Brain, Copy, ExternalLink, Hand,
-  Sparkles, Briefcase, CalendarCheck, Code2, PenLine, ListChecks, Compass,
+  MessagesSquare, Plus, Trash2, ArrowLeft, Brain, Copy, Hand,
+  Sparkles, Briefcase, CalendarCheck, Code2, PenLine, ListChecks, Compass, ArrowUpRight,
 } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -10,7 +10,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAdminAuth } from '@/hooks/useAdminAuth';
 import { useAtlasHistory } from '@/hooks/useAtlasHistory';
 import IconTooltip from '@/components/IconTooltip';
-import AtlasOrb, { type OrbState } from '@/components/atlas/AtlasOrb';
+import AtlasOrb, { type OrbState, pulseAtlasOrb, setAtlasVoiceLevel } from '@/components/atlas/AtlasOrb';
 import AtlasIntroCard, { type IntroDetails } from '@/components/atlas/AtlasIntroCard';
 import * as store from '@/lib/atlasStore';
 import type { AtlasChatMessage } from '@/lib/atlasStore';
@@ -146,6 +146,13 @@ async function streamChat({ messages, memory, onDelta, onDone, signal }: {
   onDone();
 }
 
+/** While an answer streams in, each new word surfaces out of a soft blur. */
+const StreamingText = ({ text }: { text: string }) => (
+  <div className="whitespace-pre-wrap break-words text-[15px] leading-[1.65] text-foreground/90">
+    {text.split(/(\s+)/).map((part, i) => (/^\s*$/.test(part) ? part : <span key={i} className="atlas-word">{part}</span>))}
+  </div>
+);
+
 /* ── one message ───────────────────────────────────────────────────── */
 const MessageRow = memo(({
   msg, streaming, onOpen, onForget,
@@ -154,7 +161,7 @@ const MessageRow = memo(({
   if (msg.role === 'user') {
     return (
       <div className="flex justify-end">
-        <p className="max-w-[85%] whitespace-pre-wrap break-words rounded-[20px] rounded-br-md bg-foreground px-4 py-2.5 text-[15px] leading-relaxed text-background">
+        <p className="atlas-user-bubble max-w-[85%] whitespace-pre-wrap break-words rounded-[22px] rounded-br-[8px] px-4 py-2.5 text-[15px] leading-relaxed">
           {msg.content}
         </p>
       </div>
@@ -165,9 +172,9 @@ const MessageRow = memo(({
   return (
     <div className="group">
       {streaming ? (
-        <div className="whitespace-pre-wrap break-words text-[15px] leading-relaxed text-foreground/90">{text}</div>
+        <StreamingText text={text} />
       ) : (
-        <div className="prose prose-sm max-w-none break-words text-[15px] leading-relaxed text-foreground/90 dark:prose-invert [&>*:first-child]:mt-0 [&>*:last-child]:mb-0 [&_p]:my-2 [&_ul]:my-2 [&_ol]:my-2 [&_li]:my-0.5 [&_h3]:mt-4 [&_h3]:mb-1 [&_h3]:text-[15px] [&_strong]:text-foreground [&_a]:text-primary">
+        <div className="atlas-answer prose prose-sm max-w-none break-words text-[15px] leading-[1.65] text-foreground/90 dark:prose-invert [&>*:first-child]:mt-0 [&>*:last-child]:mb-0 [&_p]:my-2 [&_ul]:my-2 [&_ol]:my-2 [&_li]:my-0.5 [&_h3]:mt-4 [&_h3]:mb-1 [&_h3]:text-[15px] [&_strong]:text-foreground [&_a]:text-primary">
           <Suspense fallback={<div className="whitespace-pre-wrap">{text}</div>}><ReactMarkdown>{text}</ReactMarkdown></Suspense>
         </div>
       )}
@@ -178,9 +185,10 @@ const MessageRow = memo(({
               key={p}
               type="button"
               onClick={() => onOpen(p)}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-border px-3.5 text-sm font-medium text-foreground hover:border-primary/50 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="atlas-link group/link inline-flex min-h-[40px] items-center gap-2 rounded-full pl-4 pr-3 text-sm font-medium text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" /> Open {pageName(p)}
+              Open {pageName(p)}
+              <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 group-hover/link:text-foreground" aria-hidden="true" />
             </button>
           ))}
         </div>
@@ -273,7 +281,7 @@ const AIAssistantWidget = () => {
   // "Hi Ada, let's get into it": the first name from Atlas's memory, Qomardeen in the admin, else "there".
   const rememberedName = memory.map(m => /^Name is (.+)$/i.exec(m.text)?.[1]).find(Boolean)?.trim().split(/\s+/)[0];
   const greetName = isAdmin ? 'Qomardeen' : (memoryOn && rememberedName) || 'there';
-  const orbState: OrbState = isLoading ? 'thinking' : isSpeaking ? 'speaking' : 'idle';
+  const orbState: OrbState = isLoading ? 'thinking' : isSpeaking ? 'speaking' : isListening ? 'listening' : 'idle';
 
   // Admins keep their conversations in the cloud (across devices); visitors keep theirs on this device.
   const history = useAtlasHistory(isAdmin);
@@ -442,7 +450,41 @@ const AIAssistantWidget = () => {
     audioRef.current?.pause();
     audioRef.current = null;
     setIsSpeaking(false);
+    setAtlasVoiceLevel(0);
   }, []);
+
+  /* The orb swells with Atlas's real voice: the loudness of the playing answer, read with Web Audio.
+     Only when the audio context is already running (it starts on the voice button's tap), so sound is never lost. */
+  const audioCtxRef = useRef<AudioContext | null>(null);
+  const wakeAudio = () => {
+    try {
+      const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!Ctx) return;
+      audioCtxRef.current ??= new Ctx();
+      void audioCtxRef.current.resume();
+    } catch { /* the orb breathes on its own instead */ }
+  };
+  const listenToVoice = (audio: HTMLAudioElement) => {
+    const ctx = audioCtxRef.current;
+    if (!ctx || ctx.state !== 'running') return;
+    try {
+      const source = ctx.createMediaElementSource(audio);
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = 512;
+      source.connect(analyser);
+      analyser.connect(ctx.destination);
+      const buf = new Uint8Array(analyser.fftSize);
+      const read = () => {
+        if (audioRef.current !== audio || audio.ended) { setAtlasVoiceLevel(0); return; }
+        analyser.getByteTimeDomainData(buf);
+        let sum = 0;
+        for (let i = 0; i < buf.length; i++) { const v = (buf[i] - 128) / 128; sum += v * v; }
+        setAtlasVoiceLevel(Math.min(1, Math.sqrt(sum / buf.length) * 3.2));
+        requestAnimationFrame(read);
+      };
+      requestAnimationFrame(read);
+    } catch { /* fine: synthetic breathing */ }
+  };
 
   const close = useCallback(() => {
     setIsOpen(false);
@@ -560,8 +602,10 @@ const AIAssistantWidget = () => {
       const data = await response.json();
       const audio = new Audio(`data:audio/mpeg;base64,${data.audioContent}`);
       audioRef.current = audio;
-      audio.onended = () => setIsSpeaking(false);
-      audio.onerror = () => setIsSpeaking(false);
+      const done = () => { setIsSpeaking(false); setAtlasVoiceLevel(0); };
+      audio.onended = done;
+      audio.onerror = done;
+      listenToVoice(audio);
       await audio.play();
     } catch (e) {
       console.error('TTS error:', e);
@@ -702,9 +746,52 @@ const AIAssistantWidget = () => {
   };
 
   const showSuggestions = view === 'chat' && messages.length === 0 && !historyLoading && !introOpen;
+  const headerOrb = view === 'chat' && !showSuggestions;
+  // One orb travels: from the launcher into the stage when Atlas opens, from the stage into the header
+  // when a conversation starts, and back to the launcher on close. Off with reduced motion.
+  const orbLayout = reduceMotion ? undefined : 'atlas-orb';
+  const orbTravel = { type: 'spring' as const, stiffness: 170, damping: 24, mass: 0.9 };
+
+  // The panel opens as a circle of light growing out of the launcher's orb.
+  const launcherOrbRef = useRef<HTMLSpanElement>(null);
+  const originRef = useRef<{ x: number; y: number } | null>(null);
+  const measureOrigin = () => {
+    const b = launcherOrbRef.current?.getBoundingClientRect();
+    if (b && b.width) originRef.current = { x: b.left + b.width / 2, y: b.top + b.height / 2 };
+  };
+  const clip = (open: boolean) => {
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const desktop = vw >= 640;
+    const left = desktop ? vw - 16 - 440 : 0, top = desktop ? 72 : 0;
+    const o = originRef.current ?? { x: vw - 46, y: vh - 44 };
+    const at = `${Math.round(o.x - left)}px ${Math.round(o.y - top)}px`;
+    return `circle(${open ? Math.ceil(Math.hypot(vw, vh) * 1.1) : 22}px at ${at})`;
+  };
   const panelMotion = reduceMotion
-    ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 } }
-    : { initial: { opacity: 0, y: 16, scale: 0.98 }, animate: { opacity: 1, y: 0, scale: 1 }, exit: { opacity: 0, y: 16, scale: 0.98 } };
+    ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 }, transition: { duration: 0.2 } }
+    : {
+      initial: { clipPath: clip(false), opacity: 0.4 },
+      animate: { clipPath: clip(true), opacity: 1, transition: { clipPath: { duration: 0.7, ease: [0.65, 0, 0.2, 1] as const }, opacity: { duration: 0.25 } } },
+      exit: { clipPath: clip(false), opacity: 0, transition: { clipPath: { duration: 0.45, ease: [0.5, 0, 0.75, 0] as const }, opacity: { duration: 0.2, delay: 0.25 } } },
+    };
+  // The empty state arrives in one sequence: greeting, then the suggestions one after another.
+  const stage = {
+    hidden: {},
+    show: { transition: { staggerChildren: reduceMotion ? 0 : 0.055, delayChildren: reduceMotion ? 0 : 0.28 } },
+  };
+  const rise = reduceMotion
+    ? { hidden: { opacity: 0 }, show: { opacity: 1 } }
+    : {
+      hidden: { opacity: 0, y: 14, filter: 'blur(6px)' },
+      show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const } },
+    };
+
+  useEffect(() => {
+    if (isOpen) return;
+    const id = window.setTimeout(measureOrigin, 300);
+    window.addEventListener('resize', measureOrigin);
+    return () => { window.clearTimeout(id); window.removeEventListener('resize', measureOrigin); };
+  }, [isOpen]);
 
   if (hiddenForVisitors) return null;
 
@@ -715,22 +802,23 @@ const AIAssistantWidget = () => {
         {!isOpen && (
           <motion.button
             ref={launcherRef}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 8 }}
-            transition={{ duration: 0.2 }}
-            onClick={() => setIsOpen(true)}
-            className={`fixed right-5 z-50 flex h-12 items-center gap-2 rounded-full bg-foreground pl-1.5 pr-4 text-background shadow-lg bottom-5 hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`}
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.15 } }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] as const }}
+            onClick={() => { measureOrigin(); setIsOpen(true); }}
+            onPointerEnter={() => pulseAtlasOrb(0.45)}
+            className="atlas-launcher group fixed bottom-5 right-5 z-50 flex h-[52px] items-center gap-2.5 rounded-full pl-2 pr-5 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             aria-label="Ask Atlas, the AI guide to Qomardeen's work"
             aria-haspopup="dialog"
           >
             {nudge && !reduceMotion && (
-              <span aria-hidden="true" className="pointer-events-none absolute -inset-1 rounded-full ring-2 ring-primary/60 animate-ping" />
+              <span aria-hidden="true" className="atlas-call pointer-events-none absolute inset-0 rounded-full" />
             )}
-            <span className={`atlas-launch-orb grid h-9 w-9 place-items-center rounded-full bg-background ${nudge ? 'shadow-[0_0_18px_4px_hsl(var(--primary)/0.55)]' : ''}`}>
-              <AtlasOrb size={26} state={nudge ? 'speaking' : 'idle'} />
-            </span>
-            <span className="text-[15px] font-medium tracking-tight">Ask Atlas</span>
+            <motion.span layoutId={orbLayout} transition={orbTravel} ref={launcherOrbRef} className="relative grid h-9 w-9 place-items-center">
+              <AtlasOrb size={36} state={nudge ? 'speaking' : 'idle'} follow startRes={112} />
+            </motion.span>
+            <span className="relative text-[15px] font-medium tracking-tight">Ask Atlas</span>
           </motion.button>
         )}
       </AnimatePresence>
@@ -741,16 +829,16 @@ const AIAssistantWidget = () => {
           <motion.div
             role="dialog"
             aria-label="Atlas says hello"
-            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.97 }}
-            animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 14, scale: 0.96, filter: 'blur(8px)' }}
+            animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
             exit={{ opacity: 0, y: 8 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="atlas-glass fixed bottom-[5.25rem] right-5 z-50 w-[min(340px,calc(100vw-2.5rem))] rounded-3xl p-4"
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] as const }}
+            className="atlas-glass atlas-nudge fixed bottom-[5.5rem] right-5 z-50 w-[min(348px,calc(100vw-2.5rem))] rounded-[26px] p-4"
           >
-            <div className="flex items-start gap-3">
-              <AtlasOrb size={36} state="speaking" />
+            <div className="flex items-start gap-3.5">
+              <AtlasOrb size={40} state="speaking" />
               <div className="min-w-0 flex-1">
-                <p className="text-[15px] font-semibold tracking-tight">Hi, I'm Atlas</p>
+                <p className="font-display text-[16px] font-semibold tracking-tight">Hi, I'm Atlas</p>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                   Qomardeen's AI guide. Ask me anything about his work and I'll take you straight to it.
                   Mind telling me who you are? I'll let him know you stopped by. He'll be glad you did.
@@ -781,21 +869,20 @@ const AIAssistantWidget = () => {
             aria-label="Atlas, AI guide"
             aria-modal="false"
             {...panelMotion}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             data-state={orbState}
-            className="atlas-glass atlas-panel fixed inset-0 z-[70] isolate flex flex-col overflow-hidden sm:inset-auto sm:bottom-4 sm:right-4 sm:top-[4.5rem] sm:w-[420px] sm:rounded-[28px]"
+            className="atlas-glass atlas-panel fixed inset-0 z-[70] isolate flex flex-col overflow-hidden sm:inset-auto sm:bottom-4 sm:right-4 sm:top-[4.5rem] sm:w-[440px] sm:rounded-[32px]"
             style={{ paddingTop: 'env(safe-area-inset-top)', paddingBottom: 'env(safe-area-inset-bottom)' }}
           >
-            {/* Soft light inside the glass, and a slow aurora that circles behind the composer.
-                It turns faster and brighter while Atlas is thinking or speaking. */}
+            {/* Light inside the glass: a glow that answers the orb's state, a horizon behind the composer, and fine grain. */}
             <div aria-hidden="true" className="atlas-sheen pointer-events-none absolute inset-0 -z-10" />
             <div aria-hidden="true" className="atlas-aurora pointer-events-none absolute -z-10"><span /><span /></div>
+            <div aria-hidden="true" className="atlas-grain pointer-events-none absolute inset-0 -z-10" />
 
             {/* Closes soon: thin bar along the top, and a way to keep it open */}
             {closingIn !== null && (
               <>
                 <div aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 overflow-hidden">
-                  <div className="atlas-countdown h-full bg-primary" />
+                  <div className="atlas-countdown h-full" />
                 </div>
                 <div role="status" className="absolute left-1/2 top-16 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full border border-border/60 bg-background/80 py-1 pl-3.5 pr-1 text-xs shadow-lg backdrop-blur-md">
                   <span className="text-muted-foreground">Closing in <span className="tabular-nums font-medium text-foreground">{closingIn}s</span></span>
@@ -807,22 +894,25 @@ const AIAssistantWidget = () => {
             )}
 
             {/* Header */}
-            <div className="flex items-center gap-3 px-3 py-2.5 sm:px-4">
-              {view === 'chat' ? (
-                <AtlasOrb size={36} state={orbState} />
-              ) : (
+            <div className="relative flex h-[60px] items-center gap-3 px-3 sm:px-4">
+              {view !== 'chat' ? (
                 <HeaderButton label="Back to chat" onClick={() => setView('chat')}><ArrowLeft className="h-4 w-4" /></HeaderButton>
-              )}
-              <div className="min-w-0 flex-1">
-                <p className="text-[15px] font-semibold tracking-tight">
+              ) : headerOrb ? (
+                <motion.span layoutId={orbLayout} transition={orbTravel} className="grid h-10 w-10 place-items-center">
+                  <AtlasOrb size={38} state={orbState} follow startRes={112} />
+                </motion.span>
+              ) : null}
+              <div className={`min-w-0 flex-1 ${view === 'chat' && !headerOrb ? 'pl-1' : ''}`}>
+                <p className="font-display text-[16px] font-semibold leading-tight tracking-tight">
                   {view === 'chats' ? 'Chats' : view === 'memory' ? 'Memory' : 'Atlas'}
                 </p>
-                <p className="truncate text-xs text-muted-foreground" aria-live="polite">
+                <p className="mt-0.5 flex items-center gap-1.5 truncate pl-[3px] text-xs text-muted-foreground" aria-live="polite">
+                  {view === 'chat' && <span aria-hidden="true" className="atlas-status-dot" data-state={orbState} />}
                   {view === 'chats'
                     ? isAdmin ? 'In your account' : 'On this device'
                     : view === 'memory'
                       ? 'About you'
-                      : isLoading ? <span className="atlas-shimmer">Thinking…</span> : isSpeaking ? 'Speaking' : 'AI guide'}
+                      : isLoading ? 'Thinking' : isSpeaking ? 'Speaking' : isListening ? 'Listening' : 'AI guide to Qomardeen'}
                 </p>
               </div>
               <div className="flex items-center">
@@ -837,13 +927,17 @@ const AIAssistantWidget = () => {
                 <HeaderButton label="Memory" active={view === 'memory'} onClick={() => setView(v => (v === 'memory' ? 'chat' : 'memory'))}>
                   <Brain className="h-4 w-4" />
                 </HeaderButton>
-                <HeaderButton label={voiceEnabled ? 'Turn off spoken answers' : 'Read answers aloud'} active={voiceEnabled} onClick={() => { setVoiceEnabled(v => !v); stopSpeaking(); }}>
+                <HeaderButton
+                  label={voiceEnabled ? 'Turn off spoken answers' : 'Read answers aloud'}
+                  active={voiceEnabled}
+                  onClick={() => { if (!voiceEnabled) wakeAudio(); setVoiceEnabled(v => !v); stopSpeaking(); }}
+                >
                   {voiceEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
                 </HeaderButton>
                 <HeaderButton label="Close Atlas" onClick={close}><X className="h-4 w-4" /></HeaderButton>
               </div>
+              <div aria-hidden="true" className={`atlas-hairline absolute inset-x-4 bottom-0 h-px transition-opacity duration-500 ${showSuggestions ? 'opacity-0' : 'opacity-100'}`} />
             </div>
-            <div className="h-px bg-gradient-to-r from-transparent via-border to-transparent" />
 
             {/* Chats */}
             {view === 'chats' && (
@@ -860,14 +954,17 @@ const AIAssistantWidget = () => {
                   ).map(c => {
                     const current = isAdmin ? c.id === activeThreadId : c.id === chatId;
                     return (
-                      <li key={c.id} className="group flex items-center rounded-xl hover:bg-foreground/[0.05]">
+                      <li key={c.id} className="group flex items-center rounded-2xl hover:bg-foreground/[0.05]">
                         <button
                           type="button"
                           onClick={() => (isAdmin ? void openThread(c.id) : openLocalChat(c.id))}
                           aria-current={current ? 'true' : undefined}
-                          className="min-w-0 flex-1 px-3 py-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xl"
+                          className="min-w-0 flex-1 rounded-2xl px-3 py-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
-                          <span className={`block truncate text-sm ${current ? 'font-semibold text-primary' : 'text-foreground'}`}>{c.title}</span>
+                          <span className={`block truncate text-sm ${current ? 'font-semibold text-foreground' : 'text-foreground/90'}`}>
+                            {current && <span aria-hidden="true" className="atlas-status-dot mr-2 inline-block align-middle" data-state="idle" />}
+                            {c.title}
+                          </span>
                           <span className="block text-xs text-muted-foreground">{store.when(c.at)}</span>
                         </button>
                         <IconTooltip label="Delete chat" side="left">
@@ -878,7 +975,7 @@ const AIAssistantWidget = () => {
                               if (isAdmin) { void history.deleteThread(c.id); if (current) void openThread(null); }
                               else { store.deleteChat(c.id); setChats(store.loadChats()); if (current) openLocalChat(null); }
                             }}
-                            className="mr-1 grid h-10 w-10 place-items-center rounded-lg text-muted-foreground opacity-100 hover:text-destructive sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100"
+                            className="mr-1 grid h-10 w-10 place-items-center rounded-xl text-muted-foreground opacity-100 hover:text-destructive sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100"
                           >
                             <Trash2 className="h-4 w-4" />
                           </button>
@@ -906,23 +1003,23 @@ const AIAssistantWidget = () => {
                   When you mention who you are or what you're looking for, Atlas can remember it so later answers fit you better.
                   It's kept only in this browser. Remove anything, anytime.
                 </p>
-                <label className="mt-5 flex cursor-pointer items-center justify-between gap-4 rounded-2xl border border-border px-4 py-3">
+                <label className="atlas-tile mt-5 flex cursor-pointer items-center justify-between gap-4 rounded-2xl px-4 py-3">
                   <span>
                     <span className="block text-sm font-medium">Let Atlas remember</span>
                     <span className="block text-xs text-muted-foreground">{memoryOn ? 'On. New details you share can be saved.' : 'Off. Nothing new is saved or used.'}</span>
                   </span>
                   <input type="checkbox" checked={memoryOn} onChange={toggleMemory} className="peer sr-only" />
-                  <span aria-hidden="true" className={`relative h-6 w-11 shrink-0 rounded-full transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-ring ${memoryOn ? 'bg-primary' : 'bg-input'}`}>
+                  <span aria-hidden="true" className={`relative h-6 w-11 shrink-0 rounded-full transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-ring ${memoryOn ? 'atlas-switch-on' : 'bg-input'}`}>
                     <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-background shadow transition-transform ${memoryOn ? 'translate-x-[22px]' : 'translate-x-0.5'}`} />
                   </span>
                 </label>
                 <ul className="mt-5">
                   {memory.length === 0 && <li className="py-6 text-sm text-muted-foreground">Nothing remembered yet.</li>}
                   {memory.map(m => (
-                    <li key={m.id} className="flex items-center gap-3 border-t border-border py-3">
+                    <li key={m.id} className="flex items-center gap-3 border-t border-border/60 py-3">
                       <span className="min-w-0 flex-1 text-sm">{m.text}</span>
                       <IconTooltip label="Forget this" side="left">
-                        <button type="button" aria-label={`Forget: ${m.text}`} onClick={() => forgetFact(m.text)} className="grid h-10 w-10 place-items-center rounded-lg text-muted-foreground hover:text-destructive">
+                        <button type="button" aria-label={`Forget: ${m.text}`} onClick={() => forgetFact(m.text)} className="grid h-10 w-10 place-items-center rounded-xl text-muted-foreground hover:text-destructive">
                           <Trash2 className="h-4 w-4" />
                         </button>
                       </IconTooltip>
@@ -943,63 +1040,78 @@ const AIAssistantWidget = () => {
 
             {/* Chat */}
             {view === 'chat' && (
-              <div ref={scrollRef} className="flex-1 overflow-y-auto overscroll-contain px-5 py-5" aria-live="polite" aria-busy={isLoading}>
+              <motion.div layoutScroll ref={scrollRef} className="atlas-scroll flex-1 overflow-y-auto overscroll-contain px-5 pb-5 pt-4" aria-live="polite" aria-busy={isLoading}>
                 {historyLoading && <div className="flex justify-center py-10"><Loader2 className="h-5 w-5 animate-spin text-muted-foreground" /></div>}
 
                 {showSuggestions && (
-                  <div className="flex min-h-full flex-col">
-                    <div className="flex flex-1 flex-col items-center justify-center py-8 text-center">
-                      <span className="atlas-hero-orb"><AtlasOrb size={72} state={orbState} /></span>
-                      <h2 className="mt-5 max-w-[18ch] text-[1.85rem] font-semibold leading-[1.12] tracking-tight">
+                  <motion.div variants={stage} initial="hidden" animate="show" className="flex min-h-full flex-col">
+                    <div className="flex flex-1 flex-col items-center justify-center pb-5 pt-1 text-center">
+                      <div className="atlas-stage relative grid place-items-center">
+                        <span aria-hidden="true" className="atlas-pool" data-state={orbState} />
+                        <motion.span layoutId={orbLayout} transition={orbTravel} className="relative grid h-[112px] w-[112px] place-items-center">
+                          <AtlasOrb size={112} state={orbState} follow />
+                        </motion.span>
+                      </div>
+                      <motion.h2 variants={rise} className="mt-5 max-w-[19ch] text-balance font-display text-[1.85rem] font-semibold leading-[1.08] tracking-[-0.03em] sm:text-[2rem]">
                         Hi <span className="atlas-name">{greetName}</span>, let's get into it
-                      </h2>
-                      <p className="mt-3 max-w-[32ch] text-[14px] leading-relaxed text-muted-foreground">
+                      </motion.h2>
+                      <motion.p variants={rise} className="mt-2.5 max-w-[36ch] text-pretty text-[14.5px] leading-relaxed text-muted-foreground">
                         {isAdmin
                           ? 'Ask about your site, your visitors or your case studies, or draft a post.'
                           : 'Ask about his work, how he designs and builds, or this site from its first version to now.'}
                         {memory.length > 0 && memoryOn && ' I remember what you told me last time.'}
-                      </p>
+                      </motion.p>
                     </div>
-                    <ul className="pb-1">
+                    <ul className="space-y-0.5 pb-1">
                       {!isAdmin && !introduced && (
-                        <li>
+                        <motion.li variants={rise}>
                           <button
                             type="button"
                             onClick={startIntro}
-                            className="atlas-suggestion flex w-full items-center gap-4 rounded-2xl px-3 py-3 text-left text-[15px] font-medium text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            className="atlas-suggestion atlas-suggestion-lead group flex w-full items-center gap-3.5 rounded-2xl px-2.5 py-2 text-left text-[15px] font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                           >
-                            <Hand className="h-5 w-5 shrink-0" aria-hidden="true" /> Introduce yourself to Qomardeen
+                            <span className="atlas-chip grid h-9 w-9 shrink-0 place-items-center rounded-full"><Hand className="h-[18px] w-[18px]" aria-hidden="true" strokeWidth={1.7} /></span>
+                            <span className="min-w-0 flex-1">Introduce yourself to Qomardeen</span>
+                            <ArrowUpRight className="atlas-suggestion-arrow h-4 w-4 shrink-0" aria-hidden="true" />
                           </button>
-                        </li>
+                        </motion.li>
                       )}
                       {prompts.map((p, i) => {
                         const Icon = promptIcons[i] ?? Sparkles;
                         return (
-                          <li key={p}>
+                          <motion.li key={p} variants={rise}>
                             <button
                               type="button"
                               onClick={() => send(p)}
-                              className="atlas-suggestion flex w-full items-center gap-4 rounded-2xl px-3 py-3 text-left text-[15px] font-medium text-foreground/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                              className="atlas-suggestion group flex w-full items-center gap-3.5 rounded-2xl px-2.5 py-2 text-left text-[15px] font-medium text-foreground/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                             >
-                              <Icon className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true" strokeWidth={1.6} />
-                              {p}
+                              <span className="atlas-chip grid h-9 w-9 shrink-0 place-items-center rounded-full"><Icon className="h-[18px] w-[18px]" aria-hidden="true" strokeWidth={1.6} /></span>
+                              <span className="min-w-0 flex-1">{p}</span>
+                              <ArrowUpRight className="atlas-suggestion-arrow h-4 w-4 shrink-0" aria-hidden="true" />
                             </button>
-                          </li>
+                          </motion.li>
                         );
                       })}
                     </ul>
-                  </div>
+                  </motion.div>
                 )}
 
-                <div className="space-y-6">
+                <div className="space-y-7">
                   {messages.map((msg, i) => (
-                    <MessageRow
+                    <motion.div
                       key={i}
-                      msg={msg}
-                      streaming={isLoading && i === messages.length - 1 && msg.role === 'assistant'}
-                      onOpen={openPage}
-                      onForget={forgetFact}
-                    />
+                      initial={reduceMotion ? false : msg.role === 'user' ? { opacity: 0, y: 12, scale: 0.97 } : { opacity: 0 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] as const }}
+                      style={{ transformOrigin: 'bottom right' }}
+                    >
+                      <MessageRow
+                        msg={msg}
+                        streaming={isLoading && i === messages.length - 1 && msg.role === 'assistant'}
+                        onOpen={openPage}
+                        onForget={forgetFact}
+                      />
+                    </motion.div>
                   ))}
 
                   {introOpen && (
@@ -1012,21 +1124,24 @@ const AIAssistantWidget = () => {
                   )}
 
                   {isLoading && messages[messages.length - 1]?.role !== 'assistant' && (
-                    <p className="atlas-shimmer text-[15px]">Thinking…</p>
+                    <div className="atlas-thinking flex items-center gap-3" role="status">
+                      <span aria-hidden="true" className="atlas-beads"><span /><span /><span /></span>
+                      <span className="atlas-shimmer text-[15px]">Thinking</span>
+                    </div>
                   )}
 
                   {isAdmin && pendingBlogDraft && !blogPublishing && (
-                    <div className="rounded-2xl border border-primary/30 bg-primary/5 p-4">
+                    <div className="atlas-tile rounded-2xl p-4">
                       <p className="flex items-center gap-2 text-sm font-semibold"><FileText className="h-4 w-4 text-primary" /> Blog draft ready</p>
                       <p className="mt-2 text-sm font-medium">{pendingBlogDraft.title}</p>
                       <p className="mt-1 text-sm text-muted-foreground">{pendingBlogDraft.excerpt}</p>
                       <div className="mt-3 flex gap-2">
-                        <button onClick={() => void handlePublishBlog()} className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-primary text-sm font-medium text-primary-foreground">
+                        <button onClick={() => void handlePublishBlog()} className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full bg-foreground text-sm font-medium text-background">
                           <Check className="h-4 w-4" /> Publish
                         </button>
                         <button
                           onClick={() => { setPendingBlogDraft(null); setMessages(prev => [...prev, { role: 'assistant', content: 'Draft discarded. Tell me what to change and I\'ll try again.' }]); }}
-                          className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border border-border text-sm font-medium"
+                          className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full border border-border text-sm font-medium"
                         >
                           <XCircle className="h-4 w-4" /> Discard
                         </button>
@@ -1037,58 +1152,59 @@ const AIAssistantWidget = () => {
                     <p className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" /> Publishing…</p>
                   )}
                 </div>
-              </div>
+              </motion.div>
             )}
 
             {/* Composer */}
             {view === 'chat' && (
-              <div className="px-3 pb-3 pt-1 sm:px-4 sm:pb-4">
-                <div className="atlas-composer-ring rounded-[28px] p-px">
-                <div className="atlas-composer flex items-end gap-1.5 rounded-[27px] p-1.5">
-                  {speechSupported && (
-                    <IconTooltip label={isListening ? 'Stop listening' : 'Speak your question'} side="top">
+              <div className="relative px-3 pb-3 pt-1 sm:px-4 sm:pb-4">
+                <div className="atlas-composer-ring rounded-[30px] p-px">
+                  <div className="atlas-composer flex items-end gap-1 rounded-[29px] p-1.5">
+                    {speechSupported && (
+                      <IconTooltip label={isListening ? 'Stop listening' : 'Speak your question'} side="top">
+                        <button
+                          type="button"
+                          onClick={toggleListening}
+                          aria-label={isListening ? 'Stop listening' : 'Speak your question'}
+                          aria-pressed={isListening}
+                          className={`relative grid h-10 w-10 shrink-0 place-items-center rounded-full transition-colors ${isListening ? 'atlas-mic-on text-foreground' : 'text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground'}`}
+                        >
+                          {isListening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
+                        </button>
+                      </IconTooltip>
+                    )}
+                    <label htmlFor="atlas-input" className="sr-only">Message Atlas</label>
+                    <textarea
+                      id="atlas-input"
+                      ref={inputRef}
+                      value={input}
+                      onChange={e => { setInput(e.target.value); pulseAtlasOrb(0.3); }}
+                      onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void send(input); } }}
+                      placeholder={isListening ? 'Listening…' : 'Ask Atlas anything'}
+                      rows={1}
+                      className="max-h-40 min-h-[40px] flex-1 resize-none bg-transparent px-2 py-2.5 text-[15px] leading-snug outline-none placeholder:text-muted-foreground/70"
+                    />
+                    {isLoading ? (
+                      <IconTooltip label="Stop" side="top">
+                        <button type="button" onClick={stopRequest} aria-label="Stop the answer" className="atlas-stop grid h-10 w-10 shrink-0 place-items-center rounded-full bg-foreground text-background">
+                          <Square className="h-3.5 w-3.5 fill-current" />
+                        </button>
+                      </IconTooltip>
+                    ) : (
                       <button
                         type="button"
-                        onClick={toggleListening}
-                        aria-label={isListening ? 'Stop listening' : 'Speak your question'}
-                        aria-pressed={isListening}
-                        className={`grid h-10 w-10 shrink-0 place-items-center rounded-full transition-colors ${isListening ? 'bg-destructive/15 text-destructive' : 'text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground'}`}
+                        onClick={() => void send(input)}
+                        disabled={!input.trim()}
+                        aria-label="Send"
+                        data-ready={input.trim() ? 'true' : 'false'}
+                        className="atlas-send grid h-10 w-10 shrink-0 place-items-center rounded-full text-white"
                       >
-                        {isListening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
+                        <ArrowUp className="h-[18px] w-[18px]" strokeWidth={2.2} />
                       </button>
-                    </IconTooltip>
-                  )}
-                  <label htmlFor="atlas-input" className="sr-only">Message Atlas</label>
-                  <textarea
-                    id="atlas-input"
-                    ref={inputRef}
-                    value={input}
-                    onChange={e => setInput(e.target.value)}
-                    onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void send(input); } }}
-                    placeholder={isListening ? 'Listening…' : 'Ask Atlas anything'}
-                    rows={1}
-                    className="max-h-40 min-h-[40px] flex-1 resize-none bg-transparent px-2 py-2.5 text-[15px] leading-snug outline-none placeholder:text-muted-foreground/70"
-                  />
-                  {isLoading ? (
-                    <IconTooltip label="Stop" side="top">
-                      <button type="button" onClick={stopRequest} aria-label="Stop the answer" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-foreground text-background">
-                        <Square className="h-3.5 w-3.5 fill-current" />
-                      </button>
-                    </IconTooltip>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => void send(input)}
-                      disabled={!input.trim()}
-                      aria-label="Send"
-                      className="atlas-send grid h-10 w-10 shrink-0 place-items-center rounded-full text-white transition-opacity disabled:opacity-30"
-                    >
-                      <ArrowUp className="h-4 w-4" />
-                    </button>
-                  )}
+                    )}
+                  </div>
                 </div>
-                </div>
-                <p className="mt-2 px-2 text-center text-[11px] leading-snug text-muted-foreground">
+                <p className="mt-2 px-2 text-center text-[11px] leading-snug text-muted-foreground/80">
                   {isAdmin ? 'Your chats are saved to your account.' : 'Chats stay on this device.'} Atlas can get things wrong, so check key facts with Qomardeen.
                 </p>
               </div>

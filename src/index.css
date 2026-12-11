@@ -1040,119 +1040,246 @@
 /* Lets scroll-linked effects (case study story, reading bar) measure positions exactly. */
 html { position: relative; }
 
-/* ── Atlas: frosted glass ─────────────────────────────────────────────────────────────── */
+/* ── Atlas (AI guide) ─────────────────────────────────────────────────────────────────
+ * One spectrum runs through all of it, taken from the orb: cyan, blue, violet, pink.
+ * The glass is quiet so the orb can be the one loud thing; light in the panel answers the orb's state.
+ */
 @layer components {
+  .atlas-panel, .atlas-launcher, .atlas-nudge {
+    --a-cyan: #22D3EE; --a-blue: #3D7BFF; --a-violet: #8B5CF6; --a-pink: #F0529C;
+    --a-spectrum: var(--a-cyan), var(--a-blue), var(--a-violet), var(--a-pink), var(--a-cyan);
+  }
   .atlas-glass {
-    background: hsl(var(--background) / 0.94);
-    border: 1px solid hsl(var(--border) / 0.7);
+    background: hsl(var(--background) / 0.95);
+    border: 1px solid hsl(var(--border) / 0.6);
     box-shadow:
-      0 30px 80px -24px rgb(2 8 23 / 0.45),
-      0 8px 24px -12px rgb(2 8 23 / 0.25),
-      inset 0 1px 0 rgb(255 255 255 / 0.35);
+      0 40px 100px -30px rgb(2 8 23 / 0.45),
+      0 10px 30px -14px rgb(2 8 23 / 0.25),
+      inset 0 1px 0 rgb(255 255 255 / 0.5);
   }
   @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .atlas-glass {
-      background: hsl(var(--background) / 0.72);
-      -webkit-backdrop-filter: blur(28px) saturate(170%);
-      backdrop-filter: blur(28px) saturate(170%);
+      background: hsl(var(--background) / 0.74);
+      -webkit-backdrop-filter: blur(30px) saturate(180%);
+      backdrop-filter: blur(30px) saturate(180%);
     }
     .dark .atlas-glass {
-      background: hsl(var(--background) / 0.66);
+      background: hsl(var(--background) / 0.62);
+      border-color: rgb(255 255 255 / 0.08);
       box-shadow:
-        0 30px 80px -24px rgb(0 0 0 / 0.7),
-        inset 0 1px 0 rgb(255 255 255 / 0.08);
+        0 40px 100px -30px rgb(0 0 0 / 0.8),
+        0 0 0 1px rgb(0 0 0 / 0.3),
+        inset 0 1px 0 rgb(255 255 255 / 0.07);
     }
   }
-  /* Phones: full screen, so a little more solid for easy reading. */
+  /* Phones: full screen, so more solid for easy reading. */
   @media (max-width: 639px) {
-    .atlas-glass[role='dialog'] { border: 0; background: hsl(var(--background) / 0.86); }
+    .atlas-glass[role='dialog'].atlas-panel { border: 0; background: hsl(var(--background) / 0.9); }
   }
+  .dark .atlas-panel {
+    background:
+      radial-gradient(140% 70% at 50% 0%, hsl(224 70% 9% / 0.55), transparent 70%),
+      linear-gradient(180deg, hsl(var(--background) / 0.8) 0%, hsl(226 64% 5% / 0.9) 60%, hsl(232 58% 8% / 0.94) 100%);
+  }
+
+  /* Light in the glass: a glow from above that brightens while Atlas thinks or speaks */
   .atlas-sheen {
     background:
-      radial-gradient(120% 55% at 100% 0%, hsl(var(--primary) / 0.14), transparent 60%),
-      radial-gradient(90% 45% at 0% 100%, hsl(var(--primary) / 0.08), transparent 60%);
+      radial-gradient(70% 38% at 50% -6%, color-mix(in srgb, var(--a-blue) 20%, transparent), transparent 70%),
+      radial-gradient(45% 30% at 88% 4%, color-mix(in srgb, var(--a-violet) 14%, transparent), transparent 70%),
+      radial-gradient(40% 26% at 10% 10%, color-mix(in srgb, var(--a-cyan) 10%, transparent), transparent 70%);
+    opacity: .7; transition: opacity .8s ease;
   }
-  .atlas-composer {
-    background: hsl(var(--background) / 0.55);
-    border: 1px solid hsl(var(--border) / 0.8);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 4px 16px -8px rgb(2 8 23 / 0.2);
+  .dark .atlas-sheen { opacity: 1; }
+  .atlas-panel[data-state='thinking'] .atlas-sheen, .atlas-panel[data-state='speaking'] .atlas-sheen { opacity: 1; }
+  .dark .atlas-panel[data-state='thinking'] .atlas-sheen { opacity: 1.0; filter: saturate(1.4) brightness(1.2); }
+
+  /* Fine grain over the glass, so its gradients never band */
+  .atlas-grain {
+    opacity: .05; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
-  /* ── Aurora: slow colour that circles behind the composer (inspired by modern AI assistants) ── */
-  @property --atlas-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-  .atlas-panel { --aurora-a: #4F8EF7; --aurora-b: #33D6E6; --aurora-c: #8B5CF6; --aurora-d: #EC4899; --aurora-e: #22C55E; }
-  .dark .atlas-panel { background: linear-gradient(180deg, hsl(var(--background) / 0.78) 0%, hsl(222 60% 6% / 0.86) 55%, hsl(228 55% 10% / 0.9) 100%); }
+  .dark .atlas-grain { opacity: .08; }
+
+  /* Horizon: slow colour that turns behind the composer */
   .atlas-aurora {
-    left: -25%; right: -25%; bottom: -30%; height: 72%;
-    opacity: 0.45;
-    -webkit-mask-image: radial-gradient(75% 70% at 50% 80%, #000 30%, transparent 78%);
-    mask-image: radial-gradient(75% 70% at 50% 80%, #000 30%, transparent 78%);
-    transition: opacity .6s ease;
+    left: -30%; right: -30%; bottom: -34%; height: 58%;
+    opacity: .32;
+    -webkit-mask-image: radial-gradient(70% 62% at 50% 86%, #000 25%, transparent 76%);
+    mask-image: radial-gradient(70% 62% at 50% 86%, #000 25%, transparent 76%);
+    transition: opacity .8s ease;
   }
-  .dark .atlas-aurora { opacity: 0.85; }
+  .dark .atlas-aurora { opacity: .62; }
   .atlas-aurora span {
     position: absolute; inset: 0; border-radius: 50%;
-    /* Blur sits on the turning layer itself, so the browser blurs once and only rotates it (no repaint per frame). */
-    filter: blur(42px) saturate(150%); will-change: transform;
-    background: conic-gradient(from 0deg, var(--aurora-a), var(--aurora-b), var(--aurora-c), var(--aurora-d), var(--aurora-a), var(--aurora-e), var(--aurora-b), var(--aurora-a));
-    animation: atlas-spin 18s linear infinite, atlas-breathe 7s ease-in-out infinite;
+    /* Blur sits on the turning layer itself, so the browser blurs once and only rotates it. */
+    filter: blur(46px) saturate(150%); will-change: transform;
+    background: conic-gradient(from 0deg, var(--a-blue), var(--a-cyan), var(--a-violet), var(--a-pink), var(--a-blue), var(--a-cyan), var(--a-blue));
+    animation: atlas-spin 22s linear infinite, atlas-breathe 8s ease-in-out infinite;
   }
   .atlas-aurora span + span {
-    inset: 18% 22%; opacity: .75; mix-blend-mode: screen;
-    animation: atlas-spin 12s linear infinite reverse, atlas-breathe 5s ease-in-out infinite;
+    inset: 20% 24%; opacity: .7; mix-blend-mode: screen;
+    animation: atlas-spin 14s linear infinite reverse, atlas-breathe 6s ease-in-out infinite;
   }
-  .atlas-panel[data-state='thinking'] .atlas-aurora, .atlas-panel[data-state='speaking'] .atlas-aurora { opacity: 0.7; }
-  .dark .atlas-panel[data-state='thinking'] .atlas-aurora, .dark .atlas-panel[data-state='speaking'] .atlas-aurora { opacity: 1; }
-  .atlas-panel[data-state='thinking'] .atlas-aurora span { animation-duration: 4s, 2.4s; }
-  .atlas-panel[data-state='thinking'] .atlas-aurora span + span { animation-duration: 3s, 2s; }
+  .atlas-panel[data-state='thinking'] .atlas-aurora, .atlas-panel[data-state='speaking'] .atlas-aurora { opacity: .6; }
+  .dark .atlas-panel[data-state='thinking'] .atlas-aurora, .dark .atlas-panel[data-state='speaking'] .atlas-aurora { opacity: .95; }
+  .atlas-panel[data-state='thinking'] .atlas-aurora span { animation-duration: 5s, 2.6s; }
+  .atlas-panel[data-state='thinking'] .atlas-aurora span + span { animation-duration: 3.5s, 2s; }
   @keyframes atlas-spin { to { transform: rotate(360deg); } }
   @keyframes atlas-breathe { 0%, 100% { scale: 0.92; } 50% { scale: 1.06; } }
 
-  /* Greeting name: the same colours, slowly sliding */
+  .atlas-hairline { background: linear-gradient(90deg, transparent, hsl(var(--border) / 0.9) 20%, hsl(var(--border) / 0.9) 80%, transparent); }
+
+  /* Status: a small light that matches the orb */
+  .atlas-status-dot {
+    width: 6px; height: 6px; border-radius: 9999px; flex-shrink: 0;
+    background: #22C55E; box-shadow: 0 0 0 3px rgb(34 197 94 / 0.16);
+  }
+  .atlas-status-dot[data-state='thinking'] { background: var(--a-violet, #8B5CF6); box-shadow: 0 0 0 3px color-mix(in srgb, var(--a-violet, #8B5CF6) 28%, transparent); animation: atlas-blink 1s ease-in-out infinite; }
+  .atlas-status-dot[data-state='speaking'] { background: var(--a-pink, #F0529C); box-shadow: 0 0 0 3px color-mix(in srgb, var(--a-pink, #F0529C) 28%, transparent); animation: atlas-blink .6s ease-in-out infinite; }
+  .atlas-status-dot[data-state='listening'] { background: var(--a-cyan, #22D3EE); box-shadow: 0 0 0 3px color-mix(in srgb, var(--a-cyan, #22D3EE) 28%, transparent); animation: atlas-blink .8s ease-in-out infinite; }
+  @keyframes atlas-blink { 50% { opacity: .35; } }
+
+  /* The conversation fades out under the header and into the composer instead of being cut */
+  .atlas-scroll {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16px, #000 calc(100% - 28px), transparent);
+            mask-image: linear-gradient(to bottom, transparent 0, #000 16px, #000 calc(100% - 28px), transparent);
+  }
+
+  /* Stage: the orb stands on a pool of its own light */
+  .atlas-stage { width: 180px; height: 140px; }
+  .atlas-pool {
+    position: absolute; left: 50%; bottom: 0; width: 180px; height: 40px; translate: -50% 0; border-radius: 50%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--a-violet) 45%, transparent), color-mix(in srgb, var(--a-cyan) 18%, transparent) 55%, transparent);
+    filter: blur(14px); opacity: .5; transition: opacity .6s ease, scale .6s ease;
+  }
+  .dark .atlas-pool { opacity: .85; }
+  .atlas-pool[data-state='thinking'] { opacity: 1; scale: 1.15; }
+  .atlas-pool[data-state='speaking'] { opacity: 1; animation: atlas-breathe 1.6s ease-in-out infinite; }
+
+  /* Greeting name: the spectrum, slowly sliding */
   .atlas-name {
-    background: linear-gradient(90deg, var(--aurora-a), var(--aurora-b), var(--aurora-c), var(--aurora-a));
+    background: linear-gradient(90deg, var(--a-blue), var(--a-cyan), var(--a-violet), var(--a-pink), var(--a-blue));
     background-size: 300% 100%;
     -webkit-background-clip: text; background-clip: text; color: transparent;
-    animation: atlas-slide 8s linear infinite;
+    animation: atlas-slide 10s linear infinite;
   }
   @keyframes atlas-slide { to { background-position: 300% 0; } }
-  .atlas-hero-orb { display: inline-grid; place-items: center; width: 96px; height: 96px; border-radius: 9999px; }
 
-  /* Suggestions: icon + line, no borders, soft hover */
-  .atlas-suggestion { transition: background-color .2s ease, transform .2s ease; }
-  .atlas-suggestion:hover { background: hsl(var(--foreground) / 0.05); }
-  .atlas-suggestion:active { transform: scale(.99); }
-
-  /* Composer: a pill with a thin ring that lights up and turns while you type or Atlas thinks */
-  .atlas-composer-ring {
-    background: hsl(var(--border) / 0.8);
-    transition: box-shadow .3s ease;
+  /* Suggestions: a glass chip for the icon, an arrow that leans out on hover */
+  .atlas-suggestion { transition: background-color .25s ease, transform .25s ease; }
+  .atlas-suggestion:hover { background: hsl(var(--foreground) / 0.045); }
+  .atlas-suggestion:active { transform: scale(.985); }
+  .atlas-chip {
+    color: hsl(var(--muted-foreground));
+    background: hsl(var(--foreground) / 0.04);
+    box-shadow: inset 0 0 0 1px hsl(var(--foreground) / 0.07), inset 0 1px 0 rgb(255 255 255 / 0.4);
+    transition: color .25s ease, box-shadow .25s ease, background .25s ease;
   }
+  .dark .atlas-chip { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07), inset 0 1px 0 rgb(255 255 255 / 0.06); }
+  .atlas-suggestion:hover .atlas-chip { color: hsl(var(--foreground)); }
+  .atlas-suggestion-lead { color: hsl(var(--foreground)); }
+  .atlas-suggestion-lead .atlas-chip {
+    color: #fff;
+    background: linear-gradient(135deg, var(--a-blue), var(--a-violet));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 6px 16px -6px color-mix(in srgb, var(--a-violet) 70%, transparent);
+  }
+  .atlas-suggestion-arrow { color: hsl(var(--muted-foreground)); opacity: 0; translate: -6px 4px; transition: opacity .25s ease, translate .3s cubic-bezier(.22,1,.36,1); }
+  .atlas-suggestion:hover .atlas-suggestion-arrow, .atlas-suggestion:focus-visible .atlas-suggestion-arrow { opacity: 1; translate: 0 0; }
+  @media (hover: none) { .atlas-suggestion-arrow { opacity: .5; translate: 0 0; } }
+
+  /* Conversation */
+  .atlas-user-bubble {
+    color: hsl(var(--foreground));
+    background: linear-gradient(135deg, color-mix(in srgb, var(--a-blue) 13%, transparent), color-mix(in srgb, var(--a-violet) 11%, transparent));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--a-blue) 22%, transparent), inset 0 1px 0 rgb(255 255 255 / 0.35);
+  }
+  .dark .atlas-user-bubble {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--a-blue) 26%, transparent), color-mix(in srgb, var(--a-violet) 22%, transparent));
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.08);
+  }
+  .atlas-answer strong { font-weight: 600; }
+  .atlas-word { display: inline; animation: atlas-word .55s cubic-bezier(.22,1,.36,1) both; }
+  @keyframes atlas-word { from { opacity: 0; filter: blur(5px); } to { opacity: 1; filter: blur(0); } }
+  .atlas-link {
+    background: hsl(var(--foreground) / 0.04);
+    box-shadow: inset 0 0 0 1px hsl(var(--foreground) / 0.1);
+    transition: background .25s ease, box-shadow .25s ease;
+  }
+  .atlas-link:hover { background: hsl(var(--foreground) / 0.07); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--a-blue) 45%, transparent); }
+  .atlas-tile { background: hsl(var(--foreground) / 0.035); box-shadow: inset 0 0 0 1px hsl(var(--foreground) / 0.08); }
+  .atlas-switch-on { background: linear-gradient(135deg, var(--a-blue, #3D7BFF), var(--a-violet, #8B5CF6)); }
+
+  /* Thinking: three beads of the spectrum circling, like the orb's ring */
+  .atlas-beads { position: relative; width: 22px; height: 22px; animation: atlas-spin 1.4s linear infinite; }
+  .atlas-beads span { position: absolute; width: 6px; height: 6px; border-radius: 9999px; left: 8px; top: 0; transform-origin: 3px 11px; }
+  .atlas-beads span:nth-child(1) { background: var(--a-cyan); box-shadow: 0 0 8px var(--a-cyan); }
+  .atlas-beads span:nth-child(2) { background: var(--a-violet); box-shadow: 0 0 8px var(--a-violet); rotate: 120deg; }
+  .atlas-beads span:nth-child(3) { background: var(--a-pink); box-shadow: 0 0 8px var(--a-pink); rotate: 240deg; }
+
+  /* Composer: a capsule whose thin ring lights up and turns while you type or Atlas thinks */
+  @property --atlas-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+  .atlas-composer-ring { background: hsl(var(--foreground) / 0.12); transition: box-shadow .4s ease; }
   .atlas-composer-ring:focus-within, .atlas-panel[data-state='thinking'] .atlas-composer-ring {
-    background: conic-gradient(from var(--atlas-angle), var(--aurora-a), var(--aurora-b), var(--aurora-c), var(--aurora-d), var(--aurora-a));
+    background: conic-gradient(from var(--atlas-angle), var(--a-spectrum));
     animation: atlas-angle 4s linear infinite;
-    box-shadow: 0 0 24px -6px hsl(var(--primary) / 0.55);
+    box-shadow: 0 0 30px -8px color-mix(in srgb, var(--a-blue) 70%, transparent), 0 0 60px -20px color-mix(in srgb, var(--a-violet) 60%, transparent);
   }
   @keyframes atlas-angle { to { --atlas-angle: 360deg; } }
-  .atlas-composer-ring > .atlas-composer { background: hsl(var(--background) / 0.92); border: 0; }
-  .dark .atlas-composer-ring > .atlas-composer { background: hsl(222 40% 9% / 0.95); }
-  .atlas-send { background: linear-gradient(135deg, var(--aurora-a, #4F8EF7), var(--aurora-c, #8B5CF6)); box-shadow: 0 6px 18px -6px rgb(79 142 247 / .7); }
-
-  /* Launcher: a thin turning ring of the same colours around the orb */
-  .atlas-launch-orb { position: relative; }
-  .atlas-launch-orb::before {
-    content: ''; position: absolute; inset: -3px; border-radius: 9999px; z-index: -1;
-    /* Rotated with transform (GPU), not an animated gradient angle, so it never repaints while you scroll. */
-    background: conic-gradient(from 0deg, #4F8EF7, #33D6E6, #8B5CF6, #EC4899, #4F8EF7);
-    animation: atlas-spin 6s linear infinite; will-change: transform;
+  .atlas-composer { background: hsl(var(--background) / 0.94); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4); }
+  .dark .atlas-composer { background: hsl(226 50% 7% / 0.96); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05); }
+  .atlas-send {
+    background: hsl(var(--foreground) / 0.12); color: hsl(var(--muted-foreground));
+    transition: background .3s ease, color .3s ease, transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease;
+    transform: scale(.9);
   }
+  .atlas-send[data-ready='true'] {
+    color: #fff; transform: scale(1);
+    background:
+      radial-gradient(circle at 32% 26%, rgb(255 255 255 / .45), transparent 42%),
+      linear-gradient(140deg, var(--a-cyan), var(--a-blue) 40%, var(--a-violet) 75%, var(--a-pink));
+    box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--a-blue) 90%, transparent), inset 0 -2px 6px rgb(0 0 0 / .18);
+  }
+  .atlas-send[data-ready='true']:hover { transform: scale(1.06); }
+  .atlas-mic-on { background: color-mix(in srgb, var(--a-cyan) 18%, transparent); }
+  .atlas-mic-on::after {
+    content: ''; position: absolute; inset: -2px; border-radius: 9999px;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--a-cyan) 60%, transparent);
+    animation: atlas-call 1.4s ease-out infinite;
+  }
+
+  /* Launcher: the site's dark pill, the orb set into it like a lens */
+  .atlas-launcher {
+    color: hsl(var(--background)); background: hsl(var(--foreground));
+    box-shadow: 0 18px 40px -16px rgb(2 8 23 / .55), 0 0 0 1px hsl(var(--foreground) / .1), inset 0 1px 0 rgb(255 255 255 / .14);
+    transition: transform .4s cubic-bezier(.34,1.56,.64,1), box-shadow .4s ease;
+  }
+  .atlas-launcher::before {
+    content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; opacity: 0;
+    background: conic-gradient(from var(--atlas-angle), var(--a-spectrum));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    transition: opacity .4s ease; animation: atlas-angle 4s linear infinite;
+  }
+  .atlas-launcher:hover { transform: translateY(-2px); box-shadow: 0 24px 50px -18px color-mix(in srgb, var(--a-violet) 70%, transparent), 0 0 0 1px hsl(var(--foreground) / .1); }
+  .atlas-launcher:hover::before, .atlas-launcher:focus-visible::before { opacity: 1; }
+  .atlas-call { box-shadow: 0 0 0 2px color-mix(in srgb, var(--a-violet) 70%, transparent); animation: atlas-call 1.8s ease-out infinite; }
+  @keyframes atlas-call { from { opacity: 1; scale: 1; } to { opacity: 0; scale: 1.25 1.6; } }
+  .atlas-nudge::after {
+    content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+    background: linear-gradient(140deg, color-mix(in srgb, var(--a-cyan) 70%, transparent), transparent 35%, transparent 65%, color-mix(in srgb, var(--a-pink) 60%, transparent));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+  }
+
+  .atlas-countdown { background: linear-gradient(90deg, var(--a-spectrum)); animation: atlas-countdown 5s linear forwards; transform-origin: left; }
+  @keyframes atlas-countdown { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 
   @media (prefers-reduced-motion: reduce) {
-    .atlas-aurora span, .atlas-name, .atlas-composer-ring, .atlas-launch-orb::before { animation: none !important; }
+    .atlas-aurora span, .atlas-name, .atlas-composer-ring, .atlas-launcher::before, .atlas-pool, .atlas-beads,
+    .atlas-status-dot, .atlas-word, .atlas-call, .atlas-mic-on::after, .atlas-countdown { animation: none !important; }
+    .atlas-launcher, .atlas-send, .atlas-suggestion-arrow { transition: none; }
   }
-
-  .atlas-countdown { animation: atlas-countdown 5s linear forwards; transform-origin: left; }
-  @keyframes atlas-countdown { from { transform: scaleX(1); } to { transform: scaleX(0); } }
-  @media (prefers-reduced-motion: reduce) { .atlas-countdown { animation: none; } }
 }
 
 /* ── Footer ───────────────────────────────────────────────────────────────────

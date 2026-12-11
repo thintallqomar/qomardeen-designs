@@ -40,23 +40,23 @@ const stickyScrollItems = [
   {
     title: 'The Problem',
     subtitle: 'Discovery',
-    description: 'Field technicians kept maintenance records in notebooks and WhatsApp messages. Where the internet was poor, logs went in late or got lost, tasks were missed and audits meant chasing paper. Enterprise maintenance software was too expensive for mid-sized teams.',
-    image: frame02,
-    imageAlt: 'Product overview: user frustrations matched to solutions',
-  },
-  {
-    title: 'Who It Is For',
-    subtitle: 'Research',
-    description: 'The first month went to research and interviews. Our persona, Tunde, maintains pumps and compressors at remote oilfield sites with dust, heat and weak signal. He writes tasks in a notebook, photographs finished jobs and waits for network to update the official log. His need was simple: something that works offline.',
+    description: 'Oil and gas field technicians kept maintenance records in notebooks and WhatsApp messages. Where the internet was poor, logs went in late or got lost, tasks were missed and audits meant chasing paper. Our persona, Tunde, maintains pumps and compressors at remote sites, and his need was simple: something that works offline.',
     image: frame06,
     imageAlt: 'Empathy map for Tunde, the field technician persona',
   },
   {
     title: 'The Solution',
     subtitle: 'Design',
-    description: 'An offline-first web app. Technicians log work and photos without data, and everything syncs when signal returns. An equipment registry with QR codes, a maintenance scheduler and SMS or WhatsApp reminders keep tasks from slipping, and a dashboard shows managers overdue and critical work at a glance.',
+    description: 'A maintenance web app that works offline and syncs when signal returns. Engineers manage an equipment registry with QR codes, schedule and assign maintenance, and get SMS or WhatsApp reminders, while managers see overdue and critical work on one dashboard. I also designed sign-in, payments, support and the marketing landing page.',
     image: frame08,
     imageAlt: 'Team manager dashboard with critical issues',
+  },
+  {
+    title: 'The Result',
+    subtitle: 'Testing',
+    description: 'I worked with project managers and engineers in an Agile team, from research and wireframes to Figma prototypes and developer handoff. We ran a demo with about five senior engineers during design and development. Their feedback was encouraging, and some of them said they would use the product once it launched.',
+    image: frame09,
+    imageAlt: 'Equipment registry and task detail screens',
   },
 ];
 
@@ -86,8 +86,8 @@ const UptimeProject = () => {
             <CaseStudyHeader
               badge="UI/UX Case Study"
               title="UpTime CMMS"
-              lead="An offline-first maintenance app for field teams who work where the internet drops."
-              facts={[{ label: t('caseStudy.role'), value: 'Product Designer (UI/UX)' }, { label: t('caseStudy.scope'), value: 'Research, UX, UI and brand' }, { label: t('caseStudy.timeline'), value: '4 months' }, { label: t('caseStudy.platform'), value: 'Web app (SaaS)' }]}
+              lead="A maintenance platform for oil and gas engineers, designed to work where the internet drops."
+              facts={[{ label: t('caseStudy.role'), value: 'Product Designer (contract), UpTime HQ' }, { label: t('caseStudy.scope'), value: 'Research to developer handoff' }, { label: t('caseStudy.timeline'), value: 'Aug 2025 – Jan 2026' }, { label: t('caseStudy.platform'), value: 'Web app (SaaS)' }]}
               liveUrl={"https://www.behance.net/gallery/239892845/UpTime"}
             />
 

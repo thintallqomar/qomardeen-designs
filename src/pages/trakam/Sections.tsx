@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ExternalLink } from 'lucide-react';
 import RollingNumber from '@/components/RollingNumber';
-import { CATEGORIES, DAYS_IN_MONTH, FONT, MONTH, T, TODAY, cat, naira } from './data';
+import { CATEGORIES, DAYS_IN_MONTH, FONT, MONTH, START_SPEND, START_UNSORTED, T, TODAY, cat, naira } from './data';
 
 const ease = [0.16, 1, 0.3, 1] as const;
 const Eyebrow = ({ children, color = T.action }: { children: string; color?: string }) => (
@@ -17,7 +17,11 @@ export const MonthInColour = () => {
   const [active, setActive] = useState<number | null>(TODAY);
   const firstDow = (new Date(2026, 11, 1).getDay() + 6) % 7; // Monday first
   const cells = [...Array(firstDow).fill(null), ...Array.from({ length: DAYS_IN_MONTH }, (_, i) => i + 1)];
-  const totals = CATEGORIES.map(k => ({ k, v: MONTH.filter(d => d.cat === k.id).reduce((a, d) => a + d.amount, 0) })).filter(x => x.v > 0).sort((a, b) => b.v - a.v);
+  // The same totals as Home: what each category holds, plus what still needs a category.
+  const totals = [
+    ...Object.entries(START_SPEND).map(([id, v]) => ({ k: { id, name: cat(id).name, dark: cat(id).dark }, v })),
+    { k: { id: 'none', name: 'No category yet', dark: T.wait }, v: START_UNSORTED },
+  ].sort((a, b) => b.v - a.v);
   const max = totals[0]?.v ?? 1;
   const a = active ? MONTH.find(d => d.day === active) : undefined;
   const dow = (d: number) => new Date(2026, 11, d).toLocaleDateString('en-GB', { weekday: 'long' });
@@ -36,7 +40,7 @@ export const MonthInColour = () => {
           </p>
           <div className="mt-10 space-y-3">
             {totals.map(({ k, v }, i) => (
-              <div key={k.id} className="grid grid-cols-[7rem_1fr_6rem] items-center gap-4 text-sm">
+              <div key={k.id} className="grid grid-cols-[8.5rem_1fr_5.5rem] items-center gap-4 text-sm">
                 <span className="font-semibold">{k.name}</span>
                 <span className="h-2.5 overflow-hidden rounded-full" style={{ background: T.line }}>
                   <motion.span className="block h-full rounded-full" style={{ background: k.dark, originX: 0 }}
@@ -47,7 +51,7 @@ export const MonthInColour = () => {
               </div>
             ))}
           </div>
-          <p className="mt-6 text-xs" style={{ color: T.muted }}>Sample December, ₦181,740 so far. The pattern comes from the Insights screen in the file.</p>
+          <p className="mt-6 text-xs" style={{ color: T.muted }}>Sample December, ₦181,740 so far, the same month as on Home. The pattern comes from the Insights screen in the file.</p>
         </div>
 
         <div ref={ref} className="rounded-[2rem] border p-6 md:p-8" style={{ borderColor: T.line, background: 'rgba(21,26,51,.55)', boxShadow: '0 60px 120px -60px rgba(0,0,0,.8)' }}>

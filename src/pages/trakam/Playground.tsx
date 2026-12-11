@@ -1,33 +1,26 @@
-import { useMemo, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Bell, Moon, RotateCcw, Sun, X } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
+import { Bell, Moon, RotateCcw, Sun } from 'lucide-react';
 import { PhoneShell, fitPhone } from './Phone';
-import {
-  ALERTS, CATEGORIES, DAYS_IN_MONTH, FONT, LIMIT, START_SPEND, T, TODAY, cat, naira, type Alert,
-} from './data';
+import CodedApp, { weekday, type Row } from './CodedApp';
+import { ALERTS, DAYS_IN_MONTH, FONT, LIMIT, START_SPEND, T, TODAY, cat, naira, type Alert } from './data';
 
-const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-const weekday = (day: number) => WEEKDAYS[new Date(2026, 11, day).getDay()];
 const LIMITS = [200000, 300000, 500000];
-const CASH_OUT = 30000;
+const CASH_IN_HAND = 12500;
 
-interface Row { key: string; merchant: string; amount: number; cat: string | null; when: string; cash?: boolean; hint?: string; shownOnly?: boolean }
-/** The three payments on Home in the file. Market is already inside the food total, so it is shown but not added again. */
+/** The payments under Recent on Home in the file. Market, Netflix and Jumia are already inside the totals, so they are shown but not added again. */
 const SEED: Row[] = [
-  { key: 's1', merchant: 'POS PURCHASE MAMA PUT', amount: 2500, cat: null, when: 'Today', hint: 'eating' },
+  { key: 's1', merchant: 'POS PURCHASE MAMA PUT', amount: 2500, cat: null, when: 'Today' },
   { key: 's2', merchant: 'Market', amount: 7500, cat: 'food', when: 'Today', shownOnly: true },
-  { key: 's3', merchant: 'TRANSFER TO CHIDI OKAFOR', amount: 11000, cat: null, when: 'Yesterday', hint: 'family' },
+  { key: 's3', merchant: 'TRANSFER TO CHIDI OKAFOR', amount: 11000, cat: null, when: 'Yesterday' },
+  { key: 's4', merchant: 'NETFLIX', amount: 3520, cat: 'fun', when: 'Yesterday', shownOnly: true },
+  { key: 's5', merchant: 'JUMIA ORDER', amount: 23100, cat: 'shopping', when: 'Yesterday', shownOnly: true },
 ];
 
-/** Theme tokens for the coded phone, light and dark, from the Figma file. */
-const theme = (dark: boolean) => dark
-  ? { bg: T.bg, card: T.card, text: T.text, muted: T.muted, faint: 'rgba(243,244,250,.12)', action: T.action, over: T.over, ok: T.ok, wait: T.wait }
-  : { bg: '#f6f6f8', card: '#ffffff', text: '#111114', muted: '#5a5e70', faint: 'rgba(17,17,20,.08)', action: T.actionLight, over: '#b3142b', ok: '#1f6b34', wait: '#a06b00' };
-
 /**
- * A working model of Trakam's Home screen, coded from the Figma file.
- * Same maths as the app: what's left, the 20-cell pace bar with a ring on today, the daily average,
- * where the month will end, and cash worked out from what you count. All amounts are sample data.
+ * A working copy of Trakam's Home and Budgets screens, coded from the Figma file at the app's own size.
+ * Same maths as the app: what's left, the 20-cell pace bar with a ring on today, the daily average and
+ * cash worked out from what you count. All amounts are sample data.
  */
 const Playground = () => {
   const reduce = useReducedMotion();
@@ -37,41 +30,41 @@ const Playground = () => {
   const [sent, setSent] = useState(0); // how many sample alerts have arrived
   const [rows, setRows] = useState<Row[]>(SEED);
   const [sheet, setSheet] = useState<Row | null>(null);
+  const [banner, setBanner] = useState<Row | null>(null);
+  const [tab, setTab] = useState<'home' | 'budgets'>('home');
+  const [setupHidden, setSetupHidden] = useState(false);
   const [cashLeft, setCashLeft] = useState('');
-  const [cashSpent, setCashSpent] = useState<number | null>(null);
+  const [cashInHand, setCashInHand] = useState(CASH_IN_HAND);
   const [log, setLog] = useState('Nothing has happened yet. Send a debit alert to start.');
 
-  const c = theme(dark);
+  // A notification stays up for a few seconds, as on a phone.
+  useEffect(() => {
+    if (!banner) return;
+    const id = window.setTimeout(() => setBanner(null), 5000);
+    return () => window.clearTimeout(id);
+  }, [banner]);
+
   const byCat = useMemo(() => {
     const m: Record<string, number> = { ...START_SPEND };
     for (const r of rows) if (r.cat && !r.shownOnly) m[r.cat] = (m[r.cat] ?? 0) + r.amount;
     return m;
   }, [rows]);
-  const unsorted = rows.filter(r => !r.cat && !r.cash).reduce((a, r) => a + r.amount, 0); // starts at ₦13,500, as in the file
-  const cash = cashSpent ?? 0;
-  const spent = Object.values(byCat).reduce((a, b) => a + b, 0) + unsorted + cash;
-  const left = limit - spent;
-  const pct = spent / limit;
-  const filled = Math.min(20, Math.round(pct * 20));
-  const ring = Math.min(19, Math.max(0, Math.ceil((day / DAYS_IN_MONTH) * 20) - 1));
+  const unsorted = rows.filter(r => !r.cat).reduce((a, r) => a + r.amount, 0); // starts at ₦13,500, as in the file
+  const spent = Object.values(byCat).reduce((a, b) => a + b, 0) + unsorted;
+  const todayAdded = rows.filter(r => !r.key.startsWith('s')).reduce((a, r) => a + r.amount, 0);
   const avg = spent / day;
   const projected = avg * DAYS_IN_MONTH;
   const over = projected > limit;
-  const waiting = rows.filter(r => !r.cat && !r.cash).length;
+  const waiting = rows.filter(r => !r.cat).length;
   const nextAlert: Alert | undefined = ALERTS[sent];
-
-  const segments = [
-    ...Object.entries(byCat).sort((a, b) => b[1] - a[1]).map(([id, v]) => ({ key: id, v, color: dark ? cat(id).dark : cat(id).light })),
-    { key: 'cash', v: cash, color: dark ? '#9aa0b8' : '#7b8094' },
-    { key: 'unsorted', v: unsorted, color: c.wait },
-  ].filter(s => s.v > 0);
 
   const sendAlert = () => {
     if (!nextAlert) return;
-    // The banner shows the newest payment, so it opens on what just arrived.
-    const row: Row = { key: `a${nextAlert.id}`, merchant: nextAlert.merchant, amount: nextAlert.amount, cat: null, when: nextAlert.when, hint: nextAlert.hint };
+    const row: Row = { key: `a${nextAlert.id}`, merchant: nextAlert.merchant, amount: nextAlert.amount, cat: null, when: 'Today' };
     setRows(r => [row, ...r]);
     setSent(n => n + 1);
+    setTab('home');
+    setBanner(row);
     setLog(`A debit alert for ${naira(nextAlert.amount)} arrived from ${nextAlert.merchant}. It counts toward your total and waits for a category.`);
   };
   const choose = (row: Row, id: string) => {
@@ -82,20 +75,23 @@ const Playground = () => {
   const saveCount = () => {
     const n = Math.round(Number(cashLeft.replace(/[^\d.]/g, '')));
     if (!Number.isFinite(n) || cashLeft.trim() === '') return;
-    const leftNow = Math.min(CASH_OUT, Math.max(0, n));
-    setCashSpent(CASH_OUT - leftNow);
-    setLog(`You counted ${naira(leftNow)} left of ${naira(CASH_OUT)}, so ${naira(CASH_OUT - leftNow)} is recorded as cash spent. The withdrawal itself never counted.`);
+    const leftNow = Math.min(cashInHand, Math.max(0, n));
+    const used = cashInHand - leftNow;
+    setCashInHand(leftNow);
+    setCashLeft('');
+    if (used > 0) {
+      setRows(r => [{ key: `c${Date.now()}`, merchant: 'CASH, AS YOU COUNTED', amount: used, cat: null, when: 'Today' }, ...r]);
+      setTab('home');
+    }
+    setLog(used > 0
+      ? `You counted ${naira(leftNow)} left of ${naira(leftNow + used)}, so ${naira(used)} of cash was spent. It joins your total and waits for a category.`
+      : `You counted ${naira(leftNow)}, the same as before, so nothing changed.`);
   };
   const reset = () => {
-    setDay(TODAY); setLimit(LIMIT); setSent(0); setRows(SEED); setSheet(null); setCashLeft(''); setCashSpent(null); setDark(true);
+    setDay(TODAY); setLimit(LIMIT); setSent(0); setRows(SEED); setSheet(null); setBanner(null); setTab('home');
+    setSetupHidden(false); setCashLeft(''); setCashInHand(CASH_IN_HAND); setDark(true);
     setLog('Back to the start: Friday 11 December, ₦181,740 spent of ₦300,000.');
   };
-
-  const spring = reduce ? { duration: 0 } : { type: 'spring' as const, stiffness: 260, damping: 30 };
-  const recent: Row[] = [
-    ...(cashSpent !== null ? [{ key: 'cash', merchant: 'Cash, as you reported', amount: cashSpent, cat: null, when: 'Counted', cash: true }] : []),
-    ...rows,
-  ];
 
   const step = 'flex gap-4 border-t pt-5 pb-6';
   const num = 'flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold';
@@ -127,7 +123,7 @@ const Playground = () => {
             <div className="flex-1">
               <h3 className="text-lg font-bold" style={{ color: T.text }}>Sort it with one tap</h3>
               <p className="mt-1 text-sm leading-relaxed" style={{ color: T.muted }}>
-                Tap a payment marked <span style={{ color: T.wait }}>Needs a category</span> on the phone and pick one.
+                Tap the notification, or a payment marked <span style={{ color: T.wait }}>Needs a category</span> on the phone, and pick one.
                 {waiting > 0 && <> <strong style={{ color: T.text }}>{waiting} waiting.</strong></>}
               </p>
             </div>
@@ -136,7 +132,13 @@ const Playground = () => {
             <span className={num} style={{ background: T.card, color: T.action }}>3</span>
             <div className="flex-1">
               <h3 className="text-lg font-bold" style={{ color: T.text }}>Move through the month</h3>
-              <p className="mt-1 text-sm leading-relaxed" style={{ color: T.muted }}>Same spending, a different date. Watch the ring and the month-end figure move.</p>
+              <p className="mt-1 text-sm leading-relaxed" style={{ color: T.muted }}>
+                Same spending, a different date. The ring on{' '}
+                <button type="button" onClick={() => setTab(tab === 'budgets' ? 'home' : 'budgets')} className="font-semibold underline decoration-dotted underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8e97ff]" style={{ color: T.action }}>
+                  {tab === 'budgets' ? 'Budgets' : 'the Budgets tab'}
+                </button>{' '}
+                marks where a steady month would be today.
+              </p>
               <label className="mt-4 block">
                 <span className="flex items-baseline justify-between text-sm" style={{ color: T.muted }}>
                   <span>Today is</span>
@@ -160,19 +162,23 @@ const Playground = () => {
                   </button>
                 ))}
               </div>
+              <p className="mt-4 text-sm leading-relaxed tabular-nums" style={{ color: T.muted }} aria-live="polite">
+                At {naira(avg, 0)} a day, December ends at <strong style={{ color: over ? T.over : T.ok }}>{naira(projected)}</strong>.{' '}
+                {over ? <>That's <span style={{ color: T.over }}>{naira(projected - limit)}</span> over the limit.</> : <>That's inside the limit.</>}
+              </p>
             </div>
           </li>
           <li className={step} style={{ borderColor: T.line }}>
             <span className={num} style={{ background: T.card, color: T.action }}>4</span>
             <div className="flex-1">
               <h3 className="text-lg font-bold" style={{ color: T.text }}>Count your cash</h3>
-              <p className="mt-1 text-sm leading-relaxed" style={{ color: T.muted }}>You took out {naira(CASH_OUT)}. The reminder asks how much is left. You count, Trakam does the maths.</p>
+              <p className="mt-1 text-sm leading-relaxed" style={{ color: T.muted }}>Home says {naira(cashInHand)} in hand. Count what's really left and Trakam works out what you spent.</p>
               <form className="mt-4 flex flex-wrap items-center gap-2" onSubmit={e => { e.preventDefault(); saveCount(); }}>
                 <label className="sr-only" htmlFor="tk-cash">How much cash is left?</label>
                 <span className="relative">
                   <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 font-bold" style={{ color: T.muted }}>₦</span>
                   <input
-                    id="tk-cash" inputMode="numeric" placeholder="7,500" value={cashLeft}
+                    id="tk-cash" inputMode="numeric" placeholder="5,000" value={cashLeft}
                     onChange={e => setCashLeft(e.target.value)}
                     className="w-40 rounded-full border bg-transparent py-2.5 pl-9 pr-4 font-bold tabular-nums outline-none focus-visible:ring-2 focus-visible:ring-[#8e97ff]"
                     style={{ borderColor: T.line, color: T.text }}
@@ -182,11 +188,6 @@ const Playground = () => {
                   Save count
                 </button>
               </form>
-              {cashSpent !== null && (
-                <p className="mt-3 text-sm tabular-nums" style={{ color: T.muted }}>
-                  {naira(CASH_OUT)} − {naira(CASH_OUT - cashSpent)} left = <strong style={{ color: T.text }}>{naira(cashSpent)} spent</strong>
-                </p>
-              )}
             </div>
           </li>
         </ol>
@@ -216,193 +217,16 @@ const Playground = () => {
       {/* The coded phone */}
       <div className="order-1 lg:order-2 mx-auto lg:sticky lg:top-[4.5rem]">
         <PhoneShell width={fitPhone(360, 86, 110, 250)}>
-          <motion.div
-            className="absolute inset-0 overflow-y-auto overscroll-contain"
-            animate={{ backgroundColor: c.bg }}
-            transition={{ duration: reduce ? 0 : 0.5 }}
-            style={{ color: c.text, fontFamily: FONT, scrollbarWidth: 'none' }}
-          >
-            <div className="flex items-center justify-between px-6 pt-3 text-[13px] font-semibold"><span>9:41</span><span aria-hidden="true">●●●</span></div>
-            <div className="px-4 pb-24 pt-4">
-              <p className="text-[12px]" style={{ color: c.muted }}>{weekday(day)} {day} December</p>
-              <div className="flex items-center justify-between">
-                <p className="text-[19px] font-bold tracking-tight">Good morning, Ada</p>
-                <span className="relative flex h-9 w-9 items-center justify-center rounded-full" style={{ background: c.card }}>
-                  <Bell className="h-4 w-4" aria-hidden="true" />
-                  {waiting > 0 && (
-                    <motion.span key={waiting} initial={{ scale: reduce ? 1 : 0 }} animate={{ scale: 1 }} className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold" style={{ background: c.wait, color: '#0c1022' }}>
-                      {waiting}
-                    </motion.span>
-                  )}
-                </span>
-              </div>
-
-              {/* Left to spend */}
-              <motion.div layout className="mt-4 rounded-2xl p-4" animate={{ backgroundColor: c.card }} transition={{ duration: reduce ? 0 : 0.5 }}>
-                <div className="flex items-center justify-between text-[13px]">
-                  <span style={{ color: c.muted }}>Left to spend</span>
-                  <span className="rounded-full px-2 py-0.5 text-[11px] font-semibold" style={{ background: c.faint }}>{Math.round(pct * 100)}% spent</span>
-                </div>
-                <p className="mt-1 text-[34px] font-extrabold tracking-[-0.04em] tabular-nums" style={{ color: left < 0 ? c.over : c.text }}>
-                  {left < 0 ? '−' : ''}{naira(Math.abs(left))}
-                </p>
-                <p className="text-[12px] tabular-nums" style={{ color: c.muted }}>{naira(spent)} spent of {naira(limit)} · {DAYS_IN_MONTH - day} days to go</p>
-                <div className="relative mt-3 flex h-2 overflow-hidden rounded-full" style={{ background: c.faint }}>
-                  {segments.map(s => (
-                    <motion.span key={s.key} layout transition={spring} className="h-full" style={{ background: s.color, width: `${Math.min(100, (s.v / limit) * 100)}%` }} />
-                  ))}
-                  <motion.span className="absolute top-[-3px] h-[14px] w-[2px] rounded" animate={{ left: `${(day / DAYS_IN_MONTH) * 100}%` }} transition={spring} style={{ background: c.text }} />
-                </div>
-              </motion.div>
-
-              {/* Pace */}
-              <motion.div className="mt-3 rounded-2xl p-4" animate={{ backgroundColor: c.card }} transition={{ duration: reduce ? 0 : 0.5 }}>
-                <div className="flex items-center justify-between text-[13px]">
-                  <span className="font-semibold">Whole month</span>
-                  <span style={{ color: c.muted }}>{naira(avg, 0)} a day</span>
-                </div>
-                <div className="mt-3 flex justify-between" role="img" aria-label={`${filled} of 20 cells filled; the ring is on cell ${ring + 1}, where a steady month would be today`}>
-                  {Array.from({ length: 20 }, (_, i) => (
-                    <motion.span
-                      key={i}
-                      className="block h-[18px] w-[9px] rounded-full"
-                      animate={{
-                        backgroundColor: i < filled ? (pct > 1 ? c.over : c.action) : c.faint,
-                        boxShadow: i === ring ? `0 0 0 2px ${c.bg}, 0 0 0 3.5px ${c.text}` : '0 0 0 0px transparent',
-                      }}
-                      transition={{ duration: reduce ? 0 : 0.35, delay: reduce ? 0 : i * 0.015 }}
-                    />
-                  ))}
-                </div>
-                <p className="mt-3 text-[12px] leading-snug" style={{ color: c.muted }}>
-                  At this pace, <strong className="tabular-nums" style={{ color: over ? c.over : c.ok }}>{naira(projected)}</strong> by 31 December.{' '}
-                  {over ? <>That's <span className="tabular-nums" style={{ color: c.over }}>{naira(projected - limit)}</span> over.</> : <>That's inside your limit.</>}
-                </p>
-              </motion.div>
-
-              {/* Recent */}
-              <p className="mt-5 text-[15px] font-bold">Recent</p>
-              <ul className="mt-2 space-y-2">
-                <AnimatePresence initial={false}>
-                  {recent.map(r => {
-                    const k = r.cat ? cat(r.cat) : null;
-                    const col = r.cash ? (dark ? '#9aa0b8' : '#7b8094') : k ? (dark ? k.dark : k.light) : c.wait;
-                    const tappable = !r.cat && !r.cash;
-                    const inner = (
-                      <>
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[13px] font-bold" style={{ background: `${col}26`, color: col }}>
-                          {r.cash ? '₦' : k ? k.short[0] : '?'}
-                        </span>
-                        <span className="min-w-0 flex-1 text-left">
-                          <span className="block truncate text-[12.5px] font-semibold">{r.merchant}</span>
-                          <span className="block text-[11px]" style={{ color: k || r.cash ? c.muted : c.wait }}>
-                            {r.cash ? 'Cash, reported by you' : k ? k.name : 'Needs a category'} · {r.when}
-                          </span>
-                        </span>
-                        <span className="text-[12.5px] font-semibold tabular-nums">{naira(r.amount)}</span>
-                      </>
-                    );
-                    return (
-                      <motion.li
-                        key={r.key}
-                        layout
-                        initial={reduce ? false : { opacity: 0, y: -16, scale: 0.96 }}
-                        animate={{ opacity: 1, y: 0, scale: 1, backgroundColor: c.card }}
-                        exit={{ opacity: 0 }}
-                        transition={spring}
-                        className="rounded-xl"
-                      >
-                        {tappable ? (
-                          <button
-                            type="button" onClick={() => setSheet(r)}
-                            className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8e97ff]"
-                            style={{ boxShadow: `0 0 0 1.5px ${c.wait}66 inset` }}
-                            aria-label={`${r.merchant}, ${naira(r.amount)}, needs a category. Choose one`}
-                          >
-                            {inner}
-                          </button>
-                        ) : (
-                          <div className="flex items-center gap-3 px-3 py-2.5">{inner}</div>
-                        )}
-                      </motion.li>
-                    );
-                  })}
-                </AnimatePresence>
-              </ul>
-            </div>
-          </motion.div>
-
-          {/* New alert banner */}
-          <AnimatePresence>
-            {rows[0] && !rows[0].cat && !sheet && (
-              <motion.button
-                key={rows[0].key}
-                type="button"
-                onClick={() => setSheet(rows[0])}
-                initial={reduce ? false : { y: -90, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                exit={{ y: -90, opacity: 0 }}
-                transition={spring}
-                className="absolute inset-x-3 top-9 z-10 flex items-center gap-3 rounded-2xl px-3 py-2.5 text-left shadow-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8e97ff]"
-                style={{ background: dark ? 'rgba(30,35,66,.92)' : 'rgba(255,255,255,.95)', color: c.text, fontFamily: FONT }}
-                aria-label={`New payment: ${naira(rows[0].amount)} at ${rows[0].merchant}. Choose a category`}
-              >
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg text-[11px] font-extrabold" style={{ background: c.action, color: dark ? '#0c1022' : '#fff' }}>tk</span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[11px] font-semibold" style={{ color: c.muted }}>Trakam · now</span>
-                  <span className="block truncate text-[12.5px] font-bold">{naira(rows[0].amount, 2)} needs a category</span>
-                </span>
-              </motion.button>
-            )}
-          </AnimatePresence>
-
-          {/* Choose a category sheet */}
-          <AnimatePresence>
-            {sheet && (
-              <>
-                <motion.div key="scrim" className="absolute inset-0 z-20" style={{ background: 'rgba(5,7,18,.55)' }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setSheet(null)} />
-                <motion.div
-                  key="sheet"
-                  role="dialog" aria-modal="true" aria-label="Choose a category"
-                  initial={reduce ? false : { y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }} transition={spring}
-                  className="absolute inset-x-0 bottom-0 z-30 max-h-[82%] overflow-y-auto rounded-t-[26px] px-4 pb-6 pt-3"
-                  style={{ background: dark ? '#11152b' : '#fff', color: c.text, fontFamily: FONT }}
-                >
-                  <div className="mx-auto mb-3 h-1 w-10 rounded-full" style={{ background: c.faint }} />
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <p className="text-[26px] font-extrabold tracking-[-0.04em] tabular-nums">{naira(sheet.amount, 2)}</p>
-                      <p className="text-[11.5px]" style={{ color: c.muted }}>{sheet.merchant}, {day} Dec 2026</p>
-                    </div>
-                    <button type="button" onClick={() => setSheet(null)} className="rounded-full p-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8e97ff]" style={{ background: c.faint }} aria-label="Close">
-                      <X className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                  </div>
-                  <ul className="mt-3 grid grid-cols-2 gap-1.5">
-                    {CATEGORIES.map((k, i) => {
-                      const col = dark ? k.dark : k.light;
-                      const suggested = sheet.hint === k.id;
-                      return (
-                        <motion.li key={k.id} initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduce ? 0 : 0.05 + i * 0.02 }}>
-                          <button
-                            type="button" onClick={() => choose(sheet, k.id)}
-                            className="flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-left text-[12px] font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8e97ff]"
-                            style={{ background: suggested ? `${col}22` : c.faint, boxShadow: suggested ? `0 0 0 1.5px ${col} inset` : undefined }}
-                          >
-                            <span className="h-3 w-3 shrink-0 rounded" style={{ background: col }} />
-                            <span className="truncate">{k.name}</span>
-                          </button>
-                        </motion.li>
-                      );
-                    })}
-                  </ul>
-                  <p className="mt-3 text-[11px]" style={{ color: c.muted }}>Changing the category never changes your total.</p>
-                </motion.div>
-              </>
-            )}
-          </AnimatePresence>
+          <CodedApp
+            m={{ dark, day, limit, byCat, unsorted, spent, rows, waiting, todayAdded, cashInHand, setupHidden, tab, sheet, banner }}
+            a={{
+              setTab, openSheet: r => { setSheet(r); setBanner(null); }, closeSheet: () => setSheet(null), choose,
+              hideSetup: () => { setSetupHidden(true); setLog('Finish setting up is hidden. Every step in it is optional, so Home lets you put it away.'); },
+              count: () => { const el = document.getElementById('tk-cash'); el?.focus(); el?.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); },
+            }}
+          />
         </PhoneShell>
-        <p className="mt-4 text-center text-xs" style={{ color: T.muted }}>Coded from the Figma file. Sample amounts.</p>
+        <p className="mt-4 text-center text-xs" style={{ color: T.muted }}>Coded from the Figma file at the app's real size. Sample amounts.</p>
       </div>
     </div>
   );

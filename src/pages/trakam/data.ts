@@ -60,11 +60,11 @@ export const cat = (id: string) => CATEGORIES.find(c => c.id === id) ?? CATEGORI
 export const naira = (n: number, dp = 0) =>
   '₦' + n.toLocaleString('en-NG', { minimumFractionDigits: dp, maximumFractionDigits: dp });
 
-/** Screens exported from Figma at 393 × 852. `scroll` is the part of the screen that scrolls, in 393 units. */
-export interface Screen { src: string; alt: string; scroll?: { top: number; height: number; content: string; contentH: number } }
+/** Screens exported from Figma at 393 × 852. `scroll` is the part of the screen that scrolls, in 393 units; `stop` is how far down it goes (0 to 1). */
+export interface Screen { src: string; alt: string; scroll?: { top: number; height: number; content: string; contentH: number; stop?: number } }
 export const SCREENS = {
   home: { src: dHome, alt: 'Home: ₦118,260 left to spend, 61% of the month\'s limit spent', scroll: { top: 124, height: 651, content: cHome, contentH: 1303 } },
-  budgets: { src: dBudgets, alt: 'Budgets: the whole-month pace bar of 20 cells, with a ring on today', scroll: { top: 140, height: 635, content: cBudgets, contentH: 1456 } },
+  budgets: { src: dBudgets, alt: 'Budgets: the whole-month pace bar of 20 cells, with a ring on today', scroll: { top: 140, height: 635, content: cBudgets, contentH: 1456, stop: 0.42 } },
   insights: { src: dInsights, alt: 'Insights: a day-by-day colour strip and December so far', scroll: { top: 173, height: 602, content: cInsights, contentH: 1166 } },
   notif: { src: dNotif, alt: 'Notifications: 2 payments need a category' },
   choose: { src: dChoose, alt: 'Choose a category for ₦2,500.00, POS PURCHASE MAMA PUT' },
@@ -82,7 +82,7 @@ export const SCREENS = {
 /** Sample debit alerts, as a bank would email them. */
 export interface Alert { id: number; merchant: string; amount: number; hint: string; when: string }
 export const ALERTS: Alert[] = [
-  { id: 1, merchant: 'NETFLIX', amount: 3520, hint: 'fun', when: '12:42' },
+  { id: 1, merchant: 'SPOTIFY', amount: 1900, hint: 'fun', when: '12:42' },
   { id: 2, merchant: 'TRANSFER TO AMAKA OBI', amount: 5000, hint: 'family', when: '14:35' },
   { id: 3, merchant: 'AIRTIME TOP-UP', amount: 1000, hint: 'airtime', when: '16:10' },
   { id: 4, merchant: 'POS PURCHASE PHARMACY', amount: 4800, hint: 'health', when: '18:02' },
@@ -90,9 +90,9 @@ export const ALERTS: Alert[] = [
   { id: 6, merchant: 'ELECTRICITY TOKEN', amount: 15000, hint: 'bills', when: '20:05' },
 ];
 
-/** December so far, as on the Home screen in the file (sums to ₦181,740). */
+/** December so far, as the Home screen's bar in the file shows it (with ₦13,500 not yet sorted, ₦181,740 in all). */
 export const START_SPEND: Record<string, number> = {
-  food: 48140, shopping: 46200, bills: 30000, transport: 22000, eating: 13320, airtime: 8580,
+  food: 48140, shopping: 46200, bills: 30000, fees: 20900, eating: 13320, transport: 9680,
 };
 /** Not yet sorted: the ₦2,500 and ₦11,000 payments shown on Home in the file. */
 export const START_UNSORTED = 13500;
@@ -103,7 +103,7 @@ export const TODAY = 11;
 /** A sample December, one colour per day: the category most of that day's money went to. Days after today are empty. */
 export const MONTH: { day: number; cat: string; amount: number }[] = (
   [
-    ['food', 14200], ['transport', 8400], ['shopping', 26000], ['eating', 9300], ['food', 17600], ['fun', 9200],
+    ['food', 14200], ['transport', 8400], ['shopping', 26000], ['eating', 9300], ['food', 17600], ['fees', 9200],
     ['bills', 30000], ['food', 15300], ['shopping', 20200], ['transport', 21540], ['food', 10000],
   ] as [string, number][]
 ).map(([c, a], i) => ({ day: i + 1, cat: c, amount: a })); // sums to ₦181,740, the month so far

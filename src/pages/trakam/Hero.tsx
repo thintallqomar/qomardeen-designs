@@ -45,12 +45,13 @@ const Hero = ({ liveUrl }: { liveUrl: string }) => {
           animate={reduce ? undefined : { x: [0, -60, 0], y: [0, 60, 0] }} transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }} />
         <motion.div className="absolute bottom-[-24rem] left-1/4 h-[54rem] w-[54rem]" style={{ background: 'radial-gradient(closest-side, rgba(31,163,191,.18), transparent)', willChange: 'transform' }}
           animate={reduce ? undefined : { x: [0, 50, 0] }} transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }} />
+        <div className="absolute inset-x-0 bottom-0 h-48" style={{ background: `linear-gradient(to bottom, transparent, ${T.bg})` }} />
         <div className="absolute inset-0 opacity-[0.07]" style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,.9) 1px, transparent 1px)', backgroundSize: '26px 26px', maskImage: 'radial-gradient(ellipse at 60% 40%, black, transparent 75%)' }} />
       </div>
 
       {/* Giant wordmark behind everything */}
       <motion.p aria-hidden="true" style={{ y: wordY, willChange: 'transform' }}
-        className="pointer-events-none absolute -bottom-[0.18em] left-1/2 -z-10 -translate-x-1/2 select-none whitespace-nowrap text-[30vw] font-extrabold leading-none tracking-[-0.07em] text-transparent [-webkit-text-stroke:1px_rgba(243,244,250,0.09)]">
+        className="pointer-events-none absolute -bottom-[0.18em] left-1/2 -z-10 -translate-x-1/2 [mask-image:linear-gradient(to_bottom,black_35%,transparent_80%)] select-none whitespace-nowrap text-[30vw] font-extrabold leading-none tracking-[-0.07em] text-transparent [-webkit-text-stroke:1px_rgba(243,244,250,0.09)]">
         trakam.
       </motion.p>
 
@@ -65,13 +66,13 @@ const Hero = ({ liveUrl }: { liveUrl: string }) => {
               </span>
               Case study · a live web app I designed and shipped
             </motion.p>
-            <h1 className="mt-6 text-[clamp(3rem,min(7.5vw,11.5svh),6.5rem)] font-extrabold leading-[0.95] tracking-[-0.055em]">
-              {['Your bank', 'emails every debit.'].map((line, k) => (
-                <motion.span key={line} className="block" initial={reduce ? false : { opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1 + k * 0.12, ease: [0.16, 1, 0.3, 1] }}>
+            <h1 className="mt-6 text-[clamp(2.6rem,min(4.45vw,7.2svh),4.5rem)] font-extrabold leading-[0.98] tracking-[-0.05em]">
+              {['Your bank emails', 'every debit.'].map((line, k) => (
+                <motion.span key={line} className="block [text-wrap:balance]" initial={reduce ? false : { opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1 + k * 0.12, ease: [0.16, 1, 0.3, 1] }}>
                   {line}
                 </motion.span>
               ))}
-              <motion.span className="block" initial={reduce ? false : { opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.36, ease: [0.16, 1, 0.3, 1] }}
+              <motion.span className="block [text-wrap:balance]" initial={reduce ? false : { opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.36, ease: [0.16, 1, 0.3, 1] }}
                 style={{ background: 'linear-gradient(90deg,#8e97ff,#cf69c3 45%,#e98a2a)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }}>
                 Trakam adds it up.
               </motion.span>
@@ -104,9 +105,9 @@ const Hero = ({ liveUrl }: { liveUrl: string }) => {
           </div>
 
           {/* Inbox → phone */}
-          <div className="relative mx-auto h-[600px] w-full max-w-[560px] md:h-[min(680px,calc(100svh-10rem))] md:min-h-[500px] lg:self-start" role="img" aria-label="Debit alert emails fly out of an inbox and land in Trakam, where each one waits for a category">
+          <div className="relative mx-auto h-[calc(var(--hp)*2.2+160px)] w-full sm:h-[600px] max-w-[560px] md:h-[min(680px,calc(100svh-10rem))] md:min-h-[500px] lg:self-start" style={{ ['--hp' as string]: fitPhone(300, 64, 190, 210) }} role="img" aria-label="Debit alert emails fly out of an inbox and land in Trakam, where each one waits for a category">
             {/* The inbox pile */}
-            <div className="absolute left-0 top-10 z-10 w-[68%] sm:w-[60%]" aria-hidden="true">
+            <div className="absolute left-0 top-6 z-10 w-[82%] sm:w-[min(46%,calc(100%-var(--hp)-14px))]" aria-hidden="true">
               <p className="mb-3 flex items-center gap-2 text-xs font-semibold" style={{ color: T.muted }}><Mail className="h-3.5 w-3.5" /> Inbox · from your bank</p>
               <div className="relative h-[230px]">
                 {pile.slice().reverse().map((m, k) => {
@@ -115,7 +116,7 @@ const Hero = ({ liveUrl }: { liveUrl: string }) => {
                     <motion.div key={`${m.merchant}-${depth}`} layout
                       className="absolute inset-x-0 rounded-2xl border p-3.5 shadow-xl"
                       style={{ top: (3 - depth) * 0 + depth * 14, zIndex: 10 - depth, scale: 1 - depth * 0.05, opacity: 1 - depth * 0.22, background: 'rgba(21,26,51,.96)', borderColor: T.line }}>
-                      <MailCard m={m} />
+                      <div className="invisible"><MailCard m={m} /></div>
                     </motion.div>
                   );
                 })}
@@ -136,20 +137,20 @@ const Hero = ({ liveUrl }: { liveUrl: string }) => {
             {/* The phone */}
             <motion.div className="absolute bottom-0 right-0" style={{ y: phoneY, willChange: 'transform' }}>
               <motion.div initial={reduce ? false : { opacity: 0, y: 60, rotate: 4 }} animate={{ opacity: 1, y: 0, rotate: 0 }} transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}>
-                <PhoneShell width={fitPhone(300, 64, 190, 210)}>
+                <PhoneShell width="var(--hp)">
                   <ScreenView screen={SCREENS.home} eager />
                   <AnimatePresence>
                     <motion.div key={i}
-                      className="absolute inset-x-[4%] top-[6.5%] z-10 flex items-center gap-2.5 rounded-2xl px-3 py-2.5 shadow-2xl"
-                      style={{ background: 'rgba(30,35,66,.97)' }}
+                      className="absolute inset-x-[2.5%] top-[6.5%] z-10 flex items-center shadow-2xl"
+                      style={{ background: '#242948', gap: 'calc(var(--pw) * 0.026)', padding: 'calc(var(--pw) * 0.03) calc(var(--pw) * 0.033)', borderRadius: 'calc(var(--pw) * 0.057)', fontSize: 'calc(var(--pw) * 0.034)', lineHeight: 1.28 }}
                       initial={reduce ? false : { y: -70, opacity: 0 }}
                       animate={{ y: 0, opacity: 1 }}
-                      exit={{ y: -70, opacity: 0 }}
+                      exit={{ y: -70, opacity: 0, transition: { duration: 0.25 } }}
                       transition={{ type: 'spring', stiffness: 260, damping: 26, delay: reduce ? 0 : 0.55 }}>
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[10px] font-extrabold" style={{ background: T.action, color: '#0c1022' }}>tk</span>
-                      <span className="min-w-0">
-                        <span className="block text-[10px] font-semibold" style={{ color: T.muted }}>Trakam · now</span>
-                        <span className="block truncate text-[11.5px] font-bold">{naira(mail.amount, 2)} needs a category</span>
+                      <span className="flex shrink-0 items-center justify-center font-extrabold" style={{ width: 'calc(var(--pw) * 0.09)', height: 'calc(var(--pw) * 0.09)', borderRadius: 'calc(var(--pw) * 0.021)', background: T.action, color: '#0c1022' }}>T</span>
+                      <span className="min-w-0 flex-1">
+                        <span className="flex justify-between font-semibold">Trakam<span className="font-medium" style={{ color: T.muted }}>now</span></span>
+                        <span className="block truncate">{naira(mail.amount, 2)} at {mail.merchant}</span>
                       </span>
                     </motion.div>
                   </AnimatePresence>
@@ -158,7 +159,7 @@ const Hero = ({ liveUrl }: { liveUrl: string }) => {
             </motion.div>
 
             {/* Floating figure */}
-            <motion.div className="absolute bottom-16 left-0 z-20 rounded-2xl border px-4 py-3 shadow-2xl sm:left-6"
+            <motion.div className="absolute bottom-16 left-0 z-20 hidden rounded-2xl sm:block border px-4 py-3 shadow-2xl sm:left-6"
               style={{ background: 'rgba(21,26,51,.95)', borderColor: T.line }}
               initial={reduce ? false : { opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.1 }}>
               <p className="text-[11px] font-semibold" style={{ color: T.muted }}>Left to spend this month</p>

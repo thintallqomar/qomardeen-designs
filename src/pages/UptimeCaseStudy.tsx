@@ -230,7 +230,7 @@ const UptimeCaseStudy = () => {
                       width={390}
                       height={1195}
                       loading="lazy"
-                      className="pointer-events-none absolute -bottom-8 right-4 md:right-10 hidden sm:block w-[22%] max-w-[220px] rounded-[28px] border-[6px] border-[#0B1220] bg-white shadow-2xl"
+                      className="pointer-events-none absolute -bottom-8 right-4 hidden sm:block w-[17%] max-w-[190px] rounded-[24px] border-[6px] border-[#0B1220] bg-white shadow-2xl"
                       style={{ aspectRatio: '390 / 800', objectFit: 'cover', objectPosition: 'top' }}
                     />
                   </div>

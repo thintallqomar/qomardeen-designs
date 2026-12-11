@@ -578,10 +578,10 @@ export const TRAKAM_CASE_STUDY: BuiltInCaseStudy = {
     cardTitle: 'Trakam: a live spending tracker',
     cardNote: 'No bank login, one tap to sort each payment, a pace bar that shows where the month will end',
     role: 'Solo designer, directed the AI build',
-    platform: 'Web app for phones, light and dark',
+    platform: 'Web app, iOS and Android',
     facts: [
       { labelKey: 'role', label: 'Role', value: 'Solo designer, directed the AI build' },
-      { labelKey: 'platform', label: 'Platform', value: 'Web app for phones, light and dark' },
+      { labelKey: 'platform', label: 'Platform', value: 'Web app, iOS and Android' },
       { label: 'Status', value: 'Live. One setting still to build' },
       { label: 'Tools', value: 'Figma, Claude Design, Claude Code' },
     ],

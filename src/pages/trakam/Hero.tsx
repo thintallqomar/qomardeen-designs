@@ -15,7 +15,7 @@ const INBOX = [
 
 const FACTS = [
   ['Role', 'Solo designer, directed the AI build'],
-  ['Platform', 'Web app for phones, light and dark'],
+  ['Platform', 'Web app, iOS and Android'],
   ['Status', 'Live. One setting still to build'],
   ['Tools', 'Figma, Claude Design, Claude Code'],
 ];

@@ -23,6 +23,9 @@ export const Phone = ({ width = '300px', children, className = '', style, tone =
     >
       <div className="relative overflow-hidden" style={{ borderRadius: 'calc(var(--pw) * 0.13)', aspectRatio: aspect, background: '#f5f5f5', isolation: 'isolate' }}>
         {children}
+        {/* The Dynamic Island: 125 x 37 pt, 11 pt from the top of a 390 pt wide screen. */}
+        <span aria-hidden="true" className="pointer-events-none absolute left-1/2 z-20 -translate-x-1/2 rounded-full bg-black"
+          style={{ top: 'calc(var(--pw) * 0.94 * 11 / 390)', width: 'calc(var(--pw) * 0.94 * 125 / 390)', height: 'calc(var(--pw) * 0.94 * 37 / 390)' }} />
       </div>
     </div>
   </div>

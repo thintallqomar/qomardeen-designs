@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Bell, Moon, RotateCcw, Sun, X } from 'lucide-react';
-import { PhoneShell } from './Phone';
+import { PhoneShell, fitPhone } from './Phone';
 import {
   ALERTS, CATEGORIES, DAYS_IN_MONTH, FONT, LIMIT, START_SPEND, T, TODAY, cat, naira, type Alert,
 } from './data';
@@ -214,8 +214,8 @@ const Playground = () => {
       </div>
 
       {/* The coded phone */}
-      <div className="order-1 lg:order-2 mx-auto lg:sticky lg:top-24">
-        <PhoneShell width="min(360px, 86vw)">
+      <div className="order-1 lg:order-2 mx-auto lg:sticky lg:top-[4.5rem]">
+        <PhoneShell width={fitPhone(360, 86, 110, 250)}>
           <motion.div
             className="absolute inset-0 overflow-y-auto overscroll-contain"
             animate={{ backgroundColor: c.bg }}
@@ -343,7 +343,7 @@ const Playground = () => {
                 animate={{ y: 0, opacity: 1 }}
                 exit={{ y: -90, opacity: 0 }}
                 transition={spring}
-                className="absolute inset-x-3 top-9 z-10 flex items-center gap-3 rounded-2xl px-3 py-2.5 text-left shadow-2xl backdrop-blur focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8e97ff]"
+                className="absolute inset-x-3 top-9 z-10 flex items-center gap-3 rounded-2xl px-3 py-2.5 text-left shadow-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8e97ff]"
                 style={{ background: dark ? 'rgba(30,35,66,.92)' : 'rgba(255,255,255,.95)', color: c.text, fontFamily: FONT }}
                 aria-label={`New payment: ${naira(rows[0].amount)} at ${rows[0].merchant}. Choose a category`}
               >

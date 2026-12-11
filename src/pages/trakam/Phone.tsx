@@ -2,6 +2,15 @@ import { useEffect, type CSSProperties, type ReactNode } from 'react';
 import { motion, useMotionValue, useTransform, type MotionValue } from 'framer-motion';
 import type { Screen } from './data';
 
+/**
+ * A phone width that never lets the phone grow taller than the screen.
+ * The whole phone is about 2.1 times as tall as it is wide; `reserve` is the room kept for the nav and margins.
+ */
+export const fitPhone = (maxPx: number, vw: number, reserve: number, minPx = 0, ratio = 2.1) => {
+  const fit = `min(${maxPx}px, ${vw}vw, calc((100svh - ${reserve}px) / ${ratio}))`;
+  return minPx ? `max(${minPx}px, ${fit})` : fit;
+};
+
 /** A phone body. `width` is any CSS length; corners scale with it. */
 export const PhoneShell = ({ width = '300px', children, className = '', style, glow = true }: {
   width?: string; children: ReactNode; className?: string; style?: CSSProperties; glow?: boolean;

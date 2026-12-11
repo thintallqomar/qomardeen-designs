@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
-import { PhoneShell, ScreenView } from './Phone';
+import { PhoneShell, ScreenView, fitPhone } from './Phone';
 import { FONT, SCREENS, T, type Screen } from './data';
 
 interface Chapter {
@@ -81,9 +81,10 @@ const Pinned = () => {
       <div className="sticky top-0 flex h-screen items-center">
         <div className="container-custom grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,0.7fr)] items-center gap-12">
           {/* Chapter text */}
-          <div className="relative min-h-[22rem]">
-            <AnimatePresence mode="wait">
-              <motion.div key={ch} initial={reduce ? false : { opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, y: -30 }} transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}>
+          <div>
+           <div className="relative min-h-[23rem]">
+            <AnimatePresence initial={false}>
+              <motion.div key={ch} className="absolute inset-x-0 top-0" initial={reduce ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0, transition: { duration: 0.4, delay: 0.08, ease: [0.16, 1, 0.3, 1] } }} exit={reduce ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, y: -16, transition: { duration: 0.18 } }}>
                 <p className="flex items-center gap-3 text-sm font-semibold" style={{ color: c.accent }}>
                   <span className="tabular-nums">0{ch + 1}</span>
                   <span className="h-px w-10" style={{ background: c.accent }} />
@@ -93,6 +94,7 @@ const Pinned = () => {
                 <p className="mt-6 max-w-lg text-lg leading-relaxed" style={{ color: T.muted }}>{c.body}</p>
               </motion.div>
             </AnimatePresence>
+           </div>
             {/* Progress */}
             <ol className="mt-12 flex gap-2" aria-label="Chapters">
               {CHAPTERS.map((x, k) => (
@@ -104,28 +106,35 @@ const Pinned = () => {
             </ol>
           </div>
 
-          {/* Phone */}
-          <motion.div style={{ rotate: tilt }}>
-            <PhoneShell width="min(330px, 30vw)">
-              <AnimatePresence initial={false}>
-                <motion.div key={`${ch}-${c.mode === 'swap' && half ? 2 : 1}`} className="absolute inset-0"
-                  initial={reduce ? false : { opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.45 }}>
-                  <ScreenView screen={c.mode === 'swap' && half && c.second ? c.second : c.first} progress={c.mode === 'scroll' ? local : undefined} />
+          {/* Phone: every screen is mounted (and loaded) up front, so a chapter change is only a fade */}
+          <motion.div style={{ rotate: tilt, willChange: 'transform' }}>
+            <PhoneShell width={fitPhone(330, 30, 110, 240, 2.2)}>
+              {CHAPTERS.map((x, k) => {
+                const layers = x.mode === 'swap' && x.second ? [x.first, x.second] : [x.first];
+                return layers.map((scr, j) => {
+                  const on = k === ch && (layers.length === 1 || (j === 1) === half);
+                  return (
+                    <motion.div key={`${k}-${j}`} className="absolute inset-0" aria-hidden={!on}
+                      initial={false} animate={{ opacity: on ? 1 : 0 }} transition={{ duration: reduce ? 0 : 0.3, ease: 'easeOut' }}
+                      style={{ zIndex: on ? 2 : 1, willChange: 'opacity' }}>
+                      <ScreenView screen={scr} eager progress={x.mode === 'scroll' ? local : undefined} />
+                    </motion.div>
+                  );
+                });
+              })}
+              {CHAPTERS.map((x, k) => x.mode === 'reveal' && x.second ? (
+                <motion.div key={`r-${k}`} className="absolute inset-0" style={{ clipPath: reveal, zIndex: 3, opacity: k === ch ? 1 : 0 }} aria-hidden={k !== ch}>
+                  <ScreenView screen={x.second} eager />
                 </motion.div>
-              </AnimatePresence>
-              {c.mode === 'reveal' && c.second && (
-                <motion.div className="absolute inset-0 z-10" style={{ clipPath: reveal }}>
-                  <ScreenView screen={c.second} />
-                </motion.div>
-              )}
+              ) : null)}
             </PhoneShell>
           </motion.div>
 
           {/* Note */}
-          <div>
-            <AnimatePresence mode="wait">
-              <motion.p key={ch} initial={reduce ? false : { opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={reduce ? undefined : { opacity: 0, x: -10 }} transition={{ duration: 0.4, delay: 0.1 }}
-                className="max-w-xs rounded-2xl border p-5 text-sm leading-relaxed" style={{ borderColor: T.line, background: 'rgba(21,26,51,.6)', color: T.text }}>
+          <div className="relative min-h-[9rem]">
+            <AnimatePresence initial={false}>
+              <motion.p key={ch} initial={reduce ? false : { opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0, transition: { duration: 0.35, delay: 0.12 } }} exit={reduce ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, transition: { duration: 0.15 } }}
+                className="absolute inset-x-0 top-1/2 max-w-xs rounded-2xl border p-5 text-sm leading-relaxed" style={{ y: '-50%', borderColor: T.line, background: 'rgba(21,26,51,.6)', color: T.text }}>
                 <span className="mb-2 block h-1.5 w-8 rounded-full" style={{ background: c.accent }} />
                 {c.note}
               </motion.p>
@@ -151,11 +160,11 @@ const ChapterStack = ({ c, k }: { c: Chapter; k: number }) => {
       <p className="mt-4 leading-relaxed" style={{ color: T.muted }}>{c.body}</p>
       <p className="mt-4 text-sm" style={{ color: T.text }}>{c.note}</p>
       <div className="mt-10 flex justify-center gap-4">
-        <PhoneShell width={c.second ? 'min(200px, 42vw)' : 'min(260px, 70vw)'}>
+        <PhoneShell width={c.second ? fitPhone(200, 42, 140) : fitPhone(260, 70, 140)}>
           <ScreenView screen={c.first} progress={c.mode === 'scroll' ? local : undefined} />
         </PhoneShell>
         {c.second && (
-          <PhoneShell width="min(200px, 42vw)" className="mt-10">
+          <PhoneShell width={fitPhone(200, 42, 140)} className="mt-10">
             <ScreenView screen={c.second} />
           </PhoneShell>
         )}

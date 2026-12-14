@@ -208,8 +208,19 @@ const Projects = () => {
     };
   });
 
-  const cmsSlugs = new Set(cmsProjects.map(p => p.slug));
-  const projects = [...staticProjects.filter(p => !cmsSlugs.has(p.slug)), ...cmsProjects].filter(p => !hidden.has(p.slug));
+  // Pages built in code (UpTime, Trakam, the new WalPay) always show their own card, the same way their
+  // routes ignore an admin copy, so an old saved row can't swap in a stale cover or text.
+  const builtInSlugs = new Set(['uptime', 'trakam', 'walpay-wallet']);
+  const cmsCards = cmsProjects.filter(p => !builtInSlugs.has(p.slug));
+  const cmsSlugs = new Set(cmsCards.map(p => p.slug));
+  const projects = [...staticProjects.filter(p => !cmsSlugs.has(p.slug)), ...cmsCards].filter(p => !hidden.has(p.slug));
+  // If an admin image fails to load, fall back to the bundled cover for the same project where there is one.
+  const fallbackCover = new Map(staticProjects.map(p => [p.slug, p.thumbnail as string]));
+  const onThumbError = (slug: string) => (e: React.SyntheticEvent<HTMLImageElement>) => {
+    const img = e.currentTarget;
+    const fallback = fallbackCover.get(slug);
+    if (fallback && img.src !== new URL(fallback, window.location.href).href) img.src = fallback;
+  };
 
   const featuredProjects = projects.filter(project => project.kind === 'full' && project.featured && project.status === 'completed');
   const otherProjects = projects.filter(project => project.kind === 'other' && project.status === 'completed');
@@ -343,6 +354,7 @@ const Projects = () => {
                                 <div className="aspect-[16/10] bg-muted relative overflow-hidden">
                                   <img
                                     src={project.thumbnail}
+                                    onError={onThumbError(project.slug)}
                                     alt={project.title}
                                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                   />
@@ -423,7 +435,7 @@ const Projects = () => {
                                 className="group block w-full h-full text-left cursor-pointer rounded-2xl border border-border bg-card overflow-hidden hover:shadow-elegant transition-shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                               >
                                 <div className="aspect-[4/3] bg-muted overflow-hidden relative">
-                                  <img src={project.thumbnail} alt={project.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                                  <img src={project.thumbnail} onError={onThumbError(project.slug)} alt={project.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                                   <span className="absolute top-2.5 left-2.5 text-[10px] bg-background/90 text-foreground px-2 py-0.5 rounded-full font-medium backdrop-blur">{project.category}</span>
                                 </div>
                                 <div className="p-4">

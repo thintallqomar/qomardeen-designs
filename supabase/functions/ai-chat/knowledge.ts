@@ -76,6 +76,12 @@ export const KNOWLEDGE = `
 - Decisions visible in the design: new payments wait as "Needs a category" and changing a category never changes the total; no bank login, card spending comes only from the debit alert emails the bank already sends; a withdrawal is never counted as spending, and cash is marked as reported by the user; a 20-cell budget bar (5% each) with a ring where a steady month would be today; category colours are for data only, never on a control.
 - From the Figma file: 41 screens, each in light and dark; 44 colour tokens per theme with the same names in both; 12 category colours; 11 spacing steps and 7 radius steps; Plus Jakarta Sans for all text. No research, user numbers or results are claimed, so never invent any.
 
+# Other project: GTBank mobile dashboard redesign, practice (/projects/gtbank)
+- What: a self-initiated practice redesign of the GTBank mobile banking app's home dashboard, not work for GTBank. Role: UI/UX Designer. Shown as an audit board, a redesign board, the old and new screens, and the new screen in light and dark mode. Also posted on LinkedIn.
+- The audit found five problems: weak visual hierarchy (Fund Account, Transfer and Account Details compete with secondary shortcuts); poor transaction feedback; no grouping between balance, shortcuts and transactions; buried shortcuts (Buy Airtime, FX Sales, Near Me); redundant navigation (Finances had no active value, Transfers repeated a quick action).
+- The redesign answers each: a Quick Actions card led by Transfer; transactions as cards with direction arrows and red or green amounts; the balance on its own orange card and each section as a card; a Services grid (Near Me, Airtime/Data, Quick Credit, FX Sales, Utilities); a bottom bar of Home, Products, Payments, Cards and Profile.
+- No research, users or results were measured, so never invent any.
+
 # Other project: Leafie, a fragrance shopping app (/projects/fragrance)
 - What: Leafie (working name), a four-screen mobile shopping flow for a fragrance store, designed by Qomardeen in Figma: home/product listing, product page, checkout, payment success.
 - Listed under "Other projects", not the full case studies. A design exercise: no research, users or results to report, so never claim any.
@@ -113,6 +119,6 @@ export const KNOWLEDGE = `
 - Division of labour: Qomardeen sets the direction, chooses the visual rules, spots problems in use and decides what ships. Claude writes most of the code, translates copy, audits security and tests every change.
 
 # Site map (for navigation)
-- / Home · /projects All projects (tabs: Full case studies, Other projects, All projects) · /projects/uptime · /projects/walpay · /projects/portfolio · /projects/trakam · /projects/fragrance · /projects/wellness
+- / Home · /projects All projects (tabs: Full case studies, Other projects, All projects) · /projects/uptime · /projects/walpay · /projects/portfolio · /projects/trakam · /projects/gtbank · /projects/fragrance · /projects/wellness
 - /hire Hire (availability, direct contact with copy buttons, a Book a call pop-up, ways to work: full-time / freelance / contract, a 3-step process, FAQ) · /hire#contact contact form and direct contact · /about About · /explore Explore hub · /explore/articles Articles · /explore/thinking Thinking · /explore/architecture Architecture
 `;

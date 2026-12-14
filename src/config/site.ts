@@ -15,5 +15,6 @@ export const SITE_LANGS = ['en', 'fr', 'es', 'de', 'pt', 'ru', 'ar', 'yo', 'ha',
 export const PAGE_SOCIAL_IMAGES: Record<string, { src: string; alt: string }> = {
   '/projects/trakam': { src: '/og/trakam.jpg', alt: 'Trakam, a spending tracker: the Home and Budgets screens' },
   '/projects/uptime': { src: '/og/uptime.jpg', alt: 'UpTime CMMS case study: the redesigned dashboard beside the offline task checklist on a phone' },
+  '/projects/gtbank': { src: '/og/gtbank.jpg', alt: 'GTBank dashboard redesign: the old home screen beside the redesigned one on GTCO orange' },
   '/projects/walpay-wallet': { src: '/og/walpay.jpg', alt: 'WalPay: Pounds stay pounds. A multi-currency wallet for sending money home' },
 };

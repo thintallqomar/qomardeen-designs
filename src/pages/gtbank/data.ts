@@ -10,7 +10,7 @@ import after from '@/assets/gtbank/after.webp';
 /** Warm paper and ink, with GTCO's own orange as the one loud colour. */
 export const G = {
   paper: '#f3ede4',
-  paperDeep: '#e9dfd0',
+  paperDeep: '#ece4d7',
   card: '#fbf8f3',
   ink: '#1a1410',
   body: '#4a3f36',
@@ -40,16 +40,19 @@ export const SEO = {
 /** The LinkedIn post saved with the admin copy of this project. */
 export const POST_URL = 'https://lnkd.in/p/eNGYQAe5';
 
-/** Each phone screen as an image, with its pixel size so pins can sit on it in percentages. */
+/**
+ * Each phone screen as an image, with its pixel size. `inner` is where the screen sits inside the phone frame,
+ * in % of the image width, so a close-up can leave the frame out.
+ */
 export const SCREENS = {
-  before: { src: before, w: 524, h: 1100, alt: 'The current GTBank dashboard: a ₦69.34 balance, three action chips, a row of shortcuts, an empty transaction history, an investments banner, and five tabs including Transfers and Finances' },
-  after: { src: after, w: 520, h: 1203, alt: 'The redesigned dashboard: an orange balance card, a Quick Actions card led by Transfer, a six-tile Services grid, transaction cards in red and green, and tabs for Home, Products, Payments, Cards and Profile' },
+  before: { src: before, w: 524, h: 1100, inner: { x: 2.9, w: 93.9 }, bg: '#f2f4f5', alt: 'The current GTBank dashboard: a ₦69.34 balance, three action chips, a row of shortcuts, an empty transaction history, an investments banner, and five tabs including Transfers and Finances' },
+  after: { src: after, w: 520, h: 1203, inner: { x: 2.7, w: 94.8 }, bg: '#f8fafb', alt: 'The redesigned dashboard: an orange balance card, a Quick Actions card led by Transfer, a six-tile Services grid, transaction cards in red and green, and tabs for Home, Products, Payments, Cards and Profile' },
 } as const;
 
 export type Finding = {
-  /** Where the problem sits on the old screen and the answer sits on the new one, in % of the phone image. */
-  pinBefore: { x: number; y: number };
-  pinAfter: { x: number; y: number };
+  /** The strip of the old screen that shows the problem and of the new screen that shows the fix: top and height in % of the image. */
+  cropBefore: { y: number; h: number };
+  cropAfter: { y: number; h: number };
   problem: string;
   problemBody: string;
   fix: string;
@@ -58,35 +61,35 @@ export type Finding = {
 
 export const FINDINGS: Finding[] = [
   {
-    pinBefore: { x: 93, y: 26 }, pinAfter: { x: 93, y: 33.6 },
+    cropBefore: { y: 11.4, h: 20 }, cropAfter: { y: 29.9, h: 14.1 },
     problem: 'Weak visual hierarchy',
     problemBody: 'Fund Account, Transfer and Account Details compete with the secondary shortcuts, so nothing reads as the main action.',
     fix: 'Streamlined quick actions',
     fixBody: 'A dedicated Quick Actions card, with Transfer as the one filled button and Add Money and Account Details beside it.',
   },
   {
-    pinBefore: { x: 93, y: 55 }, pinAfter: { x: 93, y: 72.6 },
+    cropBefore: { y: 50.5, h: 16.8 }, cropAfter: { y: 69.4, h: 17 },
     problem: 'Poor transaction feedback',
     problemBody: 'The transactions preview offers little guidance, and an empty list just says there is nothing to show.',
     fix: 'Clearer transactions',
     fixBody: 'Each transaction is its own card, with an arrow for direction, the amount in red or green, and its status.',
   },
   {
-    pinBefore: { x: 86, y: 19.5 }, pinAfter: { x: 93, y: 14.4 },
+    cropBefore: { y: 11.4, h: 39.6 }, cropAfter: { y: 13.3, h: 31.6 },
     problem: 'Lack of sectional grouping',
     problemBody: 'Balance, shortcuts and transactions blend together, which makes the screen hard to scan.',
     fix: 'Card-based layout',
     fixBody: 'The balance sits on its own orange card, and every section after it is a separate card with clear space around it.',
   },
   {
-    pinBefore: { x: 93, y: 41.5 }, pinAfter: { x: 93, y: 48.9 },
+    cropBefore: { y: 33.2, h: 15.9 }, cropAfter: { y: 45.3, h: 22.4 },
     problem: 'Buried shortcuts',
     problemBody: 'Buy Airtime, FX Sales and Near Me fade into the background and are easy to miss.',
     fix: 'Services you can find',
     fixBody: 'Near Me, Airtime/Data, Quick Credit, FX Sales and Utilities each get a tile in one Services grid.',
   },
   {
-    pinBefore: { x: 79, y: 89.4 }, pinAfter: { x: 50, y: 88.7 },
+    cropBefore: { y: 90, h: 7.2 }, cropAfter: { y: 87.7, h: 7.1 },
     problem: 'Redundant navigation',
     problemBody: 'Finances has no active value, and Transfers repeats an action already on the screen.',
     fix: 'A leaner bottom bar',

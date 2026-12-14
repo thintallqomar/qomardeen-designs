@@ -21,6 +21,7 @@ import fragranceCover from '@/assets/fragrance/card.webp';
 import wellnessCover from '@/assets/wellness/card.webp';
 import trakamCover from '@/assets/trakam/card.webp';
 import walpayNewCover from '@/assets/walpay/card-new.webp';
+import gtbankCover from '@/assets/gtbank/card.webp';
 
 const ease = [0.25, 0.1, 0.25, 1] as const;
 
@@ -157,6 +158,24 @@ const Projects = () => {
       slug: 'wellness',
       route: '/projects/wellness'
     },
+    {
+      id: 8,
+      title: "GTBank: a mobile dashboard redesign",
+      context: "A practice redesign: a UX audit of the home screen, five problems found and five fixes.",
+      role: "UI/UX Designer",
+      keyDecisions: "One clear primary action, transactions as cards, services out of hiding, a leaner bottom bar",
+      thumbnail: gtbankCover,
+      liveUrl: "",
+      technologies: ["UI/UX", "Mobile", "Fintech"],
+      category: "Product UI Redesign",
+      status: "completed",
+      featured: false,
+      isLive: false,
+      hasPage: true,
+      kind: 'other' as const,
+      slug: 'gtbank',
+      route: '/projects/gtbank'
+    },
   ];
 
   // CMS-authored case studies (published), mapped to the same card shape.
@@ -165,7 +184,9 @@ const Projects = () => {
     queryFn: () => fetchPublished('case_study'),
   });
 
-  const cmsProjects = cmsItems.map((item, i) => {
+  // Admin copies that a built-in page has replaced: the built-in card stands in for them.
+  const replacedByBuiltIn = new Set(['gtbank-mobile-dashboard-redesign-practice']);
+  const cmsProjects = cmsItems.filter(item => !replacedByBuiltIn.has(item.slug)).map((item, i) => {
     const body = (item.body_json as CaseStudyBody | null) ?? null;
     return {
       id: `cms-${item.id}`,

@@ -187,7 +187,7 @@ export async function clearSiteSetting(key: SiteKey) {
 }
 
 /* ── On / off for projects ────────────────────────────────────────────────────────────────
- * UpTime, both WalPay pages, "This portfolio", Trakam, Leafie and Unwind are built into the site (not stored in the database),
+ * UpTime, both WalPay pages, "This portfolio", Trakam, the GTBank redesign, Leafie and Unwind are built into the site (not stored in the database),
  * so their on/off switch is kept here: a list of the project addresses (slugs) that are off.
  * Visitors can read this list, so every page that shows projects can leave them out.
  */
@@ -197,6 +197,7 @@ export const BUILT_IN_PROJECTS = [
   { slug: 'walpay-wallet', title: 'WalPay (new case study)' },
   { slug: 'portfolio', title: 'This portfolio' },
   { slug: 'trakam', title: 'Trakam (spending tracker)' },
+  { slug: 'gtbank', title: 'GTBank dashboard redesign (practice)' },
   { slug: 'fragrance', title: 'Leafie (fragrance app)' },
   { slug: 'wellness', title: 'Unwind (mood & mindfulness app)' },
 ] as const;

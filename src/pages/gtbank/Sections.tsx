@@ -10,6 +10,17 @@ import { FINDINGS, G, MONO, POST_URL, SANS, SCREENS, SERIF, VERDICT } from './da
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
+/*
+ * Phone sizes that never outgrow the screen height. A phone image is 520 x 1203, so its width is 0.432 of its height.
+ * Each reserve is the height kept free for the menu bar, labels and buttons around that phone.
+ */
+const fit = (maxPx: number, vw: number, reservePx: number, ratio = 0.432) => `min(${maxPx}px, ${vw}vw, calc((100svh - ${reservePx}px) * ${ratio}))`;
+/** Hero: the redesign phone is 54% of this box and 1.25 times the box's width tall. */
+const HERO_W = fit(560, 92, 150, 0.8);
+/** Audit: the toggle sits above the phone, and on wide screens the phone stays in view while the list scrolls. */
+const AUDIT_W = fit(360, 82, 170);
+const MODES_W = fit(360, 82, 140);
+
 const Kicker = ({ children, color = G.orangeText }: { children: ReactNode; color?: string }) => (
   <p className="text-xs font-medium uppercase tracking-[0.22em]" style={{ fontFamily: MONO, color }}>{children}</p>
 );
@@ -81,7 +92,7 @@ export const Hero = () => {
         </div>
 
         {/* Before, faded and tilted, behind the redesign on GTCO orange. */}
-        <div className="relative mx-auto flex w-full max-w-[560px] items-center justify-center py-6" aria-hidden="true">
+        <div className="relative mx-auto flex w-full items-center justify-center py-6" style={{ maxWidth: HERO_W }} aria-hidden="true">
           <span className="absolute right-[-12%] top-1/2 aspect-square w-[95%] -translate-y-1/2 rounded-full" style={{ background: G.orange }} />
           <motion.figure
             className="relative z-0 -mr-[14%] w-[46%] -rotate-[5deg]"
@@ -189,9 +200,9 @@ export const Audit = () => {
           </p>
         </Rise>
 
-        <div className="mt-14 grid items-start gap-10 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:gap-20">
+        <div className="mt-14 grid items-start gap-10 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-20">
           {/* The phone, with a pin on each finding. Same frame height in both modes, so the page doesn't jump. */}
-          <div className="mx-auto w-full max-w-[min(340px,82vw)] lg:sticky lg:top-24 lg:max-w-none">
+          <div className="mx-auto w-full lg:sticky lg:top-20" style={{ maxWidth: AUDIT_W, width: AUDIT_W }}>
             <div className="mb-6 flex justify-center lg:justify-start">{toggle}</div>
             <div className="relative" style={{ aspectRatio: `${SCREENS.after.w} / ${SCREENS.after.h}` }}>
               <AnimatePresence mode="wait" initial={false}>
@@ -357,7 +368,7 @@ export const Modes = () => {
           </p>
         </Rise>
 
-        <div className="mx-auto w-full max-w-[min(360px,82vw)]">
+        <div className="mx-auto w-full" style={{ maxWidth: MODES_W }}>
           <div className="relative select-none" style={{ aspectRatio: '520 / 1203' }}>
             <img src={light} alt="The redesigned dashboard in light mode" width={520} height={1203} loading="lazy" className="absolute inset-0 h-full w-full" draggable={false} />
             <img

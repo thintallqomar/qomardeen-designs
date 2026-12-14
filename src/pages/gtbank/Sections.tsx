@@ -135,14 +135,18 @@ export const Hero = () => {
 
 type Screen = (typeof SCREENS)[keyof typeof SCREENS];
 
+/** Width over height of a close-up strip, without the phone frame. */
+const stripAspect = (screen: Screen, crop: { y: number; h: number }) => (screen.w * screen.inner.w) / (screen.h * crop.h);
+
 /**
  * A close-up of one strip of a phone screen, cut from the full image with CSS, without the phone frame.
- * It sits on a tinted panel and scales to fit it, so every finding keeps the same panel size and the page never jumps.
+ * It sits on a tinted panel and scales to fit it. Both panels of a finding share one shape (`box`),
+ * taken from the taller strip, so the strips fill their panels and sit level with each other.
  */
-const CloseUp = ({ screen, crop, alt, tint }: { screen: Screen; crop: { y: number; h: number }; alt: string; tint: string }) => {
-  const aspect = (screen.w * screen.inner.w) / (screen.h * crop.h);
+const CloseUp = ({ screen, crop, alt, tint, box }: { screen: Screen; crop: { y: number; h: number }; alt: string; tint: string; box: number }) => {
+  const aspect = stripAspect(screen, crop);
   return (
-    <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] sm:aspect-[3/2]" style={{ background: tint }}>
+    <div className="relative overflow-hidden rounded-[1.5rem]" style={{ background: tint, aspectRatio: box.toFixed(3) }}>
       <div className="absolute inset-4 flex items-center justify-center sm:inset-7" style={{ containerType: 'size' }}>
         <div
           role="img"
@@ -183,6 +187,8 @@ export const Audit = () => {
   const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
   const f = FINDINGS[active];
+  /* The panel shape follows the taller of the two strips, kept between a square-ish and a wide panel. */
+  const box = Math.min(2.6, Math.max(1.15, Math.min(stripAspect(SCREENS.before, f.cropBefore), stripAspect(SCREENS.after, f.cropAfter)) * 1.06));
   const last = FINDINGS.length - 1;
   const go = (i: number) => setActive(Math.min(last, Math.max(0, i)));
   const fade = reduce
@@ -256,7 +262,7 @@ export const Audit = () => {
                   <Tag tone="ink">Before</Tag>
                   <span className="text-xs" style={{ fontFamily: MONO, color: G.muted }}>Problem {pad(active + 1)}</span>
                 </div>
-                <CloseUp screen={SCREENS.before} crop={f.cropBefore} tint="#e4ddd2" alt={`The old GTBank dashboard, close up: ${f.problem.toLowerCase()}`} />
+                <CloseUp screen={SCREENS.before} crop={f.cropBefore} tint="#e4ddd2" box={box} alt={`The old GTBank dashboard, close up: ${f.problem.toLowerCase()}`} />
               </div>
               <div className="pb-6 lg:col-start-1 lg:row-start-2 lg:pb-0">
                 <h3 className="text-[clamp(1.75rem,2.6vw,2.4rem)] leading-[1.05]" style={{ fontFamily: SERIF }}>{f.problem}</h3>
@@ -276,7 +282,7 @@ export const Audit = () => {
                   <Tag tone="orange">After</Tag>
                   <span className="text-xs" style={{ fontFamily: MONO, color: G.orangeText }}>Fix {pad(active + 1)}</span>
                 </div>
-                <CloseUp screen={SCREENS.after} crop={f.cropAfter} tint={G.orangeSoft} alt={`The redesigned dashboard, close up: ${f.fix.toLowerCase()}`} />
+                <CloseUp screen={SCREENS.after} crop={f.cropAfter} tint={G.orangeSoft} box={box} alt={`The redesigned dashboard, close up: ${f.fix.toLowerCase()}`} />
               </div>
               <div className="lg:col-start-2 lg:row-start-2">
                 <h3 className="text-[clamp(1.75rem,2.6vw,2.4rem)] leading-[1.05]" style={{ fontFamily: SERIF }}>

@@ -89,7 +89,7 @@ export const FINDINGS: Finding[] = [
     fixBody: 'Near Me, Airtime/Data, Quick Credit, FX Sales and Utilities each get a tile in one Services grid.',
   },
   {
-    cropBefore: { y: 90, h: 7.2 }, cropAfter: { y: 87.7, h: 7.1 },
+    cropBefore: { y: 80, h: 16 }, cropAfter: { y: 80, h: 15.5 },
     problem: 'Redundant navigation',
     problemBody: 'Finances has no active value, and Transfers repeats an action already on the screen.',
     fix: 'A leaner bottom bar',

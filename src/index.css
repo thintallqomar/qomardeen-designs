@@ -1577,4 +1577,14 @@ html { position: relative; }
 }
 .welcome-split__lines { font-size: clamp(0.62rem, 2.6vw, 1rem); line-height: 1.6; white-space: pre; }
 .welcome-split__knob { width: clamp(3.5rem, 14vw, 5.5rem); height: clamp(3.5rem, 14vw, 5.5rem); font-size: clamp(0.95rem, 3.6vw, 1.35rem); }
+.welcome-split__seam { background: hsl(var(--foreground) / 0.5); }
+.welcome-split__flyer {
+  position: fixed; margin: 0; white-space: pre; pointer-events: none;
+  transform-origin: 0 0; will-change: transform; z-index: 1;
+}
+.welcome-split__caret {
+  display: inline-block; width: 0.55em; height: 1.1em; margin-left: 1px; vertical-align: -0.2em;
+  background: #30d5e8; animation: welcome-caret 0.9s steps(1) infinite;
+}
+@keyframes welcome-caret { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .welcome-split { display: none; } }

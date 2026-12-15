@@ -1,12 +1,14 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import trakamDark from '@/assets/trakam/x/d-home.webp';
+import trakamLight from '@/assets/trakam/x/l-home.webp';
 
 /**
  * Welcome screen: "the split".
  * The screen opens as two halves, a design canvas (left) and a code editor (right), with the portrait's round
- * handle in the middle counting to 100. While it counts, the headline in the design frame breaks into letters
- * that fly across the seam and land in the code as the argument of build(); the answer, the second half of the
- * tagline, then types itself out. The halves slide apart, and the handle and seam travel down and settle exactly
+ * handle in the middle counting to 100. The design side holds a real screen from Trakam under the first half of
+ * the tagline. While the handle counts, the screen breaks into tiles that fly across the seam and become the code
+ * for its "Left to spend" card, line by line; the second half of the tagline then types itself out. The halves slide apart, and the handle and seam travel down and settle exactly
  * on the portrait's own handle and divider, so the welcome screen hands straight over to the hero.
  *
  * Shown at most once per browser visit, and only when the visitor's first page is Home. Never shown when the
@@ -15,10 +17,13 @@ import { useTranslation } from 'react-i18next';
  */
 
 const SEEN_KEY = 'qt-welcome-seen';
-const COUNT_MS = 1300;
-const FLY_START = 250;
-const FLY_MS = 520;
-const FLY_STAGGER = 22;
+const COUNT_MS = 1600;
+const FLY_START = 200;
+const FLY_MS = 620;
+const ROW_GAP = 55;
+const COLS = 6;
+const ROWS = 13;
+const IMG_WAIT = 700;
 const TYPE_MS = 18;
 const OPEN_MS = 750;
 const EASE = 'cubic-bezier(.7,0,.2,1)';
@@ -43,6 +48,28 @@ function decideOnce(): boolean {
 // Decided when the app starts, so moving to Home later in the visit never shows it.
 let pending = decideOnce();
 
+// The Trakam screen for the current theme, fetched as early as possible so it is ready when the tiles fly.
+const screenSrc = () =>
+  typeof document !== 'undefined' && document.documentElement.classList.contains('light') ? trakamLight : trakamDark;
+let screenReady: Promise<boolean> = Promise.resolve(false);
+function preloadScreen() {
+  const img = new Image();
+  img.src = screenSrc();
+  screenReady = (img.decode ? img.decode() : new Promise<void>((ok, no) => { img.onload = () => ok(); img.onerror = no; }))
+    .then(() => true, () => false);
+}
+if (pending) preloadScreen();
+
+// The code the Trakam screen becomes: its "Left to spend" card, as it reads on screen.
+const CODE: { text: string; cls: string }[][] = [
+  [{ text: '// trakam / Home.tsx', cls: 'text-[#7f8ea3]' }],
+  [{ text: '<', cls: 'text-[#7f8ea3]' }, { text: 'Card', cls: 'text-[#ffcb6b]' }, { text: '>', cls: 'text-[#7f8ea3]' }],
+  [{ text: '  <', cls: 'text-[#7f8ea3]' }, { text: 'h3', cls: 'text-[#f07178]' }, { text: '>', cls: 'text-[#7f8ea3]' }, { text: 'Left to spend', cls: '' }, { text: '</', cls: 'text-[#7f8ea3]' }, { text: 'h3', cls: 'text-[#f07178]' }, { text: '>', cls: 'text-[#7f8ea3]' }],
+  [{ text: '  <', cls: 'text-[#7f8ea3]' }, { text: 'Amount', cls: 'text-[#ffcb6b]' }, { text: ' ngn', cls: 'text-[#c792ea]' }, { text: '={', cls: 'text-[#7f8ea3]' }, { text: '118260', cls: 'text-[#f78c6c]' }, { text: '} />', cls: 'text-[#7f8ea3]' }],
+  [{ text: '  <', cls: 'text-[#7f8ea3]' }, { text: 'Bar', cls: 'text-[#ffcb6b]' }, { text: ' spent', cls: 'text-[#c792ea]' }, { text: '={', cls: 'text-[#7f8ea3]' }, { text: '0.61', cls: 'text-[#f78c6c]' }, { text: '} />', cls: 'text-[#7f8ea3]' }],
+  [{ text: '</', cls: 'text-[#7f8ea3]' }, { text: 'Card', cls: 'text-[#ffcb6b]' }, { text: '>', cls: 'text-[#7f8ea3]' }],
+];
+
 type Segmenter = new (l: string, o: { granularity: string }) => { segment(s: string): Iterable<{ segment: string }> };
 
 /** Letters for most languages; whole words where letters join up (Arabic), so they keep their shapes in flight. */
@@ -65,6 +92,104 @@ function findPortraitHandle(): { handle: DOMRect; seam: DOMRect } | null {
   return null;
 }
 
+// Faint code that drifts up behind the editor: the kind of thing the site is made of.
+const RAIN = [
+  "import { motion } from 'framer-motion';",
+  "export const tokens = {",
+  "  primary: 'hsl(185 84% 55%)',",
+  "  radius: '9999px',",
+  "  space: [4, 8, 12, 16, 24, 32],",
+  "};",
+  "",
+  "function Hero({ portrait }: Props) {",
+  "  const { t } = useTranslation();",
+  "  return (",
+  "    <section className=\"hero\">",
+  "      <Badge>{t('hero.open')}</Badge>",
+  "      <h1>{t('hero.name')}</h1>",
+  "      <SplitPortrait src={portrait} />",
+  "    </section>",
+  "  );",
+  "}",
+  "",
+  "const flow = research().then(wireframe)",
+  "  .then(prototype).then(test);",
+  "",
+  "await ship(flow, { a11y: true });",
+  "git commit -m \"design → code\"",
+  "",
+];
+
+function DesignBackdrop() {
+  return (
+    <div className="welcome-ds" aria-hidden="true">
+      <i className="welcome-ds__glow welcome-ds__glow--a" />
+      <i className="welcome-ds__glow welcome-ds__glow--b" />
+      <i className="welcome-ds__ruler welcome-ds__ruler--x" />
+      <i className="welcome-ds__ruler welcome-ds__ruler--y" />
+
+      {/* A status pill, like the hero's */}
+      <div className="welcome-ds__ghost welcome-ds__pill" style={{ top: '11%', left: '12%' }}>
+        <i className="welcome-ds__dot" /><i className="welcome-ds__bar" style={{ width: '4.5em' }} />
+      </div>
+
+      {/* A button being laid out, with its spacing guide */}
+      <div className="welcome-ds__ghost welcome-ds__btn welcome-ds--wide" style={{ top: '46%', left: '4%', animationDelay: '-2s' }}>
+        <i className="welcome-ds__bar welcome-ds__bar--on" style={{ width: '5.5em' }} />
+        <span className="welcome-ds__redline">24</span>
+      </div>
+
+      {/* A case-study card wireframe */}
+      <div className="welcome-ds__ghost welcome-ds__card welcome-ds--wide" style={{ bottom: '13%', right: '10%', animationDelay: '-4s' }}>
+        <div className="welcome-ds__img" />
+        <i className="welcome-ds__bar" style={{ width: '70%' }} />
+        <i className="welcome-ds__bar" style={{ width: '45%' }} />
+      </div>
+
+      {/* A pen-tool curve with its anchors */}
+      <svg className="welcome-ds__ghost welcome-ds__pen welcome-ds--wide" viewBox="0 0 160 90" style={{ top: '9%', right: '7%', animationDelay: '-6s' }}>
+        <path d="M10 70 C 50 0, 100 100, 150 25" fill="none" />
+        <line x1="10" y1="70" x2="50" y2="0" /><line x1="150" y1="25" x2="100" y2="100" />
+        <rect x="6" y="66" width="8" height="8" /><rect x="146" y="21" width="8" height="8" />
+        <circle cx="50" cy="0" r="3" /><circle cx="100" cy="100" r="3" />
+      </svg>
+
+      {/* The palette */}
+      <div className="welcome-ds__swatches" style={{ bottom: '7%', left: '9%' }}>
+        {['--background', '--foreground', '--primary', '--accent'].map(v => (
+          <i key={v} style={{ background: `hsl(var(${v}))` }} />
+        ))}
+      </div>
+
+      {/* A collaborator's cursor that drags into the frame */}
+      <div className="welcome-ds__cursor">
+        <svg viewBox="0 0 16 20" width="16" height="20"><path d="M1 1 L1 16 L5 12 L8 19 L11 18 L8 11 L14 11 Z" /></svg>
+        <span>Qomardeen</span>
+      </div>
+    </div>
+  );
+}
+
+function CodeBackdrop() {
+  const rain = RAIN.join('\n');
+  return (
+    <div className="welcome-cb" aria-hidden="true">
+      <i className="welcome-cb__glow" />
+      <div className="welcome-cb__tabs">
+        <span className="welcome-cb__tab is-on">Home.tsx</span>
+        <span className="welcome-cb__tab welcome-ds--wide">tokens.ts</span>
+      </div>
+      <div className="welcome-cb__rain"><pre>{rain + '\n' + rain}</pre></div>
+      <div className="welcome-cb__gutter">
+        {Array.from({ length: 70 }, (_, i) => <span key={i}>{i + 1}</span>)}
+      </div>
+      <div className="welcome-cb__minimap welcome-ds--wide">
+        {RAIN.map((l, i) => <i key={i} style={{ width: `${Math.min(100, l.length * 2.2)}%` }} />)}
+      </div>
+    </div>
+  );
+}
+
 type Phase = 'count' | 'open';
 type Landing = { dx: number; dy: number; scale: number; seamTop: number; seamHeight: number } | null;
 
@@ -78,11 +203,12 @@ const WelcomeSplit = () => {
 
   const flyLayer = useRef<HTMLDivElement>(null);
   const knobRef = useRef<HTMLDivElement>(null);
-  const srcRefs = useRef<(HTMLSpanElement | null)[]>([]);
-  const dstRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const tileRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const lineRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const screen = useMemo(() => screenSrc(), []);
 
   const lang = i18n.resolvedLanguage || i18n.language || 'en';
-  const line1 = useMemo(() => pieces(t('hero.headline1'), lang), [t, lang]);
+  const line1 = t('hero.headline1');
   const line2 = useMemo(() => pieces(t('hero.headline2'), lang), [t, lang]);
 
   useEffect(() => {
@@ -118,14 +244,19 @@ const WelcomeSplit = () => {
     };
   }, [show]);
 
-  // The headline flies from the design frame into the code, letter by letter, then the answer types itself.
+  // The Trakam screen breaks into tiles that fly into the editor and become its code, then the answer types itself.
   useEffect(() => {
     if (!show || phase !== 'count') return;
     const timers: number[] = [];
     const anims: Animation[] = [];
     const layer = flyLayer.current;
     let typeTimer = 0;
+    let cancelled = false;
 
+    const showLine = (i: number) => {
+      const el = lineRefs.current[i];
+      if (el && el.style.opacity !== '1') { el.style.opacity = '1'; el.classList.add('is-new'); }
+    };
     const startTyping = () => {
       let i = 0;
       typeTimer = window.setInterval(() => {
@@ -137,66 +268,70 @@ const WelcomeSplit = () => {
         }
       }, TYPE_MS);
     };
+    // Without the picture (slow network, no animation support) the code still writes itself, line by line.
+    const plain = () => {
+      CODE.forEach((_, i) => timers.push(window.setTimeout(() => showLine(i), i * 90)));
+      timers.push(window.setTimeout(startTyping, CODE.length * 90 + 60));
+    };
 
-    timers.push(window.setTimeout(() => {
-      if (!layer || typeof Element.prototype.animate !== 'function') {
-        dstRefs.current.forEach(d => d && (d.style.opacity = '1'));
-        startTyping();
-        return;
-      }
+    const fly = () => {
+      if (cancelled) return;
+      if (!layer || typeof Element.prototype.animate !== 'function') { plain(); return; }
+      const lines = lineRefs.current.map(l => l?.getBoundingClientRect());
       let last = 0;
-      let k = 0;
-      line1.forEach((piece, i) => {
-        const src = srcRefs.current[i];
-        const dst = dstRefs.current[i];
-        if (!dst) return;
-        if (!src || !piece.trim()) { dst.style.opacity = '1'; return; }
-        const a = src.getBoundingClientRect();
-        const b = dst.getBoundingClientRect();
-        const from = getComputedStyle(src);
-        const scale = parseFloat(getComputedStyle(dst).fontSize) / Math.max(1, parseFloat(from.fontSize));
-        const fly = document.createElement('span');
-        fly.textContent = piece;
-        fly.className = 'welcome-split__flyer';
-        Object.assign(fly.style, {
-          left: `${a.left}px`, top: `${a.top}px`, fontFamily: from.fontFamily, fontSize: from.fontSize,
-          fontWeight: from.fontWeight, lineHeight: from.lineHeight, letterSpacing: from.letterSpacing,
-        });
-        layer.appendChild(fly);
-        const dx = b.left - a.left;
-        const dy = b.top - a.top;
-        const delay = k * FLY_STAGGER;
-        k += 1;
+      tileRefs.current.forEach((tile, idx) => {
+        if (!tile) return;
+        const r = Math.floor(idx / COLS);
+        const c = idx % COLS;
+        const lineIdx = Math.min(CODE.length - 1, Math.floor((r / ROWS) * CODE.length));
+        const target = lines[lineIdx];
+        if (!target) return;
+        const a = tile.getBoundingClientRect();
+        const clone = tile.cloneNode() as HTMLDivElement;
+        clone.className = 'welcome-split__tile-fly';
+        Object.assign(clone.style, { left: `${a.left}px`, top: `${a.top}px`, width: `${a.width}px`, height: `${a.height}px` });
+        layer.appendChild(clone);
+        // Land somewhere along the line it becomes.
+        const tx = target.left + target.width * ((c + 0.5) / COLS) - (a.left + a.width / 2);
+        const ty = target.top + target.height / 2 - (a.top + a.height / 2);
+        const delay = r * ROW_GAP + ((c * 37 + r * 13) % 50);
         last = Math.max(last, delay + FLY_MS);
-        const anim = fly.animate(
+        const anim = clone.animate(
           [
-            { transform: 'translate(0,0) scale(1)', color: from.color },
-            { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 40}px) scale(${(1 + scale) / 2}) rotate(-6deg)`, offset: 0.5 },
-            { transform: `translate(${dx}px, ${dy}px) scale(${scale})`, color: '#30d5e8' },
+            { transform: 'translate(0,0) scale(1) rotate(0)', opacity: 1, filter: 'saturate(1)', borderRadius: '0px' },
+            { transform: `translate(${tx * 0.45}px, ${ty * 0.45 - 30 - c * 4}px) scale(0.6) rotate(${(c - 2.5) * 8}deg)`, opacity: 1, offset: 0.45 },
+            { transform: `translate(${tx}px, ${ty}px) scale(0.12) rotate(${(c - 2.5) * 14}deg)`, opacity: 0, filter: 'saturate(0) brightness(2)', borderRadius: '50%' },
           ],
           { duration: FLY_MS, delay, easing: EASE, fill: 'both' },
         );
         anims.push(anim);
-        timers.push(window.setTimeout(() => { src.style.opacity = '0'; }, delay));
-        anim.onfinish = () => { dst.style.opacity = '1'; fly.remove(); };
+        timers.push(window.setTimeout(() => { tile.style.opacity = '0'; }, delay));
+        timers.push(window.setTimeout(() => showLine(lineIdx), delay + FLY_MS * 0.8));
+        anim.onfinish = () => clone.remove();
       });
-      timers.push(window.setTimeout(startTyping, last + 40));
+      timers.push(window.setTimeout(() => { CODE.forEach((_, i) => showLine(i)); startTyping(); }, last + 40));
+    };
+
+    timers.push(window.setTimeout(() => {
+      const waited = new Promise<boolean>(ok => timers.push(window.setTimeout(() => ok(false), IMG_WAIT)));
+      Promise.race([screenReady, waited]).then(ok => { if (cancelled) return; if (ok) fly(); else plain(); });
     }, FLY_START));
 
     return () => {
+      cancelled = true;
       timers.forEach(clearTimeout);
       clearInterval(typeTimer);
       anims.forEach(a => a.cancel());
       layer?.replaceChildren();
     };
-  }, [show, phase, line1, line2]);
+  }, [show, phase, line2]);
 
   // Opening: find where the portrait's handle sits, and send the handle and seam there as the halves part.
   useLayoutEffect(() => {
     if (phase !== 'open' || !show) return;
     flyLayer.current?.replaceChildren();
-    srcRefs.current.forEach(s => s && (s.style.opacity = '0'));
-    dstRefs.current.forEach(d => d && (d.style.opacity = '1'));
+    tileRefs.current.forEach(s => s && (s.style.opacity = '0'));
+    lineRefs.current.forEach(d => d && (d.style.opacity = '1'));
     const target = findPortraitHandle();
     const knob = knobRef.current?.getBoundingClientRect();
     if (target && knob) {
@@ -232,15 +367,29 @@ const WelcomeSplit = () => {
           className="welcome-split__canvas absolute inset-y-0 left-0 w-1/2 overflow-hidden bg-background"
           style={{ transform: open ? 'translateX(-101%)' : 'none', transition: slide }}
         >
-          <div className="welcome-split__frame absolute top-[30%] right-[18%] font-display font-semibold text-foreground">
-            <span className="welcome-split__frame-label">Frame 1</span>
-            {line1.map((p, i) => (
-              <span key={i} ref={el => { srcRefs.current[i] = el; }}>{p}</span>
-            ))}
-            <i className="welcome-split__handle -left-1 -top-1" />
-            <i className="welcome-split__handle -right-1 -top-1" />
-            <i className="welcome-split__handle -left-1 -bottom-1" />
-            <i className="welcome-split__handle -right-1 -bottom-1" />
+          <DesignBackdrop />
+          <div className="welcome-split__stage absolute inset-0 flex flex-col items-center justify-center">
+            <p className="welcome-split__caption font-display font-semibold text-foreground"><bdi>{line1}</bdi></p>
+            <div className="welcome-split__frame">
+              <span className="welcome-split__frame-label" dir="ltr">Trakam · Home</span>
+              <div className="welcome-split__screen" style={{ gridTemplateColumns: `repeat(${COLS}, 1fr)` }}>
+                {Array.from({ length: COLS * ROWS }, (_, i) => (
+                  <div
+                    key={i}
+                    ref={el => { tileRefs.current[i] = el; }}
+                    style={{
+                      backgroundImage: `url(${screen})`,
+                      backgroundSize: `${COLS * 100}% ${ROWS * 100}%`,
+                      backgroundPosition: `${((i % COLS) / (COLS - 1)) * 100}% ${(Math.floor(i / COLS) / (ROWS - 1)) * 100}%`,
+                    }}
+                  />
+                ))}
+              </div>
+              <i className="welcome-split__handle -left-1 -top-1" />
+              <i className="welcome-split__handle -right-1 -top-1" />
+              <i className="welcome-split__handle -left-1 -bottom-1" />
+              <i className="welcome-split__handle -right-1 -bottom-1" />
+            </div>
           </div>
         </div>
 
@@ -250,22 +399,22 @@ const WelcomeSplit = () => {
           style={{ transform: open ? 'translateX(101%)' : 'none', transition: slide }}
           dir="ltr"
         >
-          <pre className="welcome-split__lines absolute top-[52%] left-[14%] m-0 font-mono">
-            <span className="text-[#7f8ea3]">{'// then'}</span>{'\n'}
-            <span className="text-[#c792ea]">const</span>{' me = build(\n  '}
-            <span className="text-[#30d5e8]">
-              {'"'}<bdi>{line1.map((p, i) => (
-                <span key={i} ref={el => { dstRefs.current[i] = el; }} style={{ opacity: 0 }}>{p}</span>
-              ))}</bdi>{'"'}
-            </span>
-            {'\n);\n'}
-            <span className="text-[#7f8ea3]">{'→ '}</span>
-            {shownTyped > 0 && (
-              <span className="text-[#e6edf6]">
-                {'"'}<bdi>{line2.slice(0, shownTyped).join('')}</bdi>{shownTyped >= line2.length ? '"' : ''}
+          <CodeBackdrop />
+          <pre className="welcome-split__lines absolute top-[50%] -translate-y-1/2 m-0 font-mono">
+            {CODE.map((line, i) => (
+              <span key={i} ref={el => { lineRefs.current[i] = el; }} className="welcome-split__line" style={{ opacity: 0 }}>
+                {line.map((tok, j) => <span key={j} className={tok.cls}>{tok.text}</span>)}
               </span>
-            )}
-            {!open && <span className="welcome-split__caret" />}
+            ))}
+            <span className="welcome-split__line" style={{ opacity: 1 }}>
+              <span className="text-[#7f8ea3]">{'→ '}</span>
+              {shownTyped > 0 && (
+                <span className="text-[#30d5e8]">
+                  {'"'}<bdi>{line2.slice(0, shownTyped).join('')}</bdi>{shownTyped >= line2.length ? '"' : ''}
+                </span>
+              )}
+              {!open && <span className="welcome-split__caret" />}
+            </span>
           </pre>
         </div>
 

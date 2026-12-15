@@ -118,7 +118,7 @@ const WelcomeSplit = () => {
           <pre className="welcome-split__lines absolute top-[56%] left-[14%] m-0 font-mono">
             <span className="text-[#7f8ea3]">{'// then'}</span>{'\n'}
             <span className="text-[#c792ea]">const</span>{' me =\n  build(design);\n'}
-            <span className="text-[#30d5e8]">{`"${t('hero.headline2')}"`}</span>
+            <span className="text-[#30d5e8]">"<bdi>{t('hero.headline2')}</bdi>"</span>
           </pre>
         </div>
 
@@ -142,7 +142,7 @@ const WelcomeSplit = () => {
       <button
         type="button"
         onClick={(e) => { e.stopPropagation(); setPhase('open'); }}
-        className="absolute bottom-6 right-6 rounded-full border border-border bg-background/80 px-4 py-2 text-sm font-medium text-muted-foreground backdrop-blur min-h-11 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="absolute bottom-6 right-6 rounded-full border border-border bg-background px-4 py-2 text-sm font-medium text-foreground shadow-sm min-h-11 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         style={{ opacity: open ? 0 : 1, transition: 'opacity 200ms ease' }}
       >
         {t('welcome.skip')}

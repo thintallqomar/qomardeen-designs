@@ -528,5 +528,8 @@
     "title": "Diese Seite konnte nicht geladen werden",
     "description": "Ein vorübergehendes Problem hat das Laden unterbrochen. Lade die Seite neu, um es erneut zu versuchen.",
     "reload": "Seite neu laden"
+  },
+  "welcome": {
+    "skip": "Intro überspringen"
   }
 }

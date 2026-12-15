@@ -528,5 +528,8 @@
     "title": "Enweghị ike ibunye ibe a",
     "description": "Nsogbu nwa oge kwụsịrị ibe a. Bugharịa ya ọzọ ka ị nwaa ọzọ.",
     "reload": "Bugharịa ibe a ọzọ"
+  },
+  "welcome": {
+    "skip": "Wụfee"
   }
 }

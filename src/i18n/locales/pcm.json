@@ -528,5 +528,8 @@
     "title": "We no fit load this page",
     "description": "Small temporary problem interrupt the page. Reload am to try again.",
     "reload": "Reload page"
+  },
+  "welcome": {
+    "skip": "Skip am"
   }
 }

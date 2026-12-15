@@ -9,6 +9,7 @@ import FeaturedProjects from '@/components/FeaturedProjects';
 import Footer from '@/components/Footer';
 import PageTransition from '@/components/PageTransition';
 import PageSEO from '@/components/PageSEO';
+import WelcomeSplit from '@/components/WelcomeSplit';
 import ScrollReveal from '@/components/ScrollReveal';
 import { useLocalizedPath } from '@/hooks/useLocalizedNavigate';
 
@@ -23,6 +24,7 @@ const Home = () => {
 
   return (
     <>
+      <WelcomeSplit />
       <Navigation />
       <PageSEO
         title={t('seo.home.title')}

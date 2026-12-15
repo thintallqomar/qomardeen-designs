@@ -52,9 +52,10 @@ let pending = decideOnce();
 const screenSrc = () =>
   typeof document !== 'undefined' && document.documentElement.classList.contains('light') ? trakamLight : trakamDark;
 let screenReady: Promise<boolean> = Promise.resolve(false);
+let preloadedFor = '';
 function preloadScreen() {
   const img = new Image();
-  img.src = screenSrc();
+  img.src = preloadedFor = screenSrc();
   screenReady = (img.decode ? img.decode() : new Promise<void>((ok, no) => { img.onload = () => ok(); img.onerror = no; }))
     .then(() => true, () => false);
 }
@@ -312,6 +313,7 @@ const WelcomeSplit = () => {
       timers.push(window.setTimeout(() => { CODE.forEach((_, i) => showLine(i)); startTyping(); }, last + 40));
     };
 
+    if (preloadedFor !== screen) preloadScreen();
     timers.push(window.setTimeout(() => {
       const waited = new Promise<boolean>(ok => timers.push(window.setTimeout(() => ok(false), IMG_WAIT)));
       Promise.race([screenReady, waited]).then(ok => { if (cancelled) return; if (ok) fly(); else plain(); });
@@ -324,7 +326,7 @@ const WelcomeSplit = () => {
       anims.forEach(a => a.cancel());
       layer?.replaceChildren();
     };
-  }, [show, phase, line2]);
+  }, [show, phase, line2, screen]);
 
   // Opening: find where the portrait's handle sits, and send the handle and seam there as the halves part.
   useLayoutEffect(() => {

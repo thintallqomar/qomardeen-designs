@@ -528,5 +528,8 @@
     "title": "A kò lè ṣí ojúewé yìí",
     "description": "Ìṣòro fún ìgbà díẹ̀ dá ojúewé dúró. Tun un gbé kalẹ̀ láti tún gbìyànjú.",
     "reload": "Tun ojúewé gbé kalẹ̀"
+  },
+  "welcome": {
+    "skip": "Fo kọjá"
   }
 }

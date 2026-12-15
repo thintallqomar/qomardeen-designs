@@ -1552,3 +1552,29 @@ html { position: relative; }
    not the phone's system setting, so light mode stays light on every device. */
 :root { color-scheme: dark; }
 :root.light { color-scheme: light; }
+
+/* Welcome screen ("the split"), see src/components/WelcomeSplit.tsx */
+.welcome-split__canvas {
+  background-image: radial-gradient(hsl(var(--foreground) / 0.14) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+.welcome-split__code { background: hsl(222 47% 7%); color: #e6edf6; }
+.dark .welcome-split__code { background: hsl(222 84% 3%); }
+.welcome-split__frame {
+  border: 1px solid hsl(var(--primary));
+  padding: 0.75rem 0.9rem;
+  font-size: clamp(1rem, 3.8vw, 2rem);
+  line-height: 1.15;
+  max-width: 30vw;
+}
+.welcome-split__frame-label {
+  position: absolute; top: -1.4rem; left: -1px;
+  font: 500 0.7rem/1 Inter, system-ui, sans-serif; color: hsl(var(--primary));
+}
+.welcome-split__handle {
+  position: absolute; width: 7px; height: 7px;
+  background: hsl(var(--background)); border: 1px solid hsl(var(--primary));
+}
+.welcome-split__lines { font-size: clamp(0.62rem, 2.6vw, 1rem); line-height: 1.6; white-space: pre; }
+.welcome-split__knob { width: clamp(3.5rem, 14vw, 5.5rem); height: clamp(3.5rem, 14vw, 5.5rem); font-size: clamp(0.95rem, 3.6vw, 1.35rem); }
+@media (prefers-reduced-motion: reduce) { .welcome-split { display: none; } }

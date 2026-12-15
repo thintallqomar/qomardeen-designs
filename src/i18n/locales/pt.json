@@ -528,5 +528,8 @@
     "title": "Esta página não pôde ser carregada",
     "description": "Um problema temporário interrompeu a página. Recarregue-a para tentar novamente.",
     "reload": "Recarregar página"
+  },
+  "welcome": {
+    "skip": "Pular introdução"
   }
 }

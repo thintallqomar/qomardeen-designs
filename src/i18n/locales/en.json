@@ -554,5 +554,8 @@
     "title": "This page couldn't load",
     "description": "A temporary issue interrupted the page. Reload to try again.",
     "reload": "Reload page"
+  },
+  "welcome": {
+    "skip": "Skip intro"
   }
 }

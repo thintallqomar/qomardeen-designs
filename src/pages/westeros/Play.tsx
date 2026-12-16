@@ -1,12 +1,20 @@
+import { createPortal } from 'react-dom';
 import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
-import { AnimatePresence, motion, useAnimationControls, useInView, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion';
 import { BODY, QUESTIONS, SHOWS, T } from './data';
 import { EASE } from './Heraldry';
+import { attach, rectOf, setScene, stopGroup } from './fx/engine';
+import { candleAnswer, crackAnswer, frostCard, sealAnswer } from './fx/answers';
+import { ForgedTrophy, METAL, tierFor } from './fx/trophy';
+import { setSound, sound, unlockSound } from './fx/feel';
+import { Volume2, VolumeX } from 'lucide-react';
 
 /*
- * One real question, played the way the app plays it (apps/app/src/fx/answers.ts):
- * right is a gold wax seal struck on the answer; wrong cracks the card from where you touched it and the right answer
- * lights like a candle; time's up grows frost in from the edges. Keys 1 to 4 answer, as in the app.
+ * Real questions, played with the app's own answer moments, ported from apps/app/src/fx and drawn on one canvas over
+ * the page: right stamps a gold wax seal and runs a gold edge round the answer (embers at 3 in a row, dragonfire at 5,
+ * a dragon's pass at 10); wrong cracks the card from where you touched it and the right answer lights like a candle;
+ * time's up grows frost in from the edges. After the last question the trophy is forged for the score.
+ * Keys 1 to 4 answer, as in the app. With reduced motion the simple still states show instead.
  */
 
 const SECONDS = 15;
@@ -14,27 +22,6 @@ const SECONDS = 15;
 const SHOW_INK = { got: '#8DB0EE', hotd: '#E5534B', knight: '#4CB77E' } as const;
 const LETTERS = ['A', 'B', 'C', 'D'];
 type Outcome = 'right' | 'wrong' | 'time' | null;
-
-/** Jagged cracks running out from a point, the same for the same point. */
-function cracks(x: number, y: number, w: number, h: number) {
-  let seed = Math.round(x * 13 + y * 7) || 1;
-  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-  const paths: string[] = [];
-  for (let i = 0; i < 6; i++) {
-    const a = (i / 6) * Math.PI * 2 + rnd() * 0.8;
-    let px = x, py = y;
-    let d = `M${px.toFixed(1)} ${py.toFixed(1)}`;
-    const len = 40 + rnd() * Math.max(w, h) * 0.45;
-    for (let s = 0; s < 5; s++) {
-      const ang = a + (rnd() - 0.5) * 0.9;
-      px += Math.cos(ang) * (len / 5);
-      py += Math.sin(ang) * (len / 5);
-      d += ` L${px.toFixed(1)} ${py.toFixed(1)}`;
-    }
-    paths.push(d);
-  }
-  return paths;
-}
 
 const Seal = () => (
   <svg viewBox="0 0 64 64" className="h-full w-full" aria-hidden>
@@ -61,14 +48,27 @@ export const PlayOne = () => {
   const [picked, setPicked] = useState<number | null>(null);
   const [outcome, setOutcome] = useState<Outcome>(null);
   const [left, setLeft] = useState(SECONDS);
-  const [crack, setCrack] = useState<{ paths: string[]; w: number; h: number } | null>(null);
   const [said, setSaid] = useState('');
-  const kick = useAnimationControls();
+  const [streak, setStreak] = useState(0);
+  const [score, setScore] = useState(0);
+  const [done, setDone] = useState(false);
+  const [soundOn, setSoundOn] = useState(true);
+  useEffect(() => setSound(soundOn), [soundOn]);
+  const fx = useRef<HTMLCanvasElement>(null);
   const q = QUESTIONS[qi];
+  const optRect = (i: number) => rectOf(card.current?.querySelector(`[data-opt="${i}"]`), 24);
+
+  // The effects canvas sits over the page while this section is mounted; the card is what shakes.
+  useEffect(() => {
+    if (reduce) return;
+    attach(fx.current);
+    setScene(card.current);
+    return () => { stopGroup('answer'); attach(null); setScene(null); };
+  }, [reduce]);
 
   // The clock runs only while the card is on screen and unanswered.
   useEffect(() => {
-    if (!inView || outcome) return;
+    if (!inView || outcome || done) return;
     const id = window.setInterval(() => setLeft(s => Math.max(0, s - 1)), 1000);
     return () => window.clearInterval(id);
   }, [inView, outcome, qi]);
@@ -77,41 +77,59 @@ export const PlayOne = () => {
     if (outcome) return;
     if (left === 0) {
       setOutcome('time');
+      setStreak(0);
       setSaid(`Time's up. The answer was ${q.options[q.answer]}.`);
+      if (!reduce) {
+        stopGroup('answer');
+        const c = rectOf(card.current, 34);
+        if (c) frostCard(c);
+        const a = optRect(q.answer);
+        if (a) candleAnswer(a, 500);
+      }
     } else if ([10, 5, 3].includes(left)) setSaid(`${left} seconds left`);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [left, outcome, q]);
 
   const answer = useCallback(
-    (i: number, at?: { x: number; y: number }) => {
-      if (outcome) return;
+    (i: number, at?: { x: number; y: number }, run?: number) => {
+      if (outcome && run === undefined) return;
       setPicked(i);
       const right = i === q.answer;
-      setOutcome(right ? 'right' : 'wrong');
+      if (!outcome) {
+        setOutcome(right ? 'right' : 'wrong');
+        if (right) setScore(n => n + 1);
+      }
+      const nowStreak = run ?? (right ? streak + 1 : 0);
+      setStreak(right ? nowStreak : 0);
       setSaid(right ? `Right. ${q.options[i]}.` : `Wrong. The answer was ${q.options[q.answer]}.`);
-      if (reduce) return;
-      if (right) kick.start({ y: [0, 6, 0], transition: { duration: 0.32, ease: EASE } });
+      if (reduce) { sound(right ? 'correct' : 'wrong'); return; }
+      stopGroup('answer');
+      const r = optRect(i);
+      if (right) { if (r) sealAnswer(r, nowStreak); }
       else {
-        const box = card.current?.getBoundingClientRect();
-        const opt = card.current?.querySelector<HTMLElement>(`[data-opt="${i}"]`)?.getBoundingClientRect();
-        if (box) {
-          const p = at ?? (opt ? { x: opt.left + opt.width * 0.8, y: opt.top + opt.height / 2 } : { x: box.left + box.width / 2, y: box.top + box.height / 2 });
-          setCrack({ paths: cracks(p.x - box.left, p.y - box.top, box.width, box.height), w: box.width, h: box.height });
-        }
-        kick.start({ x: [0, -9, 8, -5, 3, 0], transition: { duration: 0.42 } });
+        if (r) crackAnswer(r, at);
+        const a = optRect(q.answer);
+        if (a) candleAnswer(a);
       }
     },
-    [outcome, q, reduce, kick],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [outcome, q, reduce, streak],
   );
 
+  /** What a run of right answers adds in the app, played on this question's right answer. */
+  const playRun = (n: number) => answer(q.answer, undefined, n);
+
   const next = useCallback(() => {
+    stopGroup('answer');
+    if (qi === QUESTIONS.length - 1 && !done) { setDone(true); return; }
+    if (done) { setDone(false); setScore(0); setStreak(0); }
     setQi(n => (n + 1) % QUESTIONS.length);
     setW(0);
     setPicked(null);
     setOutcome(null);
-    setCrack(null);
     setLeft(SECONDS);
     setSaid('');
-  }, []);
+  }, [qi, done]);
 
   // Keys 1 to 4 answer, Enter moves on, as in the app. Only while this card is on screen and nothing else has focus.
   useEffect(() => {
@@ -120,24 +138,27 @@ export const PlayOne = () => {
       const el = document.activeElement;
       if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || (el as HTMLElement).isContentEditable)) return;
       const n = Number(e.key);
-      if (n >= 1 && n <= 4) answer(n - 1);
-      else if (e.key === 'Enter' && outcome && !(el instanceof HTMLButtonElement)) next();
+      if (n >= 1 && n <= 4 && !done) answer(n - 1);
+      else if (e.key === 'Enter' && (outcome || done) && !(el instanceof HTMLButtonElement)) next();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [inView, answer, next, outcome]);
+  }, [inView, answer, next, outcome, done]);
 
   const ring = useMemo(() => 2 * Math.PI * 18, []);
   const late = left <= 3 && !outcome;
 
   return (
     <div ref={root} className="mx-auto w-full max-w-[34rem]">
-      <motion.div
+      {/* The app's effects layer: one canvas over the page, drawn only while a moment plays. Touches pass through. */}
+      {!reduce && typeof document !== 'undefined' && createPortal(<canvas ref={fx} aria-hidden className="pointer-events-none fixed left-0 top-0 z-[60]" />, document.body)}
+      <div
         ref={card}
-        animate={kick}
+        onPointerDownCapture={unlockSound}
         className="relative overflow-hidden rounded-[34px] p-5 sm:p-7"
         style={{ background: T.dSurface, color: T.dText, fontFamily: BODY, boxShadow: `0 0 0 1px ${T.dDivider}` }}
       >
+        {done ? <Results score={score} onAgain={next} /> : (<>
         <div className="flex items-center justify-between gap-4">
           <p className="flex items-center gap-2 text-sm" style={{ color: T.dText2 }}>
             <span aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ background: SHOW_INK[q.show] }} />
@@ -192,11 +213,11 @@ export const PlayOne = () => {
                     {LETTERS[i]}
                   </span>
                   <span className="flex-1">{o}</span>
-                  {state === 'candle' && <Flame />}
+                  {state === 'candle' && reduce && <Flame />}
                   <span className="sr-only">{`, key ${i + 1}`}</span>
                 </button>
                 <AnimatePresence>
-                  {state === 'right' && (
+                  {state === 'right' && reduce && (
                     <motion.span
                       className="pointer-events-none absolute -right-2 -top-4 h-16 w-16"
                       initial={reduce ? false : { scale: 2.4, rotate: -40, opacity: 0 }}
@@ -211,19 +232,11 @@ export const PlayOne = () => {
             );
           })}
         </ul>
+        </>)}
 
-        {/* Wrong: the card cracks from where it was touched. */}
-        {crack && outcome === 'wrong' && (
-          <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox={`0 0 ${crack.w} ${crack.h}`} aria-hidden>
-            {crack.paths.map((d, i) => (
-              <motion.path key={i} d={d} fill="none" stroke="#F3F4F6" strokeWidth={1.4} strokeOpacity={0.75} strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.38, delay: i * 0.025, ease: 'easeOut' }} />
-            ))}
-          </svg>
-        )}
-
-        {/* Time's up: frost grows in from the edges. */}
+        {/* Time's up, with reduced motion: a still frost at the edges. The app's frost draws on the canvas otherwise. */}
         <AnimatePresence>
-          {outcome === 'time' && (
+          {outcome === 'time' && reduce && (
             <motion.div
               className="pointer-events-none absolute inset-0"
               aria-hidden
@@ -241,11 +254,39 @@ export const PlayOne = () => {
             </motion.div>
           )}
         </AnimatePresence>
-      </motion.div>
+      </div>
 
       <p className="sr-only" aria-live="polite">{said}</p>
 
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3" style={{ fontFamily: BODY }}>
+      {/* What a run of right answers adds in the game, played on this question's right answer. */}
+      {!done && !reduce && (
+        <div className="mt-5 flex flex-wrap items-center gap-2" style={{ fontFamily: BODY }}>
+          <span className="mr-1 text-[15px]" style={{ color: '#C9CCD3' }}>Play a run:</span>
+          {[3, 5, 10].map(n => (
+            <button
+              key={n}
+              type="button"
+              onClick={() => { unlockSound(); playRun(n); }}
+              className="min-h-[44px] rounded-full border px-4 text-[15px] font-bold outline-none transition-[background-color,transform] duration-200 hover:-translate-y-px hover:bg-white/10 active:scale-[0.97] focus-visible:ring-2"
+              style={{ borderColor: 'rgba(224,165,38,.45)', color: T.argent, ['--tw-ring-color' as string]: T.or }}
+            >
+              {n} in a row <span style={{ color: T.or }}>{n === 3 ? 'embers' : n === 5 ? 'dragonfire' : 'the dragon'}</span>
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={() => { unlockSound(); setSoundOn(v => !v); }}
+            aria-pressed={soundOn}
+            aria-label={soundOn ? 'Turn the game sounds off' : 'Turn the game sounds on'}
+            className="ml-auto grid h-11 w-11 place-items-center rounded-full outline-none transition-colors hover:bg-white/10 focus-visible:ring-2"
+            style={{ color: T.argent, ['--tw-ring-color' as string]: T.or }}
+          >
+            {soundOn ? <Volume2 className="h-5 w-5" aria-hidden /> : <VolumeX className="h-5 w-5" aria-hidden />}
+          </button>
+        </div>
+      )}
+
+      {!done && <div className="mt-4 flex flex-wrap items-center justify-between gap-3" style={{ fontFamily: BODY }}>
         <button
           type="button"
           onClick={() => setW(v => (v + 1) % 3)}
@@ -260,12 +301,36 @@ export const PlayOne = () => {
           className="min-h-[52px] rounded-[18px] px-6 text-[16px] font-bold outline-none transition-transform active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-offset-2"
           style={{ background: T.or, color: T.sable, ['--tw-ring-color' as string]: T.or, ['--tw-ring-offset-color' as string]: T.sable }}
         >
-          {outcome ? 'Next question' : 'Skip this one'}
+          {outcome ? (qi === QUESTIONS.length - 1 ? 'See your trophy' : 'Next question') : 'Skip this one'}
         </button>
-      </div>
+      </div>}
       <p className="mt-3 text-sm" style={{ color: '#C9CCD3', fontFamily: BODY }}>
-        Question {qi + 1} of {QUESTIONS.length} here, of 1,724 in the game. Keys 1 to 4 answer.
+        {done ? `The game forges bronze from three in ten right, silver from half and gold from eight in ten.` : `Question ${qi + 1} of ${QUESTIONS.length} here, of 1,724 in the game. Keys 1 to 4 answer.`}
       </p>
+    </div>
+  );
+};
+
+/** The end of a round, as in the game: the score, and the trophy it earns forged in front of you. */
+const Results = ({ score, onAgain }: { score: number; onAgain: () => void }) => {
+  const tier = tierFor(score / QUESTIONS.length);
+  return (
+    <div className="flex flex-col items-center py-2 text-center">
+      <p className="text-sm uppercase tracking-[0.18em]" style={{ color: tier ? METAL[tier].mid : T.dText2 }}>
+        {tier ? `${METAL[tier].name} trophy` : 'No trophy this time'}
+      </p>
+      <p className="mt-2 text-[1.6rem] font-bold">You got {score} of {QUESTIONS.length}</p>
+      <div className="mt-2 grid min-h-[200px] place-items-center">
+        {tier ? <ForgedTrophy tier={tier} size={124} delay={250} /> : <p className="max-w-[18rem]" style={{ color: T.dText2 }}>Two right earns bronze.</p>}
+      </div>
+      <button
+        type="button"
+        onClick={onAgain}
+        className="mt-3 min-h-[52px] rounded-[18px] px-6 text-[16px] font-bold outline-none transition-transform active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-offset-2"
+        style={{ background: T.or, color: T.sable, ['--tw-ring-color' as string]: T.or, ['--tw-ring-offset-color' as string]: T.dSurface }}
+      >
+        Play again
+      </button>
     </div>
   );
 };

@@ -153,12 +153,14 @@ export const Hero = () => {
           </motion.div>
         </div>
         <motion.div
-          className="relative mx-auto hidden w-full max-w-[19rem] lg:block"
+          className="relative mx-auto hidden lg:block"
+          // The phone keeps to the screen: never taller than the space the header and padding leave.
+          style={{ width: 'min(19rem, calc((100svh - 12rem) * 1000 / 2098))' }}
           initial={reduce ? false : { opacity: 0, y: 120 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5, duration: 1.4, ease: EASE }}
         >
-          <Phone src={newWelcome} alt="The Welcome screen of Westeros Trivia: an azure field with the game's shield, and Sign up and Sign in below" />
+          <Phone src={newWelcome} alt="The Welcome screen of Westeros Trivia: an azure field with the game's shield, and below it Welcome back with the signed-in player and Continue" />
         </motion.div>
       </Wrap>
     </section>
@@ -279,7 +281,7 @@ export const Play = () => {
   return (
     <section
       id="play"
-      className="relative scroll-mt-16 overflow-hidden py-24 lg:py-32"
+      className="relative scroll-mt-16 overflow-hidden py-24"
       style={{ background: NIGHT, color: T.argent, fontFamily: BODY }}
       onPointerMove={e => { const r = e.currentTarget.getBoundingClientRect(); x.set(e.clientX - r.left); y.set(e.clientY - r.top); }}
       onPointerLeave={() => { x.set(-999); y.set(-999); }}
@@ -287,26 +289,30 @@ export const Play = () => {
       <div aria-hidden className="pointer-events-none absolute inset-0" style={{ backgroundImage: diaper(T.or, 0.05, 30) }} />
       <motion.div aria-hidden className="pointer-events-none absolute inset-0" style={{ backgroundImage: diaper(T.or, 0.5, 30), WebkitMaskImage: mask, maskImage: mask }} />
       <motion.div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: glow }} />
-      <Wrap className="relative grid items-center gap-14 lg:grid-cols-[0.85fr_1.15fr]">
-        <div>
-          <H2 color={T.argent}>Answer one before you read on.</H2>
-          <Lead color="#C9CCD3" className="mt-7">
+      {/* The two columns share a top and a bottom edge: the heading starts level with the card, and the list of
+          moments ends level with the card's controls. */}
+      <Wrap className="relative grid items-start gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:items-stretch">
+        <div className="flex flex-col">
+          <H2 color={T.argent} className="lg:-mt-[0.2em]">Answer one before you read on.</H2>
+          <Lead color="#C9CCD3" className="mt-6">
             Real questions from the game, in its sable theme. Each is written three ways, so a player who meets it again still has to read it.
           </Lead>
-          <dl className="mt-9 grid max-w-[30rem] gap-4">
+          <dl className="mt-9 grid max-w-[30rem] gap-3 lg:mt-auto lg:pt-6">
             {[
-              { k: 'Right', v: 'A gold wax seal is struck on your answer.', c: '#3FA46E' },
+              { k: 'Right', v: 'A gold wax seal is stamped on your answer and a gold edge runs round it.', c: '#3FA46E' },
               { k: 'Wrong', v: 'The card cracks where you touched it, and the right answer lights like a candle.', c: '#E5534B' },
               { k: 'Time’s up', v: 'Frost creeps in from the edges.', c: T.dFocus },
+              { k: 'A run', v: 'Embers at three in a row, dragonfire at five, a dragon’s pass at ten.', c: T.or },
+              { k: 'The end', v: 'The trophy your score earns is forged in front of you.', c: '#E8C677' },
             ].map(r => (
-              <div key={r.k} className="grid grid-cols-[7rem_1fr] items-baseline gap-4 border-t pt-4" style={{ borderColor: '#2A2D35' }}>
+              <div key={r.k} className="grid grid-cols-[7rem_1fr] items-baseline gap-4 border-t pt-3" style={{ borderColor: '#2A2D35' }}>
                 <dt className="text-[1.5rem] font-bold leading-none" style={{ fontFamily: DISPLAY, color: r.c }}>{r.k}</dt>
                 <dd className="text-[15px] leading-snug" style={{ color: '#D9DCE3' }}>{r.v}</dd>
               </div>
             ))}
           </dl>
         </div>
-        <div className="mx-auto w-full max-w-[34rem]">
+        <div className="w-full max-w-[34rem] lg:justify-self-end">
           <PlayOne />
         </div>
       </Wrap>
@@ -328,7 +334,7 @@ const SLOTS = TITLES.length - 1;
 const GAP = 84 / SLOTS;
 
 const ShieldArt = ({ outline, field, chiefY, chiefO, charge, chargeS, earned }: { outline: MV; field: MV; chiefY: MV; chiefO: MV; charge: MV; chargeS: MV; earned: number }) => (
-  <svg viewBox="-6 -6 112 128" className="h-full w-full overflow-visible" aria-hidden>
+  <svg viewBox="-6 2 112 111" className="h-full w-full overflow-visible" aria-hidden>
     <defs>
       <clipPath id="forge-clip"><path d={SHIELD} /></clipPath>
       <pattern id="forge-diaper" width="10" height="10" patternUnits="userSpaceOnUse">
@@ -420,8 +426,10 @@ export const Forge = () => {
     <section ref={ref} className="relative h-[480svh]" style={{ background: T.azure, color: T.argent, fontFamily: BODY }} aria-label="A shield in five strokes">
       <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden" style={{ backgroundImage: diaper(T.argent, 0.07) }}>
         <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(60% 55% at 70% 50%, rgba(255,255,255,.12), transparent 70%)' }} />
-        <Wrap className="relative grid h-full grid-rows-[minmax(0,1fr)_auto] items-center gap-4 pb-10 pt-20 lg:grid-cols-[0.95fr_1.05fr] lg:grid-rows-1 lg:gap-12 lg:py-0">
-          <div className="order-2 lg:order-1">
+        {/* On a wide screen the text and the shield share one stage: the heading starts level with the shield's top
+            and the stroke bar ends level with its point. The stage sits in the space below the site header. */}
+        <Wrap className="relative grid h-full grid-rows-[minmax(0,1fr)_auto] items-center gap-4 pb-10 pt-20 lg:grid-cols-[0.95fr_1.05fr] lg:grid-rows-1 lg:gap-12 lg:pb-0 lg:pt-[4.5rem]">
+          <div className="order-2 lg:order-1 lg:flex lg:h-[min(66svh,600px)] lg:flex-col">
             <h2 className="text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold leading-[0.95]" style={{ fontFamily: DISPLAY }}>A shield in five strokes.</h2>
             <div className="relative mt-5 min-h-[10.5rem] sm:mt-10">
               <AnimatePresence mode="wait" initial={false}>
@@ -431,7 +439,7 @@ export const Forge = () => {
                 </motion.div>
               </AnimatePresence>
             </div>
-            <ol className="mt-4 flex gap-2" aria-label="Strokes">
+            <ol className="mt-4 flex gap-2 lg:mt-auto" aria-label="Strokes">
               {CHAPTERS.map((ch, i) => (
                 <li key={ch.h} className="h-1.5 flex-1 overflow-hidden rounded-full" style={{ background: 'rgba(255,255,255,.22)' }}>
                   <motion.span className="block h-full rounded-full" style={{ background: T.or }} initial={false} animate={{ width: i <= chapter ? '100%' : '0%' }} transition={{ duration: 0.5, ease: EASE }} />
@@ -440,11 +448,11 @@ export const Forge = () => {
               ))}
             </ol>
           </div>
-          <div className="order-1 flex h-full min-h-0 flex-col items-center justify-center lg:order-2">
-            <div className="aspect-[112/128] min-h-0 w-auto flex-1 lg:max-h-[min(66svh,600px)]">
+          <div className="relative order-1 flex h-full min-h-0 flex-col items-center justify-center lg:order-2 lg:h-[min(66svh,600px)]">
+            <div className="aspect-[112/111] min-h-0 w-auto flex-1 lg:h-full lg:flex-none">
               <ShieldArt outline={outline} field={field} chiefY={chiefY} chiefO={chiefO} charge={charge} chargeS={chargeS} earned={earned} />
             </div>
-            <div className="mt-3 h-[2.6rem] text-center">
+            <div className="mt-3 h-[2.6rem] text-center lg:absolute lg:inset-x-0 lg:top-full">
               <AnimatePresence mode="wait" initial={false}>
                 {chapter === 4 && (
                   <motion.p key={earned} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.22 }} className="text-[clamp(1.6rem,2.6vw,2.3rem)] font-bold leading-none" style={{ fontFamily: DISPLAY }}>
@@ -866,7 +874,8 @@ export const Modes = () => (
             </li>
           ))}
         </ul>
-        <div className="lg:sticky lg:top-28 lg:self-start">
+        {/* Starts on the same rule as the list, so "The pass" sits level with "Solo". */}
+        <div className="border-t pt-5 lg:sticky lg:top-28 lg:self-start" style={{ borderColor: 'rgba(255,255,255,.3)' }}>
           <h3 className="text-[clamp(1.8rem,3vw,2.6rem)] font-bold leading-none" style={{ fontFamily: DISPLAY }}>The pass.</h3>
           <p className="mt-3 max-w-[28rem] text-[1.02rem] leading-[1.55]" style={{ color: '#FBE3E0' }}>
             In Party and Online a player can pass instead of guessing. They earn a point if a later player gets it right, and only an unpassed wrong answer costs a point. Solo never takes points away.
@@ -890,7 +899,7 @@ export const Decisions = () => (
       </div>
       <ul>
         {DECISIONS.map((d, n) => (
-          <li key={d.h} className="grid grid-cols-[3.5rem_1fr] gap-5 border-t py-8 sm:grid-cols-[4.5rem_1fr]" style={{ borderColor: '#C9CDD4' }}>
+          <li key={d.h} className="grid grid-cols-[3.5rem_1fr] gap-5 border-t py-8 sm:grid-cols-[4.5rem_1fr] lg:first:border-t-0 lg:first:pt-0" style={{ borderColor: '#C9CDD4' }}>
             <Arms field={DECISION_FIELDS[n]} charge={T.argent} letter={String(n + 1)} size={52} />
             <div>
               <h3 className="text-[clamp(1.6rem,2.6vw,2.2rem)] font-bold leading-[1.02]" style={{ fontFamily: DISPLAY }}>{d.h}</h3>

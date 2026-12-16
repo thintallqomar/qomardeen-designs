@@ -76,6 +76,14 @@ export const KNOWLEDGE = `
 - Decisions visible in the design: new payments wait as "Needs a category" and changing a category never changes the total; no bank login, card spending comes only from the debit alert emails the bank already sends; a withdrawal is never counted as spending, and cash is marked as reported by the user; a 20-cell budget bar (5% each) with a ring where a steady month would be today; category colours are for data only, never on a control.
 - From the Figma file: 41 screens, each in light and dark; 44 colour tokens per theme with the same names in both; 12 category colours; 11 spacing steps and 7 radius steps; Plus Jakarta Sans for all text. No research, user numbers or results are claimed, so never invent any.
 
+# Case study: Westeros Trivia, a quiz game (/projects/westeros-trivia)
+- What: a live trivia web app for fans of Game of Thrones, House of the Dragon and A Knight of the Seven Kingdoms, at https://westeros-trivia.slimwing.workers.dev/. Qomardeen designed it and directed the build with AI tools. Free, installable to the home screen, works offline after the first visit.
+- Content: 1,724 four-option questions tagged by show, category and difficulty; each question is written three ways so a repeat still has to be read.
+- Modes: Solo, Daily Raven (the same ten questions for everyone each day), Wildfire (60 seconds, a wrong answer burns 3), Party and Two players (2 to 10 on one device, with Pass), Online (up to 8 players), challenge codes.
+- Design: "a roll of arms". Heraldry's rule of tincture (metal on colour, colour on metal), argent, or, azure, gules, vert and sable used flat, contrast measured for every pair (WCAG 2.2 AA), Grenze Gotisch for names and titles, Atkinson Hyperlegible Next for everything read. It replaced an earlier dark-fantasy look (photos, glow, glass, Playfair Display), which players can still choose as Classic. Players swear to one of eight houses; their shield gains a roundel for each title earned. Six original cast characters drawn in SVG.
+- Built with Expo (React Native Web), a shared TypeScript game engine, and a Cloudflare Worker for online rooms and optional accounts (no email kept; a recovery code instead).
+- No player numbers, reviews or results exist, so never invent any.
+
 # Other project: GTBank mobile dashboard redesign, practice (/projects/gtbank)
 - What: a self-initiated practice redesign of the GTBank mobile banking app's home dashboard, not work for GTBank. Role: UI/UX Designer. Shown as an audit board, a redesign board, the old and new screens, and the new screen in light and dark mode. Also posted on LinkedIn.
 - The audit found five problems: weak visual hierarchy (Fund Account, Transfer and Account Details compete with secondary shortcuts); poor transaction feedback; no grouping between balance, shortcuts and transactions; buried shortcuts (Buy Airtime, FX Sales, Near Me); redundant navigation (Finances had no active value, Transfers repeated a quick action).
@@ -119,6 +127,6 @@ export const KNOWLEDGE = `
 - Division of labour: Qomardeen sets the direction, chooses the visual rules, spots problems in use and decides what ships. Claude writes most of the code, translates copy, audits security and tests every change.
 
 # Site map (for navigation)
-- / Home · /projects All projects (tabs: Full case studies, Other projects, All projects) · /projects/uptime · /projects/walpay · /projects/portfolio · /projects/trakam · /projects/gtbank · /projects/fragrance · /projects/wellness
+- / Home · /projects All projects (tabs: Full case studies, Other projects, All projects) · /projects/uptime · /projects/walpay · /projects/portfolio · /projects/trakam · /projects/gtbank · /projects/westeros-trivia · /projects/fragrance · /projects/wellness
 - /hire Hire (availability, direct contact with copy buttons, a Book a call pop-up, ways to work: full-time / freelance / contract, a 3-step process, FAQ) · /hire#contact contact form and direct contact · /about About · /explore Explore hub · /explore/articles Articles · /explore/thinking Thinking · /explore/architecture Architecture
 `;

@@ -28,6 +28,7 @@ const WellnessProject = lazy(() => import("./pages/WellnessProject"));
 const TrakamProject = lazy(() => import("./pages/TrakamProject"));
 const WalPayWallet = lazy(() => import("./pages/WalPayWallet"));
 const GTBankProject = lazy(() => import("./pages/GTBankProject"));
+const WesterosProject = lazy(() => import("./pages/WesterosProject"));
 const PortfolioProject = lazy(() => import("./pages/PortfolioProject"));
 const CaseStudyPage = lazy(() => import("./pages/CaseStudyPage"));
 const Architecture = lazy(() => import("./pages/Architecture"));
@@ -200,6 +201,7 @@ const LocalizedRoutes = () => {
             <Route path="projects/trakam" element={<BuiltInRoute slug="trakam" Page={TrakamProject} />} />
             <Route path="projects/walpay-wallet" element={<BuiltInRoute slug="walpay-wallet" Page={WalPayWallet} />} />
             <Route path="projects/gtbank" element={<BuiltInRoute slug="gtbank" Page={GTBankProject} />} />
+            <Route path="projects/westeros-trivia" element={<BuiltInRoute slug="westeros-trivia" Page={WesterosProject} />} />
             {/* The older admin copy of the GTBank project lived here; links to it now open the built-in page. */}
             <Route path="projects/gtbank-mobile-dashboard-redesign-practice" element={<Navigate to="../projects/gtbank" replace />} />
           <Route path="projects/:slug" element={<CaseStudyPage />} />

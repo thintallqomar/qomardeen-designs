@@ -22,6 +22,7 @@ import wellnessCover from '@/assets/wellness/card.webp';
 import trakamCover from '@/assets/trakam/card.webp';
 import walpayNewCover from '@/assets/walpay/card-new.webp';
 import gtbankCover from '@/assets/gtbank/card.webp';
+import westerosCover from '@/assets/westeros/card.webp';
 
 const ease = [0.25, 0.1, 0.25, 1] as const;
 
@@ -121,6 +122,24 @@ const Projects = () => {
       kind: 'full' as const,
       slug: 'trakam',
       route: '/projects/trakam'
+    },
+    {
+      id: 9,
+      title: "Westeros Trivia: a quiz game in heraldry",
+      context: "A live quiz for Game of Thrones, House of the Dragon and A Knight of the Seven Kingdoms: 1,724 questions, solo and group play.",
+      role: "Solo designer, directed the AI build",
+      keyDecisions: "One game across three shows, a design system built on the rule of tincture, accounts offered but never required",
+      thumbnail: westerosCover,
+      liveUrl: "https://westeros-trivia.slimwing.workers.dev/",
+      technologies: ["Product Design", "Game", "Live Web App"],
+      category: "Designed & Built",
+      status: "completed",
+      featured: true,
+      isLive: true,
+      hasPage: true,
+      kind: 'full' as const,
+      slug: 'westeros-trivia',
+      route: '/projects/westeros-trivia'
     },
     {
       id: 4,

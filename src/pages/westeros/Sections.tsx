@@ -64,12 +64,36 @@ const OrButton = ({ href, children, offset }: { href: string; children: ReactNod
   </motion.a>
 );
 
-const Phone = ({ src, alt, className = '', style }: { src: string; alt: string; className?: string; style?: CSSProperties }) => (
-  <div
-    className={`relative overflow-hidden rounded-[2.6rem] border-[9px] ${className}`}
-    style={{ borderColor: '#0A0B0E', background: '#0A0B0E', aspectRatio: '500 / 900', boxShadow: '0 40px 90px -30px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.08)', ...style }}
-  >
-    <img src={src} alt={alt} className="absolute inset-0 h-full w-full object-cover" decoding="async" />
+/* A real iPhone: the screen is 393 x 852 pt, the body adds 3% each side, as on the WalPay and
+   Trakam pages. Sizes run off the frame's own width (cqw), so it holds at every size. */
+const PHONE_ASPECT = '1000 / 2098';
+const Phone = ({ src, alt, className = '', style, shadow = true }: { src: string; alt: string; className?: string; style?: CSSProperties; shadow?: boolean }) => (
+  <div className={className} style={{ containerType: 'inline-size', aspectRatio: PHONE_ASPECT, ...style }}>
+    <div
+      className="h-full w-full"
+      style={{
+        borderRadius: '16.2cqw',
+        padding: '3cqw',
+        background: 'linear-gradient(150deg,#4a4d57 0%,#1c1d22 30%,#0b0c0f 68%,#33353d 100%)',
+        boxShadow: '0 0 0 1px rgba(255,255,255,.16) inset, 0 0 0 2px rgba(0,0,0,.55) inset' + (shadow ? ', 0 60px 100px -40px rgba(0,0,0,.8), 0 24px 40px -24px rgba(0,0,0,.6)' : ''),
+      }}
+    >
+      <div className="relative overflow-hidden bg-black" style={{ borderRadius: '13.2cqw', aspectRatio: '393 / 852', isolation: 'isolate' }}>
+        <img src={src} alt={alt} className="absolute inset-0 h-full w-full object-cover" decoding="async" />
+        <svg aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 393 852" fill="#fff">
+          <text x="51" y="35" fontSize="17" fontWeight="600" letterSpacing="-0.4" style={{ fontFamily: '-apple-system,"SF Pro Text","Inter",system-ui,sans-serif' }}>9:41</text>
+          <rect x="134" y="11" width="125" height="37" rx="18.5" fill="#000" />
+          <g transform="translate(285 22)">
+            <rect x="0" y="8" width="3" height="4" rx="1" /><rect x="5" y="6" width="3" height="6" rx="1" />
+            <rect x="10" y="3.5" width="3" height="8.5" rx="1" /><rect x="15" y="1" width="3" height="11" rx="1" />
+            <path d="M31 3.2a9.6 9.6 0 0 1 13.4 0l1.2-1.2a11.3 11.3 0 0 0-15.8 0zm2.4 2.4a6.2 6.2 0 0 1 8.6 0l1.2-1.2a7.9 7.9 0 0 0-11 0zm2.4 2.4a2.8 2.8 0 0 1 3.8 0l-1.9 1.9z" />
+            <rect x="51.5" y="1" width="21" height="11" rx="3.4" fill="none" stroke="#fff" strokeOpacity=".4" />
+            <rect x="53.5" y="3" width="17" height="7" rx="1.8" /><rect x="73.5" y="4.5" width="1.5" height="4" rx=".7" fillOpacity=".45" />
+          </g>
+          <rect x="127" y="838" width="139" height="5" rx="2.5" />
+        </svg>
+      </div>
+    </div>
   </div>
 );
 
@@ -487,7 +511,7 @@ export const TwoLooks = () => {
           <H2 color={T.argent}>From dark fantasy to a roll of arms.</H2>
           <Lead color={T.azureTint} className="mt-6">{LOOK_TEXT.classic.p} {LOOK_TEXT.heraldry.p}</Lead>
           <div className="mt-8"><ScreenToggle screen={screen} set={setScreen} /></div>
-          <div className="mt-10 grid max-w-[40rem] grid-cols-2 gap-6">
+          <div className="mt-10 grid max-w-[36rem] grid-cols-2 gap-6">
             <Phone src={s.classic} alt={`The ${s.label} screen in the Classic look`} />
             <Phone src={s.heraldry} alt={`The ${s.label} screen in the heraldry look`} />
           </div>
@@ -513,10 +537,10 @@ export const TwoLooks = () => {
             <div className="mt-6"><ScreenToggle screen={screen} set={setScreen} /></div>
           </div>
           <div className="flex h-full min-h-0 items-center justify-center">
-            <div className="relative h-full max-h-[min(78svh,700px)]" style={{ aspectRatio: '500 / 900' }}>
+            <div className="relative h-full max-h-[min(80svh,720px)]" style={{ aspectRatio: PHONE_ASPECT }}>
               <Phone src={s.classic} alt={`The ${s.label} screen in the Classic look`} className="absolute inset-0" />
               <motion.div className="absolute inset-0" style={{ clipPath: clip }}>
-                <Phone src={s.heraldry} alt={`The ${s.label} screen in the heraldry look`} className="absolute inset-0" />
+                <Phone src={s.heraldry} alt={`The ${s.label} screen in the heraldry look`} className="absolute inset-0" shadow={false} />
               </motion.div>
               <motion.div aria-hidden className="absolute -bottom-3 -top-3 w-[3px] -translate-x-1/2" style={{ left: seam, background: T.or }}>
                 <span className="absolute left-1/2 top-1/2 grid h-10 w-9 -translate-x-1/2 -translate-y-1/2 place-items-center">

@@ -622,6 +622,8 @@ export const Tincture = () => {
 
 /* ───────────────────────── Houses, hung as banners ───────────────────────── */
 
+const BANNER = 'M0 0H100V100L50 86L0 100Z';
+
 export const Houses = () => {
   const reduce = useReducedMotion();
   const [pick, setPick] = useState(0);
@@ -669,16 +671,30 @@ export const Houses = () => {
                 <span aria-hidden className="block h-2 rounded-full" style={{ background: inkOn(h.field) === T.argent ? 'rgba(255,255,255,.7)' : T.sable }} />
                 <motion.span
                   aria-hidden
-                  className="relative mx-auto flex w-[88%] flex-col items-center overflow-hidden pt-[34%]"
-                  initial={false}
-                  animate={{ height: on ? 'clamp(10rem,26vw,20rem)' : 'clamp(8rem,19vw,14.5rem)' }}
+                  className="relative mx-auto flex h-[clamp(8rem,19vw,14.5rem)] w-[88%] flex-col items-center pt-[34%]"
                   whileHover={reduce ? undefined : { y: 4 }}
                   transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-                  style={{ background: house.field, clipPath: 'polygon(0 0,100% 0,100% 100%,50% 86%,0 100%)', boxShadow: `inset 0 0 0 ${on ? 4 : 1.5}px ${on ? T.or : 'rgba(0,0,0,.25)'}` }}
                 >
-                  <span className="text-[clamp(2.2rem,5vw,4rem)] font-bold leading-none" style={{ fontFamily: DISPLAY, color: house.charge }}>{house.name[0]}</span>
+                  <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible">
+                    <path d={BANNER} fill={house.field} stroke="rgba(0,0,0,.28)" strokeWidth={1} vectorEffect="non-scaling-stroke" />
+                    {on && (
+                      <motion.path
+                        key={house.id}
+                        d={BANNER}
+                        fill="none"
+                        stroke={ink}
+                        strokeWidth={3}
+                        strokeLinejoin="round"
+                        vectorEffect="non-scaling-stroke"
+                        initial={reduce ? false : { pathLength: 0 }}
+                        animate={{ pathLength: 1 }}
+                        transition={{ duration: 0.6, ease: EASE }}
+                      />
+                    )}
+                  </svg>
+                  <span className="relative text-[clamp(2.2rem,5vw,4rem)] font-bold leading-none" style={{ fontFamily: DISPLAY, color: house.charge }}>{house.name[0]}</span>
                 </motion.span>
-                <span className="mt-2 block text-center text-[14px] font-bold sm:text-[15px]" style={{ color: ink }}>{house.name}</span>
+                <span className="mx-auto mt-2 block w-fit text-center text-[14px] font-bold sm:text-[15px]" style={{ color: ink, boxShadow: on ? `inset 0 -2px 0 ${ink}` : undefined }}>{house.name}</span>
               </motion.button>
             );
           })}

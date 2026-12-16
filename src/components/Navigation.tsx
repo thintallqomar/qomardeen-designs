@@ -341,6 +341,9 @@ const Navigation = () => {
                   <Telescope className="w-4 h-4 opacity-70" strokeWidth={1.75} aria-hidden="true" />
                   {t('nav.explore', { defaultValue: 'Explore' })}
                 </p>
+                {/* The Explore pages hang off a guide line drawn from the centre of the telescope, and their icons
+                    line up under the word Explore, so they read as one group below the main pages. */}
+                <div className="ml-[19.5px] pl-[4px] border-l border-border space-y-0.5">
                 {exploreItems.map((item, index) => (
                   <motion.div key={item.href} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: (mainNavItems.length + index) * 0.04, duration: 0.2 }}>
                     <Link
@@ -354,6 +357,7 @@ const Navigation = () => {
                     </Link>
                   </motion.div>
                 ))}
+                </div>
               </div>
             </motion.div>
           )}

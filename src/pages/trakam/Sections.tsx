@@ -105,7 +105,7 @@ const DECISIONS = [
   { call: 'Read the alerts banks already send, not a bank login', why: 'Card spending comes from the debit alert emails in your connected inbox. No bank password needed.', cost: 'It only sees banks that send email alerts.', color: '#8e97ff' },
   { call: 'Ask, never guess, the category', why: 'A new payment waits as "Needs a category" until you pick one, so every total is one you agreed with.', cost: 'One tap of work for every payment.', color: '#1fa3bf' },
   { call: 'Work out cash spending, never ask you to type it', why: 'You report what is left, and the app subtracts. A withdrawal on its own is never counted as spending.', cost: 'Cash is only as good as your counts, so it is labelled "reported by you".', color: '#3fa65a' },
-  { call: 'A pace bar instead of a chart', why: 'Twenty cells of 5% each, with a ring where a steady month would be today. Ahead of the ring means slow down.', cost: 'It reads in 5% steps, so the exact figures sit right under it.', color: '#e98a2a' },
+  { call: 'A tank instead of a chart', why: 'The whole-month card fills like a tank: the water is the money left, drawn to scale. Spending that ran ahead of the month shows as a yellow band, and going over turns the tank red.', cost: 'Moving water can pull the eye, so it settles after a few seconds and stays still with Reduce Motion on.', color: '#e98a2a' },
   { call: 'Category colours are for data only', why: 'Each category has its own colour in charts and lists, but never on a button, so colour always means a category.', cost: 'Twelve colours to keep distinct in both light and dark.', color: '#e0457a' },
 ];
 

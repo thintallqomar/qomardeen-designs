@@ -23,7 +23,7 @@ import walkPoster from '@/assets/trakam/walkthrough-poster.webp';
  */
 const TrakamProject = () => {
   const reduce = useReducedMotion();
-  const live = cs.body.behanceUrl || 'https://spending-tracker-web.onrender.com/';
+  const live = cs.body.behanceUrl || 'https://trakam.slimwing.workers.dev/';
 
   return (
     <>

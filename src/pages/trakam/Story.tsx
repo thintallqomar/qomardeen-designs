@@ -33,8 +33,8 @@ const CHAPTERS: Chapter[] = [
   {
     kicker: 'The pace', accent: '#8e97ff',
     title: 'See where the month will end, before it does.',
-    body: 'Twenty cells, 5% of the limit each. The ring marks where a steady month would be today. Ahead of the ring means slow down.',
-    note: 'Trade-off: it reads in 5% steps, so the exact figures sit right under it.',
+    body: 'The whole-month card is a tank, and the money left is the water. Spend ahead of the month and a yellow band shows by how much. Go over and the tank turns red.',
+    note: 'Trade-off: the water moves, so it settles in a few seconds and stays still when Reduce Motion is on.',
     first: SCREENS.budgets, mode: 'scroll',
   },
   {

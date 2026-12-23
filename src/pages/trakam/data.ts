@@ -60,11 +60,11 @@ export const cat = (id: string) => CATEGORIES.find(c => c.id === id) ?? CATEGORI
 export const naira = (n: number, dp = 0) =>
   '₦' + n.toLocaleString('en-NG', { minimumFractionDigits: dp, maximumFractionDigits: dp });
 
-/** Screens exported from Figma at 393 × 852. `scroll` is the part of the screen that scrolls, in 393 units; `stop` is how far down it goes (0 to 1). */
+/** Screens at 393 × 852: exported from Figma, except Budgets, which is drawn from the coded app (CodedApp.tsx) to match the live app's Tide card. `scroll` is the part of the screen that scrolls, in 393 units; `stop` is how far down it goes (0 to 1). */
 export interface Screen { src: string; alt: string; scroll?: { top: number; height: number; content: string; contentH: number; stop?: number } }
 export const SCREENS = {
   home: { src: dHome, alt: 'Home: ₦118,260 left to spend, 61% of the month\'s limit spent', scroll: { top: 124, height: 651, content: cHome, contentH: 1303 } },
-  budgets: { src: dBudgets, alt: 'Budgets: the whole-month pace bar of 20 cells, with a ring on today', scroll: { top: 140, height: 635, content: cBudgets, contentH: 1456, stop: 0.42 } },
+  budgets: { src: dBudgets, alt: 'Budgets: the whole-month card as a tank of navy water, ₦118,260 left, with a yellow band for spending ahead of the month', scroll: { top: 168, height: 607, content: cBudgets, contentH: 1220, stop: 0.5 } },
   insights: { src: dInsights, alt: 'Insights: a day-by-day colour strip and December so far', scroll: { top: 173, height: 602, content: cInsights, contentH: 1166 } },
   notif: { src: dNotif, alt: 'Notifications: 2 payments need a category' },
   choose: { src: dChoose, alt: 'Choose a category for ₦2,500.00, POS PURCHASE MAMA PUT' },
@@ -76,7 +76,7 @@ export const SCREENS = {
   intro2: { src: dIntro2, alt: 'Onboarding: Your month, in colour' },
   intro3: { src: dIntro3, alt: 'Onboarding, step 3' },
   lightHome: { src: lHome, alt: 'Home in light mode', scroll: { top: 124, height: 651, content: cLHome, contentH: 1293 } },
-  lightBudgets: { src: lBudgets, alt: 'Budgets in light mode', scroll: { top: 140, height: 635, content: cLBudgets, contentH: 1448 } },
+  lightBudgets: { src: lBudgets, alt: 'Budgets in light mode, with the whole-month tank', scroll: { top: 168, height: 607, content: cLBudgets, contentH: 1220 } },
 } satisfies Record<string, Screen>;
 
 /** Sample debit alerts, as a bank would email them. */

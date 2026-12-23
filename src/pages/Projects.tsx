@@ -112,7 +112,7 @@ const Projects = () => {
       role: "Solo designer, directed the AI build",
       keyDecisions: "No bank login, one tap to sort each payment, a pace bar that shows where the month will end",
       thumbnail: trakamCover,
-      liveUrl: "https://spending-tracker-web.onrender.com/",
+      liveUrl: "https://trakam.slimwing.workers.dev/",
       technologies: ["Product Design", "Fintech", "Live Web App"],
       category: "Designed & Built",
       status: "completed",

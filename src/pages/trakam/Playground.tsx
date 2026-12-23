@@ -19,7 +19,7 @@ const SEED: Row[] = [
 
 /**
  * A working copy of Trakam's Home and Budgets screens, coded from the Figma file at the app's own size.
- * Same maths as the app: what's left, the 20-cell pace bar with a ring on today, the daily average and
+ * Same maths as the app: what's left, the Tide card on Budgets (the app's own model, in tide.ts), the daily average and
  * cash worked out from what you count. All amounts are sample data.
  */
 const Playground = () => {
@@ -133,11 +133,10 @@ const Playground = () => {
             <div className="flex-1">
               <h3 className="text-lg font-bold" style={{ color: T.text }}>Move through the month</h3>
               <p className="mt-1 text-sm leading-relaxed" style={{ color: T.muted }}>
-                Same spending, a different date. The ring on{' '}
+                Same spending, a different date. On{' '}
                 <button type="button" onClick={() => setTab(tab === 'budgets' ? 'home' : 'budgets')} className="font-semibold underline decoration-dotted underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8e97ff]" style={{ color: T.action }}>
                   {tab === 'budgets' ? 'Budgets' : 'the Budgets tab'}
-                </button>{' '}
-                marks where a steady month would be today.
+                </button>, the water is the money left. Spend ahead of the month and a yellow band shows by how much.
               </p>
               <label className="mt-4 block">
                 <span className="flex items-baseline justify-between text-sm" style={{ color: T.muted }}>

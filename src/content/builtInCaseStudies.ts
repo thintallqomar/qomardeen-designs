@@ -551,7 +551,7 @@ export const WALPAY_CASE_STUDY: BuiltInCaseStudy = {
 // Screens and figures come from the Trakam Figma file (Light and Dark pages, design system frame).
 // What the app does, how it was built and what was learned are in Qomardeen's own words (Dec 2026).
 // Everything works in the live app except choosing the cash reminder interval. Counts in "By the numbers" come from the file.
-const TRAKAM_LIVE = 'https://spending-tracker-web.onrender.com/';
+const TRAKAM_LIVE = 'https://trakam.slimwing.workers.dev/';
 const trakamFrames = [
   { src: tCover, video: tCoverVideo, alt: 'Trakam, a spending tracker: the Home screen in dark mode scrolling from what is left to spend this month down to recent payments, next to the Budgets screen in light mode', label: 'Trakam in light and dark' },
   { src: tFlow, video: tFlowVideo, alt: 'Four screens in order, each scrolling: a notification that 2 payments need a category, choosing a category, the budget pace bar, and setting up cash tracking', label: 'Four jobs, one screen each' },
@@ -576,7 +576,7 @@ export const TRAKAM_CASE_STUDY: BuiltInCaseStudy = {
     kind: 'full',
     badge: 'Designed & built',
     cardTitle: 'Trakam: a live spending tracker',
-    cardNote: 'No bank login, one tap to sort each payment, a pace bar that shows where the month will end',
+    cardNote: 'No bank login, one tap to sort each payment, and a budget you read like a water tank',
     role: 'Solo designer, directed the AI build',
     platform: 'Web app, iOS and Android',
     facts: [
@@ -608,12 +608,12 @@ export const TRAKAM_CASE_STUDY: BuiltInCaseStudy = {
         subtitle: 'Pace',
         title: 'See where the month will end, before it does',
         description:
-          'Set a monthly budget. Trakam adds up toward it, shows your daily average, and projects your month-end total at your current rate. A 20-cell bar rings where a steady month would be today.',
+          'Set a monthly budget. Trakam adds up toward it and shows your daily average. On Budgets, the whole-month card is a tank: the water is the money left, a yellow band shows spending that ran ahead of the month, and the tank turns red if you go over.',
         image: tBudget, video: tBudgetVideo,
         imageAlt: trakamFrames[3].alt,
         metrics: [
-          { label: 'Cells in the pace bar', value: '20' },
-          { label: 'Of the budget per cell', value: '5%' },
+          { label: 'States the card can show', value: '9' },
+          { label: 'Seconds before the water settles', value: '~6' },
         ],
       },
     ],
@@ -663,9 +663,9 @@ export const TRAKAM_CASE_STUDY: BuiltInCaseStudy = {
             aside: 'Cash figures are only as good as your counts, so the app labels them "reported by you".',
           },
           {
-            title: 'A pace bar instead of a chart',
-            body: 'Twenty cells of 5% each, with a ring where a steady month would be today. Ahead of the ring means slow down.',
-            aside: 'It reads in 5% steps, not exact amounts, so the figures sit right under it.',
+            title: 'A tank instead of a chart',
+            body: 'The whole-month card fills like a tank: the water is the money left, drawn to scale. Spending that ran ahead of the month shows as a yellow band, and going over turns the tank red.',
+            aside: 'Moving water can pull the eye, so it settles after a few seconds and stays still with Reduce Motion on.',
           },
           {
             title: 'Category colours are for data only',

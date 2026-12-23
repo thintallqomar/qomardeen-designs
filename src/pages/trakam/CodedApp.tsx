@@ -1,10 +1,12 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
-  Banknote, Bell, BriefcaseMedical, Bus, ChartColumn, ChartPie, ChevronRight, Circle, Clapperboard, Ellipsis,
+  Banknote, Bell, BriefcaseMedical, Bus, ChartColumn, ChartPie, ChevronLeft, ChevronRight, Circle, Clapperboard, Ellipsis,
   Gift, House, Landmark, List, Plus, RadioTower, ShoppingBag, ShoppingCart, Utensils, X, Zap, type LucideIcon,
 } from 'lucide-react';
 import { CATEGORIES, DAYS_IN_MONTH, FONT, MONTH, TODAY, cat, naira } from './data';
+import TideCard from './TideCard';
+import { categoryBar } from './tide';
 
 /**
  * Trakam's Home, Budgets and Choose a category screens, coded at the app's own size (393 × 852 points)
@@ -108,24 +110,6 @@ const Well = ({ p, id, size = 38, radius = 10 }: { p: P; id: string | null; size
     </span>
   );
 };
-
-const Cells = ({ p, n, filled, ring, w, step, color, over }: { p: P; n: number; filled: number; ring: number; w: number; step: number; color: string; over?: boolean }) => (
-  <div className="relative" style={{ height: 14, width: (n - 1) * step + w }}>
-    {Array.from({ length: n }, (_, i) => (
-      <span
-        key={i}
-        className="absolute top-0"
-        style={{ left: i * step, width: w, height: 14, borderRadius: w / 2, background: i < filled ? (over ? p.over : color) : p.track, transition: 'background-color .35s ease' }}
-      />
-    ))}
-    <motion.span
-      className="absolute"
-      animate={{ left: ring * step - 2.5 }}
-      transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-      style={{ top: -2.5, width: w + 5, height: 19, borderRadius: (w + 5) / 2, border: `1.5px solid ${p.text}` }}
-    />
-  </div>
-);
 
 export interface AppModel {
   dark: boolean; day: number; limit: number; byCat: Record<string, number>; unsorted: number; spent: number;
@@ -315,43 +299,46 @@ const Home = ({ m, a, p }: { m: AppModel; a: AppActions; p: P }) => {
   );
 };
 
-const Budgets = ({ m, p }: { m: AppModel; p: P }) => {
-  const left = m.limit - m.spent;
-  const pct = m.spent / m.limit;
-  const ring = Math.min(19, Math.max(0, Math.round((m.day / DAYS_IN_MONTH) * 20) - 1));
-  const gone = Math.round(((m.day - 1) / (DAYS_IN_MONTH - 1)) * 100);
+/** A category's bar: money left in its colour, any spending that ran ahead of the month in yellow after a gap, red when over. */
+const LeftBar = ({ p, id, lim, spent, day }: { p: P; id: string; lim: number; spent: number; day: number }) => {
+  const b = categoryBar(lim, lim - spent, day, DAYS_IN_MONTH);
+  return (
+    <div className="flex overflow-hidden rounded-full" style={{ height: 10, background: p.track, transition: fade }}>
+      {b.over ? (
+        <span className="h-full w-full rounded-full" style={{ background: p.dark ? '#C92A40' : '#B3142B' }} />
+      ) : (
+        <>
+          <motion.span className="h-full shrink-0 rounded-full" animate={{ width: `${b.left * 100}%` }} transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }} style={{ background: catColor(id, p.dark) }} />
+          {b.extra > 0 && (
+            <motion.span className="h-full shrink-0 rounded-full" animate={{ width: `${b.extra * 100}%` }} transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }} style={{ marginLeft: 3, background: '#FFC83D', boxShadow: `-3px 0 0 ${p.card}` }} />
+          )}
+        </>
+      )}
+    </div>
+  );
+};
+
+const Warn = ({ color }: { color: string }) => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flex: 'none' }}>
+    <path d="M12 3.5 22 20.5H2Z" /><path d="M12 10v4.5M12 17.4v.1" />
+  </svg>
+);
+
+const Budgets = ({ m, p, still }: { m: AppModel; p: P; still?: boolean }) => {
   const limited = Object.keys(CAT_LIMITS);
   const others = PICK_ORDER.filter(id => !limited.includes(id) && (m.byCat[id] ?? 0) > 0);
   const divider = `1px solid ${p.tabLine}`;
+  const round = (on: boolean): CSSProperties => ({ ...card(p, { borderRadius: 22 }), width: 44, height: 44, color: on ? p.text : p.faint, opacity: on ? 1 : 0.5 });
   return (
     <>
-      <p className="absolute" style={{ left: 16, top: 65, ...t(32, 700, p.text), letterSpacing: -0.5 }}>Budgets</p>
-      <p className="absolute" style={{ left: 16, top: 107, ...t(15, 500, p.muted) }}>{gone}% of the month gone</p>
-      <div className="absolute inset-x-0 overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" style={{ top: 140, height: 635 }}>
-        <div style={{ padding: '32px 16px 40px' }}>
-          <div style={card(p)}>
-            <div className="flex items-center justify-between" style={{ height: 57, padding: '0 16px', borderBottom: divider }}>
-              <span style={t(16, 600, p.text)}>December 2026</span>
-              <span style={t(16, 600, p.text)}>This month</span>
-            </div>
-            <p className="flex items-center" style={{ height: 57, padding: '0 16px', ...t(16, 600, p.action) }}>Previous month</p>
-          </div>
-
-          <div className="relative" style={card(p, { marginTop: 12, padding: '20px 16px 22px' })}>
-            <p style={t(17, 700, p.text)}>Whole month</p>
-            <p className="tabular-nums" style={t(13, 500, p.muted)}>Limit {naira(m.limit)}</p>
-            <span className="absolute flex items-center justify-center" style={{ right: 38, top: 24, height: 26, padding: '0 12px', borderRadius: 999, background: p.inner, ...t(13, 700, p.text) }}>{Math.round(pct * 100)}% spent</span>
-            <ChevronRight size={13} className="absolute" style={{ right: 16, top: 31, color: p.faint }} aria-hidden="true" />
-            <div style={{ marginTop: 21, marginLeft: 20 }} role="img" aria-label={`${Math.min(20, Math.round(pct * 20))} of 20 cells filled; the ring on cell ${ring + 1} is where a steady month would be today`}>
-              <Cells p={p} n={20} filled={Math.min(20, Math.round(pct * 20))} ring={ring} w={7} step={15} color={p.text} over={pct > 1} />
-            </div>
-            <p className="tabular-nums" style={{ marginTop: 18, ...t(14, 500, left < 0 ? p.over : p.muted) }}>
-              {left < 0 ? `${naira(-left)} over` : `${naira(left)} left`} · {naira(m.spent)} spent
-            </p>
-          </div>
-          <p style={{ margin: '18px 16px 0', ...t(13, 500, p.muted), lineHeight: 1.4 }}>
-            Each cell is 5% of the limit. The ringed cell is where a steady month would be today. Uncategorised spending counts toward the overall limit only.
-          </p>
+      <p className="absolute" style={{ left: 16, top: 62, ...t(32, 700, p.text), letterSpacing: -0.5 }}>Budgets</p>
+      <span className="absolute flex items-center justify-center" style={{ left: 16, top: 112, ...round(true) }} aria-hidden="true"><ChevronLeft size={18} strokeWidth={2.4} /></span>
+      <p className="absolute inset-x-0 text-center" style={{ top: 114, ...t(17, 700, p.text) }}>December 2026<span className="block" style={t(13, 500, p.muted)}>This month</span></p>
+      <span className="absolute flex items-center justify-center" style={{ right: 16, top: 112, ...round(false) }} aria-hidden="true"><ChevronRight size={18} strokeWidth={2.4} /></span>
+      <div className="absolute inset-x-0 overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" data-budgets-scroll style={{ top: 168, height: 607 }}>
+        <div style={{ padding: '4px 16px 40px' }}>
+          <TideCard dark={p.dark} limit={m.limit} spent={m.spent} day={m.day} days={DAYS_IN_MONTH} still={still} />
+          <p style={{ margin: '12px 16px 0', ...t(13, 500, p.muted), lineHeight: 1.4 }}>Uncategorised spending counts toward this limit only.</p>
 
           <p style={{ margin: '28px 4px 14px', ...t(20, 600, p.text) }}>Categories</p>
           <div style={card(p, { overflow: 'hidden' })}>
@@ -359,19 +346,27 @@ const Budgets = ({ m, p }: { m: AppModel; p: P }) => {
               const v = m.byCat[id] ?? 0;
               const lim = CAT_LIMITS[id];
               const l = lim - v;
+              const ahead = Math.round(v - (lim * m.day) / DAYS_IN_MONTH);
+              const fast = l >= 0 && categoryBar(lim, l, m.day, DAYS_IN_MONTH).extra > 0;
+              const warnCol = l < 0 ? p.over : p.waitText;
               return (
-                <div key={id} style={{ padding: '14px 0 16px 16px', borderTop: i ? divider : 'none' }}>
-                  <div className="flex items-center" style={{ gap: 12, paddingRight: 16 }}>
+                <div key={id} style={{ padding: '14px 16px 16px', borderTop: i ? divider : 'none' }}>
+                  <div className="flex items-center" style={{ gap: 12 }}>
                     <Well p={p} id={id} />
                     <span className="min-w-0 flex-1">
-                      <span className="block" style={t(16, 600, p.text)}>{cat(id).name}</span>
-                      <span className="block tabular-nums" style={t(13.5, 500, p.muted)}>{money(v)} of {money(lim)}</span>
+                      <span className="flex items-baseline" style={{ gap: 8 }}>
+                        <span className="min-w-0 flex-1 truncate" style={t(16, 600, p.text)}>{cat(id).name}</span>
+                        <span className="shrink-0 tabular-nums" style={t(15, 600, l < 0 ? p.over : p.text)}>{naira(Math.abs(l))} {l < 0 ? 'over' : 'left'}</span>
+                      </span>
+                      <span className="flex items-center whitespace-nowrap tabular-nums" style={{ gap: 5, marginTop: 2, ...t(13.5, 600, l < 0 || fast ? warnCol : p.muted) }}>
+                        {(l < 0 || fast) && <Warn color={warnCol} />}
+                        {l < 0 ? 'Over your limit' : fast ? `${naira(ahead)} too much so far` : `${naira(lim)} limit`}
+                      </span>
                     </span>
-                    <span className="shrink-0 tabular-nums" style={t(16, 600, l < 0 ? p.over : p.text)}>{money(Math.abs(l))} {l < 0 ? 'over' : 'left'}</span>
                     <ChevronRight size={13} style={{ color: p.faint, flexShrink: 0 }} aria-hidden="true" />
                   </div>
-                  <div style={{ marginTop: 14, marginLeft: 4 }}>
-                    <Cells p={p} n={20} filled={Math.min(20, Math.round((v / lim) * 20))} ring={ring} w={9} step={17} color={catColor(id, p.dark)} over={l < 0} />
+                  <div style={{ marginTop: 12 }}>
+                    <LeftBar p={p} id={id} lim={lim} spent={v} day={m.day} />
                   </div>
                 </div>
               );
@@ -465,7 +460,7 @@ const Choose = ({ m, a, p }: { m: AppModel; a: AppActions; p: P }) => {
 };
 
 /** The whole coded app. Put it inside a PhoneShell. */
-const CodedApp = ({ m, a }: { m: AppModel; a: AppActions }) => {
+const CodedApp = ({ m, a, still }: { m: AppModel; a: AppActions; still?: boolean }) => {
   const reduce = useReducedMotion();
   const p = palette(m.dark);
   const spring = reduce ? { duration: 0 } : { type: 'spring' as const, stiffness: 280, damping: 32 };
@@ -475,7 +470,7 @@ const CodedApp = ({ m, a }: { m: AppModel; a: AppActions }) => {
         <StatusBar p={p} />
         <AnimatePresence initial={false} mode="popLayout">
           <motion.div key={m.tab} className="absolute inset-0" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0 : 0.2 }}>
-            {m.tab === 'home' ? <Home m={m} a={a} p={p} /> : <Budgets m={m} p={p} />}
+            {m.tab === 'home' ? <Home m={m} a={a} p={p} /> : <Budgets m={m} p={p} still={still} />}
           </motion.div>
         </AnimatePresence>
         <TabBar m={m} a={a} p={p} />

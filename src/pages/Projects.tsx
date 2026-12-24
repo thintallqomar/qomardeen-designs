@@ -110,7 +110,7 @@ const Projects = () => {
       title: "Trakam: a live spending tracker",
       context: "Turns bank alert emails and cash into one monthly budget. A live web app I designed and shipped.",
       role: "Solo designer, directed the AI build",
-      keyDecisions: "No bank login, one tap to sort each payment, a pace bar that shows where the month will end",
+      keyDecisions: "No bank login, one tap to sort each payment, a tank that shows the money left this month",
       thumbnail: trakamCover,
       liveUrl: "https://trakam.slimwing.workers.dev/",
       technologies: ["Product Design", "Fintech", "Live Web App"],
